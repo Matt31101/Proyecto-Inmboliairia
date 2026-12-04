@@ -148,7 +148,7 @@ function PropertyFilters({
             type="number"
             inputMode="numeric"
             min="0"
-            step="500"
+            step="1000"
             placeholder="Sin mínimo"
             value={filters.minPrice}
             onChange={onChange}
@@ -165,7 +165,7 @@ function PropertyFilters({
             type="number"
             inputMode="numeric"
             min="0"
-            step="500"
+            step="1000"
             placeholder="Sin máximo"
             value={filters.maxPrice}
             onChange={onChange}

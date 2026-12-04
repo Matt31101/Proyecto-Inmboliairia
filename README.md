@@ -49,11 +49,15 @@ Antes de publicar, edita `src/lib/siteConfig.js`:
 | `name` | Nombre real de la inmobiliaria |
 | `email` | Correo de contacto real |
 | `city` | Ciudad donde opera |
-| `currency` | Moneda (`EUR`, `USD`, `ARS`, `MXN`...) |
+| `currency` | Moneda de los precios (`UYU` por defecto) |
+| `locale` | Formato regional (`es-UY` por defecto) |
 | `whatsappNumber` | Número con prefijo de país y solo dígitos (ej. `34600111222`) |
 
 Mientras `whatsappNumber` esté vacío, los botones de WhatsApp abren la
 aplicación con el mensaje escrito y permiten elegir el destinatario.
+
+Los precios de ejemplo están en **pesos uruguayos (UYU)** y se formatean
+automáticamente con el formato local (`UYU 19.500.000`).
 
 ## Scripts disponibles
 

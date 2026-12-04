@@ -124,7 +124,8 @@ function PropertiesPage() {
           <h1>Encuentra tu próxima propiedad</h1>
           <p className="catalog__lead">
             Explora las propiedades disponibles y filtra por operación, tipo,
-            dormitorios o precio para acotar la búsqueda.
+            dormitorios o precio para acotar la búsqueda. Todos los precios
+            están expresados en pesos uruguayos (UYU).
           </p>
         </header>
 

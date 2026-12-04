@@ -7,8 +7,10 @@ export const siteConfig = {
   description:
     'Compra, alquiler y acompañamiento para encontrar tu próximo hogar.',
   email: 'contacto@ejemplo.com', // TODO: correo real de la inmobiliaria
-  city: 'Madrid', // TODO: ciudad real
-  currency: 'EUR', // TODO: moneda real (EUR, USD, ARS, MXN...)
+  city: 'Montevideo', // TODO: ciudad real
+  // Moneda y formato de todos los precios del sitio.
+  currency: 'UYU', // peso uruguayo
+  locale: 'es-UY',
   // Número de WhatsApp con prefijo de país y solo dígitos.
   // Ejemplo: 34600111222. Si está vacío, WhatsApp abre con el
   // mensaje escrito y permite elegir el destinatario.

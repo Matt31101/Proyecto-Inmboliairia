@@ -143,15 +143,17 @@ meses y para no repetir debates ya resueltos.
 - **Alternativas descartadas:** CSS Modules (más configuración inicial) y un
   único archivo CSS (crece demasiado y cuesta mantenerlo).
 
-## 17. Moneda y formato de precio
+## 17. Moneda: peso uruguayo (UYU)
 
-- **Decisión:** usar el euro (`EUR`) por defecto y centralizar la moneda en
-  `siteConfig.currency`. Los precios se formatean con `Intl.NumberFormat` en
-  español, sin decimales, y los alquileres añaden `/mes`.
-- **Motivo:** el cliente todavía no definió la moneda definitiva. Cambiarla en
-  un solo archivo actualiza todos los precios del sitio.
-- **Alternativa descartada:** escribir los precios a mano en cada tarjeta
-  (errores y trabajo repetido al cambiar la moneda).
+- **Decisión:** todos los precios se muestran en pesos uruguayos. La moneda y
+  el formato regional se centralizan en `siteConfig.currency` (`UYU`) y
+  `siteConfig.locale` (`es-UY`). Los alquileres añaden `/mes`.
+- **Formato:** se muestra el código de la moneda para evitar confusiones, por
+  ejemplo `UYU 19.500.000` o `UYU 45.000/mes`.
+- **Motivo:** es la moneda solicitada por la clienta. Cambiarla en un solo
+  archivo actualiza todos los precios del sitio.
+- **Historial:** durante la Etapa 4 se usó el euro como marcador provisional;
+  ahora la moneda definitiva es el peso uruguayo.
 
 ## 18. Filtrado en el navegador sobre datos de ejemplo
 
@@ -182,6 +184,15 @@ meses y para no repetir debates ya resueltos.
 - **Alternativa descartada:** comparación exacta con `toLowerCase()` (falla con
   tildes y caracteres catalanes).
 
+## 21. Datos de ejemplo adaptados a Uruguay
+
+- **Decisión:** los barrios y ciudades de ejemplo son de Montevideo, Maldonado y
+  Canelones, y todos los precios están en UYU.
+- **Motivo:** mantener la coherencia con la moneda y el mercado donde se usará
+  la web.
+- **Nota:** siguen siendo datos ficticios. Se reemplazarán por propiedades
+  reales desde el panel de administración.
+
 ---
 
 ## Decisiones pendientes
@@ -199,4 +210,5 @@ meses y para no repetir debates ya resueltos.
 |---|---|
 | 2026-12-04 | Creación del registro con las decisiones de las Etapas 1 y 2. |
 | 2026-12-04 | Etapa 3: layout, rutas, portada, tarjetas y responsive. |
-| 2026-12-04 | Etapa 4: catálogo, buscador, filtros, moneda EUR y responsive. |
+| 2026-12-04 | Etapa 4: catálogo, buscador, filtros y responsive (moneda provisional EUR). |
+| 2026-12-04 | Moneda definitiva: UYU. Precios, filtros y datos de ejemplo adaptados a Uruguay. |
