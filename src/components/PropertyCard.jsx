@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatPrice } from '../lib/format'
+import { operationLabels } from '../lib/propertyLabels'
 import './PropertyCard.css'
 
 function PropertyCard({ property }) {
@@ -16,7 +17,7 @@ function PropertyCard({ property }) {
     image,
   } = property
 
-  const operationLabel = operation === 'alquiler' ? 'En alquiler' : 'En venta'
+  const operationLabel = operationLabels[operation] ?? operationLabels.venta
 
   return (
     <article className="property-card">

@@ -143,6 +143,45 @@ meses y para no repetir debates ya resueltos.
 - **Alternativas descartadas:** CSS Modules (más configuración inicial) y un
   único archivo CSS (crece demasiado y cuesta mantenerlo).
 
+## 17. Moneda y formato de precio
+
+- **Decisión:** usar el euro (`EUR`) por defecto y centralizar la moneda en
+  `siteConfig.currency`. Los precios se formatean con `Intl.NumberFormat` en
+  español, sin decimales, y los alquileres añaden `/mes`.
+- **Motivo:** el cliente todavía no definió la moneda definitiva. Cambiarla en
+  un solo archivo actualiza todos los precios del sitio.
+- **Alternativa descartada:** escribir los precios a mano en cada tarjeta
+  (errores y trabajo repetido al cambiar la moneda).
+
+## 18. Filtrado en el navegador sobre datos de ejemplo
+
+- **Decisión:** el catálogo carga las propiedades de `src/data/properties.js` y
+  filtra con JavaScript en el navegador mediante `useMemo` y estado local.
+- **Motivo:** permite construir y probar toda la experiencia de búsqueda antes
+  de conectar Supabase. En la Etapa 7 estos filtros se traducirán en consultas a
+  la base de datos, manteniendo la misma interfaz.
+- **Alternativa descartada:** consultar la base de datos desde ahora (todavía no
+  está configurada).
+
+## 19. Las propiedades vendidas no aparecen en el sitio público
+
+- **Decisión:** solo se muestran las propiedades con `status: 'disponible'`.
+  Los datos de ejemplo incluyen una propiedad vendida para comprobar que se
+  oculta.
+- **Motivo:** es un requisito del proyecto y evita anunciar inmuebles que ya no
+  están a la venta. En la Etapa 7 la política RLS también lo garantizará.
+- **Alternativa descartada:** mostrar todas y filtrarlas visualmente (no protege
+  los datos).
+
+## 20. Búsqueda sin distinguir mayúsculas ni tildes
+
+- **Decisión:** normalizar el texto antes de comparar: minúsculas y sin
+  diacríticos (`ático` → `atico`).
+- **Motivo:** quien busca "gracia" debe encontrar "Gràcia", y "atico" debe
+  encontrar "Ático". Mejora la experiencia sin añadir dependencias.
+- **Alternativa descartada:** comparación exacta con `toLowerCase()` (falla con
+  tildes y caracteres catalanes).
+
 ---
 
 ## Decisiones pendientes
@@ -150,7 +189,6 @@ meses y para no repetir debates ya resueltos.
 | Tema | Cuándo se decide |
 |---|---|
 | Servicio de despliegue (Vercel/Netlify) | Etapa 11 |
-| Formato y moneda por defecto | Etapa 4 |
 | Estrategia SEO para fichas (meta dinámicos) | Etapa 11 |
 | Frameworks de testing automatizado | Etapa 10 |
 | Envío de correos automáticos | Futuro, con autorización |
@@ -161,3 +199,4 @@ meses y para no repetir debates ya resueltos.
 |---|---|
 | 2026-12-04 | Creación del registro con las decisiones de las Etapas 1 y 2. |
 | 2026-12-04 | Etapa 3: layout, rutas, portada, tarjetas y responsive. |
+| 2026-12-04 | Etapa 4: catálogo, buscador, filtros, moneda EUR y responsive. |

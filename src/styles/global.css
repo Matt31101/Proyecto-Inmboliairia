@@ -154,6 +154,13 @@ a:hover {
   color: #d9e7e1;
 }
 
+/* Cuadrícula de tarjetas: portada y catálogo */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

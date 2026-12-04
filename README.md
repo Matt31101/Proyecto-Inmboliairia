@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 3 de 11 completada (página principal, navegación y diseño responsive funcionando).
+**Estado actual:** Etapa 4 de 11 completada (portada y catálogo con buscador, filtros y diseño responsive).
 
 ## Tecnologías
 
@@ -14,7 +14,7 @@ privado para gestionar publicaciones, fotografías y consultas de interesados.
 | Vite 8 | Entorno de desarrollo y build |
 | JavaScript | Lenguaje del proyecto (sin TypeScript) |
 | CSS puro | Diseño, sin frameworks de estilos |
-| React Router | Navegación entre páginas (se usará desde la Etapa 3) |
+| React Router | Navegación entre páginas |
 | Supabase | Base de datos, autenticación y almacenamiento (desde la Etapa 6) |
 | Git | Control de versiones |
 
@@ -74,12 +74,14 @@ Proyecto Inmobiliaria/
 │  ├─ favicon.svg          # Icono del sitio
 │  └─ images/              # Fotografías de ejemplo
 ├─ src/
-│  ├─ components/          # Header, Footer, Layout, tarjetas...
+│  ├─ components/          # Header, Footer, Layout, tarjetas y filtros
 │  ├─ data/
 │  │  └─ properties.js     # Datos de ejemplo (se sustituyen en la Etapa 7)
 │  ├─ lib/
 │  │  ├─ format.js         # Formato de precios
-│  │  └─ siteConfig.js     # Datos del sitio, moneda y WhatsApp
+│  │  ├─ propertyLabels.js # Nombres de operaciones y tipos
+│  │  ├─ siteConfig.js     # Datos del sitio, moneda y WhatsApp
+│  │  └─ text.js           # Búsqueda sin distinguir tildes
 │  ├─ pages/               # Inicio, catálogo, detalle, contacto y 404
 │  ├─ styles/
 │  │  └─ global.css        # Reset, variables y utilidades de diseño
@@ -118,7 +120,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 1 — Preparación del entorno.
 - [x] Etapa 2 — Creación del proyecto React.
 - [x] Etapa 3 — Diseño de la página principal.
-- [ ] Etapa 4 — Catálogo de propiedades.
+- [x] Etapa 4 — Catálogo de propiedades.
 - [ ] Etapa 5 — Detalles de propiedades.
 - [ ] Etapa 6 — Configuración de Supabase.
 - [ ] Etapa 7 — Conexión de la base de datos.
@@ -148,3 +150,10 @@ las propiedades cuando esté listo el panel de administración.
 - Villa con piscina: `photo-1512917774080-9991f1c4c750`
 - Apartamento: `photo-1600607687939-ce8a6c25118c`
 - Casa con jardín: `photo-1600585154340-be6161a56a0c`
+- Ático con terraza: `photo-1600607687920-4e2a09cf159d`
+- Estudio: `photo-1600566753190-17f0baa2a6c3`
+- Dúplex: `photo-1600047509807-ba8f99d2cdde`
+- Piso reformado: `photo-1522708323590-d24dbb6b0267`
+- Casa adosada: `photo-1568605114967-8130f3a36994`
+- Loft: `photo-1493809842364-78817add7ffb`
+- Chalet vendido: `photo-1564013799919-ab600027ffc6`
