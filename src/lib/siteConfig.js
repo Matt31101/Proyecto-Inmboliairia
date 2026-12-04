@@ -1,0 +1,29 @@
+/**
+ * Datos generales del sitio.
+ * Cambia estos valores por los reales antes de publicar.
+ */
+export const siteConfig = {
+  name: 'Proyecto Inmobiliaria',
+  description:
+    'Compra, alquiler y acompañamiento para encontrar tu próximo hogar.',
+  email: 'contacto@ejemplo.com', // TODO: correo real de la inmobiliaria
+  city: 'Madrid', // TODO: ciudad real
+  currency: 'EUR', // TODO: moneda real (EUR, USD, ARS, MXN...)
+  // Número de WhatsApp con prefijo de país y solo dígitos.
+  // Ejemplo: 34600111222. Si está vacío, WhatsApp abre con el
+  // mensaje escrito y permite elegir el destinatario.
+  whatsappNumber: '',
+}
+
+/**
+ * Construye un enlace de WhatsApp con un mensaje ya escrito.
+ * No necesita API ni servicios de pago.
+ */
+export function buildWhatsAppUrl(message) {
+  const text = encodeURIComponent(message)
+  const number = siteConfig.whatsappNumber.trim()
+
+  return number
+    ? `https://wa.me/${number}?text=${text}`
+    : `https://wa.me/?text=${text}`
+}

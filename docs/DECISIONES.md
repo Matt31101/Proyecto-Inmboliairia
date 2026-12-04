@@ -114,6 +114,35 @@ meses y para no repetir debates ya resueltos.
 - **Motivo:** detecta errores comunes sin configuración adicional.
 - **Uso:** `npm run lint`.
 
+## 14. Fotografías de ejemplo descargadas al proyecto
+
+- **Decisión:** usar fotografías libres de Unsplash, descargadas en
+  `public/images/`, con créditos en el README.
+- **Motivo:** la portada necesitaba fotografía real desde la primera versión y
+  descargarlas evita depender de URLs externas. Más adelante se optimizan y se
+  sustituyen por imágenes reales de las propiedades.
+- **Alternativa descartada:** enlazar imágenes remotas (pueden cambiar o
+  desaparecer) y usar imágenes generadas (el servicio no estaba disponible).
+
+## 15. Layout compartido con rutas anidadas
+
+- **Decisión:** `BrowserRouter` en `main.jsx`, las rutas en `App.jsx` y un
+  componente `Layout` con `Header`, `Footer` y `Outlet`.
+- **Motivo:** la cabecera y el pie se escriben una sola vez y todas las páginas
+  comparten la estructura. Al cambiar de ruta se vuelve al inicio de la página.
+- **Alternativa descartada:** repetir cabecera y pie en cada página o manejar la
+  navegación con estado manual.
+
+## 16. Estilos por componente con prefijos
+
+- **Decisión:** cada componente o página tiene su propio archivo CSS y sus
+  clases llevan prefijo (`site-header__`, `property-card__`). Las variables
+  comunes siguen en `src/styles/global.css`.
+- **Motivo:** evitar colisiones de estilos y saber rápidamente dónde se define
+  cada cosa.
+- **Alternativas descartadas:** CSS Modules (más configuración inicial) y un
+  único archivo CSS (crece demasiado y cuesta mantenerlo).
+
 ---
 
 ## Decisiones pendientes
@@ -131,3 +160,4 @@ meses y para no repetir debates ya resueltos.
 | Fecha | Cambio |
 |---|---|
 | 2026-12-04 | Creación del registro con las decisiones de las Etapas 1 y 2. |
+| 2026-12-04 | Etapa 3: layout, rutas, portada, tarjetas y responsive. |

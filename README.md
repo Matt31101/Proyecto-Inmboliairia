@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 2 de 11 completada (proyecto React creado y funcionando).
+**Estado actual:** Etapa 3 de 11 completada (página principal, navegación y diseño responsive funcionando).
 
 ## Tecnologías
 
@@ -40,6 +40,21 @@ npm run dev
 Abre `http://localhost:5173` en el navegador. Los cambios se recargan solos
 (HMR). Para detener el servidor: `Ctrl + C` en la terminal.
 
+## Personalización rápida
+
+Antes de publicar, edita `src/lib/siteConfig.js`:
+
+| Campo | Qué debes poner |
+|---|---|
+| `name` | Nombre real de la inmobiliaria |
+| `email` | Correo de contacto real |
+| `city` | Ciudad donde opera |
+| `currency` | Moneda (`EUR`, `USD`, `ARS`, `MXN`...) |
+| `whatsappNumber` | Número con prefijo de país y solo dígitos (ej. `34600111222`) |
+
+Mientras `whatsappNumber` esté vacío, los botones de WhatsApp abren la
+aplicación con el mensaje escrito y permiten elegir el destinatario.
+
 ## Scripts disponibles
 
 | Comando | Qué hace |
@@ -56,14 +71,19 @@ Proyecto Inmobiliaria/
 ├─ docs/
 │  └─ DECISIONES.md        # Registro de decisiones técnicas
 ├─ public/
-│  └─ favicon.svg          # Icono del sitio
+│  ├─ favicon.svg          # Icono del sitio
+│  └─ images/              # Fotografías de ejemplo
 ├─ src/
-│  ├─ components/          # Componentes reutilizables (Etapa 3+)
-│  ├─ lib/                 # Cliente de Supabase y utilidades (Etapa 7)
-│  ├─ pages/               # Páginas de la aplicación (Etapa 3+)
+│  ├─ components/          # Header, Footer, Layout, tarjetas...
+│  ├─ data/
+│  │  └─ properties.js     # Datos de ejemplo (se sustituyen en la Etapa 7)
+│  ├─ lib/
+│  │  ├─ format.js         # Formato de precios
+│  │  └─ siteConfig.js     # Datos del sitio, moneda y WhatsApp
+│  ├─ pages/               # Inicio, catálogo, detalle, contacto y 404
 │  ├─ styles/
 │  │  └─ global.css        # Reset, variables y utilidades de diseño
-│  ├─ App.jsx              # Raíz de la interfaz
+│  ├─ App.jsx              # Definición de rutas
 │  └─ main.jsx             # Punto de entrada de React
 ├─ .gitignore
 ├─ index.html              # Documento HTML base
@@ -97,7 +117,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 
 - [x] Etapa 1 — Preparación del entorno.
 - [x] Etapa 2 — Creación del proyecto React.
-- [ ] Etapa 3 — Diseño de la página principal.
+- [x] Etapa 3 — Diseño de la página principal.
 - [ ] Etapa 4 — Catálogo de propiedades.
 - [ ] Etapa 5 — Detalles de propiedades.
 - [ ] Etapa 6 — Configuración de Supabase.
@@ -116,3 +136,15 @@ etapa-N: descripción breve de lo completado
 ```
 
 Las decisiones técnicas se anotan en [`docs/DECISIONES.md`](docs/DECISIONES.md).
+
+## Créditos de las imágenes
+
+Las fotografías de ejemplo proceden de [Unsplash](https://unsplash.com) y se
+usan bajo su licencia libre. Están descargadas en `public/images/` para que la
+web no dependa de servicios externos. Se sustituirán por fotografías reales de
+las propiedades cuando esté listo el panel de administración.
+
+- Portada: `photo-1600596542815-ffad4c1539a9`
+- Villa con piscina: `photo-1512917774080-9991f1c4c750`
+- Apartamento: `photo-1600607687939-ce8a6c25118c`
+- Casa con jardín: `photo-1600585154340-be6161a56a0c`

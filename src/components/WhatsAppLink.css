@@ -1,0 +1,6 @@
+.whatsapp-link__icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}

@@ -1,17 +1,22 @@
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import ContactPage from './pages/ContactPage'
+import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
+import PropertiesPage from './pages/PropertiesPage'
+import PropertyDetailPage from './pages/PropertyDetailPage'
+
 function App() {
   return (
-    <main className="placeholder">
-      <div className="container placeholder__content">
-        <p className="eyebrow">Plataforma inmobiliaria</p>
-        <h1>Proyecto Inmobiliaria</h1>
-        <p className="placeholder__lead">
-          El entorno de desarrollo ya está funcionando. En la próxima etapa
-          construiremos la página principal con cabecera, presentación y
-          propiedades destacadas.
-        </p>
-        <span className="badge">Etapa 2 completada</span>
-      </div>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="propiedades" element={<PropertiesPage />} />
+        <Route path="propiedades/:slug" element={<PropertyDetailPage />} />
+        <Route path="contacto" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
