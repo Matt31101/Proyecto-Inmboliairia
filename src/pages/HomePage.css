@@ -95,6 +95,15 @@
   text-decoration: underline;
 }
 
+.section__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
 /* Bloque de valores */
 .values {
   display: grid;

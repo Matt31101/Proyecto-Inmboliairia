@@ -18,6 +18,7 @@ function PropertyFilters({
   hasFilters,
   resultCount,
   totalCount,
+  isLoading = false,
 }) {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -37,6 +38,7 @@ function PropertyFilters({
       className="filters"
       role="search"
       aria-label="Buscar y filtrar propiedades"
+      aria-busy={isLoading}
       onSubmit={(event) => event.preventDefault()}
     >
       <div className="filters__search">
@@ -190,8 +192,17 @@ function PropertyFilters({
 
       <div className="filters__footer">
         <p className="filters__count" role="status" aria-live="polite">
-          <strong>{resultCount}</strong> {resultsLabel}
-          <span className="filters__total"> de {totalCount} disponibles</span>
+          {isLoading ? (
+            'Cargando propiedades…'
+          ) : (
+            <>
+              <strong>{resultCount}</strong> {resultsLabel}
+              <span className="filters__total">
+                {' '}
+                de {totalCount} disponibles
+              </span>
+            </>
+          )}
         </p>
 
         <button

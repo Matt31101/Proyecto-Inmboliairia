@@ -1,8 +1,9 @@
 # Configuración de Supabase
 
-Supabase será la base de datos, el sistema de autenticación y el almacenamiento
-de fotografías del proyecto. En esta etapa solo se deja la conexión preparada;
-las tablas y las políticas de seguridad se crean en la Etapa 7.
+Supabase es la base de datos, el sistema de autenticación y el almacenamiento
+de fotografías del proyecto. La conexión, el esquema y las políticas de
+seguridad ya están configurados (Etapa 7); el inicio de sesión del
+administrador se añade en la Etapa 8.
 
 ## 1. Crear la cuenta y el proyecto
 
@@ -82,15 +83,15 @@ y se niega a continuar si detecta `service_role`.
 | Pieza | Estado |
 |---|---|
 | Dependencia `@supabase/supabase-js` | Instalada |
-| Variables en `.env.local` | Las completas tú con tus datos |
-| Cliente en `src/lib/supabaseClient.js` | Listo; devuelve `null` si falta configuración |
-| Verificador `npm run supabase:check` | Listo |
-| Tablas, relaciones y RLS | Etapa 7 |
+| Variables en `.env.local` | Completas y verificadas |
+| Cliente en `src/lib/supabaseClient.js` | Listo |
+| Verificador `npm run db:check` | Listo; confirma tablas, datos y RLS |
+| Tablas, relaciones y RLS | Creadas y verificadas (Etapa 7) |
 | Inicio de sesión del administrador | Etapa 8 |
 | Almacenamiento de fotografías | Etapa 8 |
 
-Mientras no haya configuración, la web sigue funcionando con los datos de
-ejemplo de `src/data/properties.js`.
+Si falta configuración, la web usa los datos de ejemplo de
+`src/data/properties.js` para poder seguir trabajando sin conexión.
 
 ## 6. Problemas frecuentes
 
@@ -107,5 +108,46 @@ ejemplo de `src/data/properties.js`.
 - `.env.local` está en `.gitignore`: no se sube al repositorio.
 - La clave anon/publishable puede estar en el navegador; no es un secreto.
 - La clave service_role/secret **nunca** se usa en React ni se comparte.
-- Las políticas RLS se diseñarán en la Etapa 7 y son la verdadera barrera de
-  seguridad.
+- Las políticas RLS son la verdadera barrera de seguridad.
+
+## 8. Crear las tablas y cargar los datos (Etapa 7)
+
+La clave anon no puede crear tablas: eso es intencional. El esquema se ejecuta
+una sola vez desde el panel de Supabase.
+
+1. Abre **SQL Editor → New query** en tu proyecto.
+2. Abre el archivo [`supabase/migrations/20261204000000_initial_schema.sql`](../supabase/migrations/20261204000000_initial_schema.sql),
+   copia todo su contenido y pégalo en el editor.
+3. Pulsa **Run**. Debe terminar con un mensaje de éxito.
+4. Crea otra consulta, abre [`supabase/seed.sql`](../supabase/seed.sql), copia
+   todo y ejecútalo. Carga 10 propiedades de ejemplo: 9 disponibles y 1 vendida.
+5. Comprueba la conexión:
+
+```powershell
+npm run db:check
+```
+
+Resultado esperado:
+
+```text
+✅ Base de datos conectada. 9 propiedades visibles.
+✅ Las propiedades disponibles se leen correctamente.
+✅ RLS oculta las propiedades vendidas, alquiladas o reservadas.
+```
+
+La web consulta las propiedades desde Supabase. Los filtros de texto, operación,
+tipo, dormitorios, precio y orden se aplican sobre las propiedades disponibles
+que devuelve la base de datos. Las búsquedas siguen ignorando tildes y
+mayúsculas, como en la Etapa 4.
+
+## 9. Seguridad del modelo de datos
+
+- `properties`: el público solo puede leer filas con estado `disponible`.
+- `inquiries`: cualquier visitante puede **crear** una consulta, pero nadie sin
+  sesión de administrador puede leer las consultas de otras personas.
+- El administrador se reconoce por el rol `admin` guardado en `app_metadata` de
+  su usuario de Supabase. Ese dato solo lo puede modificar el panel del
+  proyecto, no el navegador.
+- El esquema usa permisos explícitos y RLS. Aunque alguien conozca la clave
+  pública, la base no le devuelve propiedades retiradas ni consultas privadas.
+- La Etapa 8 crea el usuario administrador y asigna su rol.

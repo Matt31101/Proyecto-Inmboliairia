@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "supabase:check": "node scripts/check-supabase.mjs"
+    "supabase:check": "node scripts/check-supabase.mjs",
+    "db:check": "node scripts/check-database.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

@@ -155,23 +155,27 @@ meses y para no repetir debates ya resueltos.
 - **Historial:** durante la Etapa 4 se usó el euro como marcador provisional;
   ahora la moneda definitiva es el peso uruguayo.
 
-## 18. Filtrado en el navegador sobre datos de ejemplo
+## 18. Filtrado en el navegador sobre los datos de Supabase
 
-- **Decisión:** el catálogo carga las propiedades de `src/data/properties.js` y
-  filtra con JavaScript en el navegador mediante `useMemo` y estado local.
-- **Motivo:** permite construir y probar toda la experiencia de búsqueda antes
-  de conectar Supabase. En la Etapa 7 estos filtros se traducirán en consultas a
-  la base de datos, manteniendo la misma interfaz.
-- **Alternativa descartada:** consultar la base de datos desde ahora (todavía no
-  está configurada).
+- **Decisión:** la base de datos entrega las propiedades disponibles y el
+  catálogo aplica búsqueda, filtros y orden con JavaScript en el navegador
+  mediante `useMemo` y estado local.
+- **Motivo:** el volumen inicial (decenas de propiedades) no justifica una
+  consulta distinta por cada filtro. Se mantiene una sola petición, la interfaz
+  responde al instante y la experiencia de la Etapa 4 no cambia.
+- **Revisión:** si el catálogo crece a cientos de propiedades, se moverán los
+  filtros a consultas de Supabase con paginación.
+- **Alternativa descartada:** una consulta por cada cambio de filtro (más
+  latencia y más complejidad sin beneficio a esta escala).
 
 ## 19. Las propiedades vendidas no aparecen en el sitio público
 
 - **Decisión:** solo se muestran las propiedades con `status: 'disponible'`.
-  Los datos de ejemplo incluyen una propiedad vendida para comprobar que se
+  Los datos iniciales incluyen una propiedad vendida para comprobar que se
   oculta.
 - **Motivo:** es un requisito del proyecto y evita anunciar inmuebles que ya no
-  están a la venta. En la Etapa 7 la política RLS también lo garantizará.
+  están a la venta. La política RLS de la Etapa 7 lo garantiza en la base de
+  datos, no solo en la interfaz.
 - **Alternativa descartada:** mostrar todas y filtrarlas visualmente (no protege
   los datos).
 
@@ -213,7 +217,8 @@ meses y para no repetir debates ya resueltos.
   `slug` no existe o la propiedad está vendida, se muestra un mensaje de
   "propiedad no disponible" con acceso al catálogo.
 - **Motivo:** una propiedad vendida no debe poder consultarse ni compartirse por
-  un enlace directo. En la Etapa 7 la política RLS reforzará esta regla.
+  un enlace directo. Desde la Etapa 7, la política RLS y la consulta por `slug`
+  refuerzan esta regla.
 - **Alternativa descartada:** mostrar la ficha con un aviso de "vendida"
   (seguiría exponiendo datos que ya no corresponden).
 
@@ -243,6 +248,32 @@ meses y para no repetir debates ya resueltos.
 - **Alternativa descartada:** escribir la URL y la clave dentro del código
   (quedarían en Git y habría que editar archivos para cada entorno).
 
+## 26. Esquema, RLS y datos iniciales en SQL versionado
+
+- **Decisión:** el esquema vive en
+  `supabase/migrations/20261204000000_initial_schema.sql` y los datos iniciales
+  en `supabase/seed.sql`. Se ejecutan una sola vez desde el SQL Editor de
+  Supabase.
+- **Tablas:** `properties` (publicaciones) e `inquiries` (consultas), con
+  restricciones (`check`), claves foráneas, índices y un disparador que
+  actualiza `updated_at` en cada cambio.
+- **Seguridad:** RLS activo en ambas tablas y permisos explícitos por rol.
+  - El público solo lee propiedades con estado `disponible`.
+  - El administrador se reconoce por el rol `admin` de `app_metadata` y puede
+    gestionar todas las propiedades y consultas.
+  - Cualquier visitante puede crear una consulta, pero no leer las de otras
+    personas ni cambiar su estado.
+- **Motivo:** la clave pública no puede crear tablas, lo cual es correcto. Un
+  esquema versionado permite recrear el proyecto y revisar los cambios. Las
+  reglas de visibilidad quedan en la base y no dependen del navegador.
+- **Comprobación:** `npm run db:check` confirma que las tablas existen, que se
+  leen las propiedades disponibles y que RLS oculta las demás. La Etapa 8
+  asignará el rol `admin` al usuario del panel.
+- **Respaldo local:** `src/data/properties.js` se conserva para que la web
+  funcione sin configuración y como referencia de los datos iniciales.
+- **Alternativa descartada:** crear las tablas a mano sin archivo versionado
+  (imposible de reproducir y fácil de dejar incompleto).
+
 ---
 
 ## Decisiones pendientes
@@ -264,3 +295,4 @@ meses y para no repetir debates ya resueltos.
 | 2026-12-04 | Moneda definitiva: UYU. Precios, filtros y datos de ejemplo adaptados a Uruguay. |
 | 2026-12-04 | Etapa 5: ficha de propiedad, galería, características y contacto. |
 | 2026-12-04 | Etapa 6: cliente de Supabase, variables de entorno y verificador de conexión. |
+| 2026-12-04 | Etapa 7: esquema y RLS, datos iniciales y catálogo conectado a Supabase. |

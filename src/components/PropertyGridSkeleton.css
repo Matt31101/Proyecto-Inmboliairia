@@ -1,0 +1,66 @@
+.property-skeleton {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.property-skeleton__media {
+  aspect-ratio: 3 / 2;
+  background: var(--color-primary-soft);
+}
+
+.property-skeleton__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.property-skeleton__line {
+  display: block;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+}
+
+.property-skeleton__line--price {
+  width: 38%;
+  height: 1.15rem;
+}
+
+.property-skeleton__line--title {
+  width: 82%;
+  height: 1.3rem;
+}
+
+.property-skeleton__line--text {
+  width: 62%;
+}
+
+.property-skeleton__line--short {
+  width: 48%;
+}
+
+.property-skeleton__media,
+.property-skeleton__line {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-skeleton__media,
+  .property-skeleton__line {
+    animation: none;
+  }
+}

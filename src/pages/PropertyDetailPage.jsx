@@ -1,9 +1,10 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PagePlaceholder from '../components/PagePlaceholder'
 import PropertyGallery from '../components/PropertyGallery'
 import WhatsAppLink from '../components/WhatsAppLink'
-import { availableProperties } from '../data/properties'
 import { formatPrice } from '../lib/format'
+import { getPropertyBySlug } from '../lib/propertiesApi'
 import {
   operationLabels,
   propertyTypeLabels,
@@ -22,10 +23,69 @@ function LocationIcon() {
 
 function PropertyDetailPage() {
   const { slug } = useParams()
+  const [result, setResult] = useState({
+    slug: null,
+    property: null,
+    status: 'loading',
+  })
+  const [reloadToken, setReloadToken] = useState(0)
+
+  // Si el slug cambia, se considera cargando hasta recibir su resultado.
+  const loadStatus = result.slug === slug ? result.status : 'loading'
+  const property = result.slug === slug ? result.property : null
+
+  useEffect(() => {
+    let cancelled = false
+
+    getPropertyBySlug(slug)
+      .then((data) => {
+        if (cancelled) return
+        setResult({ slug, property: data, status: 'ready' })
+      })
+      .catch(() => {
+        if (cancelled) return
+        setResult({ slug, property: null, status: 'error' })
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [slug, reloadToken])
+
+  function retryLoad() {
+    setResult({ slug, property: null, status: 'loading' })
+    setReloadToken((token) => token + 1)
+  }
+
+  if (loadStatus === 'loading') {
+    return (
+      <PagePlaceholder
+        eyebrow="Propiedad"
+        title="Cargando propiedad"
+        description="Estamos consultando la información más reciente."
+      />
+    )
+  }
+
+  if (loadStatus === 'error') {
+    return (
+      <PagePlaceholder
+        eyebrow="Error de conexión"
+        title="No pudimos cargar esta propiedad"
+        description="Revisa tu conexión a internet e inténtalo de nuevo. La propiedad sigue guardada en la base de datos."
+      >
+        <button
+          className="btn btn--primary"
+          type="button"
+          onClick={retryLoad}
+        >
+          Reintentar
+        </button>
+      </PagePlaceholder>
+    )
+  }
 
   // Solo se pueden abrir propiedades disponibles.
-  const property = availableProperties.find((item) => item.slug === slug)
-
   if (!property) {
     return (
       <PagePlaceholder

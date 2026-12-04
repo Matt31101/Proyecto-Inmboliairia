@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 6 de 11 preparada (portada, catálogo, ficha de propiedad y conexión de Supabase configurable).
+**Estado actual:** Etapa 7 de 11 completada (portada, catálogo y ficha de propiedad leen las propiedades desde Supabase con RLS).
 
 ## Tecnologías
 
@@ -68,6 +68,7 @@ automáticamente con el formato local (`UYU 19.500.000`).
 | `npm run preview` | Previsualiza localmente la versión de producción |
 | `npm run lint` | Revisa el código con Oxlint |
 | `npm run supabase:check` | Verifica la URL y la clave pública de Supabase |
+| `npm run db:check` | Comprueba tablas, datos y RLS de la base de datos |
 
 ## Estructura del proyecto
 
@@ -80,13 +81,15 @@ Proyecto Inmobiliaria/
 │  ├─ favicon.svg          # Icono del sitio
 │  └─ images/              # Fotografías de ejemplo
 ├─ scripts/
+│  ├─ check-database.mjs   # Comprueba tablas, datos y RLS
 │  └─ check-supabase.mjs   # Verificador de la conexión con Supabase
 ├─ src/
 │  ├─ components/          # Header, Footer, Layout, tarjetas, filtros y galería
 │  ├─ data/
-│  │  └─ properties.js     # Datos de ejemplo (se sustituyen en la Etapa 7)
+│  │  └─ properties.js     # Datos de respaldo si falta configuración
 │  ├─ lib/
 │  │  ├─ format.js         # Formato de precios
+│  │  ├─ propertiesApi.js  # Consultas de propiedades a Supabase
 │  │  ├─ propertyLabels.js # Nombres de operaciones y tipos
 │  │  ├─ siteConfig.js     # Datos del sitio, moneda y WhatsApp
 │  │  ├─ supabaseClient.js # Cliente público de Supabase
@@ -96,6 +99,9 @@ Proyecto Inmobiliaria/
 │  │  └─ global.css        # Reset, variables y utilidades de diseño
 │  ├─ App.jsx              # Definición de rutas
 │  └─ main.jsx             # Punto de entrada de React
+├─ supabase/
+│  ├─ migrations/          # Esquema y políticas RLS
+│  └─ seed.sql             # Propiedades iniciales
 ├─ .env.example            # Plantilla de variables (sí se sube a Git)
 ├─ .gitignore
 ├─ index.html              # Documento HTML base
@@ -123,9 +129,9 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 ## Seguridad
 
 - El panel de administración usará autenticación de Supabase.
-- Las operaciones de escritura estarán protegidas por políticas RLS.
-- Los formularios se validarán antes de enviar datos.
-- Las consultas de interesados solo podrán leerlas administradores autenticados.
+- Las operaciones de escritura están protegidas por políticas RLS.
+- Los formularios se validan antes de enviar datos.
+- Las consultas de interesados solo pueden leerlas administradores autenticados.
 
 ## Hoja de ruta
 
@@ -135,7 +141,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 4 — Catálogo de propiedades.
 - [x] Etapa 5 — Detalles de propiedades.
 - [x] Etapa 6 — Configuración de Supabase (cliente y verificación listos).
-- [ ] Etapa 7 — Conexión de la base de datos.
+- [x] Etapa 7 — Conexión de la base de datos (esquema, RLS y datos reales).
 - [ ] Etapa 8 — Panel administrativo.
 - [ ] Etapa 9 — Automatización de consultas.
 - [ ] Etapa 10 — Seguridad y pruebas.

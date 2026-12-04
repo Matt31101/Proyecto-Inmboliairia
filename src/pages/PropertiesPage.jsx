@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import DataError from '../components/DataError'
 import PropertyCard from '../components/PropertyCard'
 import PropertyFilters from '../components/PropertyFilters'
-import { availableProperties } from '../data/properties'
+import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
+import { getAvailableProperties } from '../lib/propertiesApi'
 import {
   operationLabels,
   propertyTypeLabels,
@@ -25,6 +27,34 @@ const initialFilters = {
 
 function PropertiesPage() {
   const [filters, setFilters] = useState(initialFilters)
+  const [properties, setProperties] = useState([])
+  const [loadStatus, setLoadStatus] = useState('loading')
+  const [reloadToken, setReloadToken] = useState(0)
+
+  // Carga las propiedades desde Supabase al entrar en el catálogo.
+  useEffect(() => {
+    let cancelled = false
+
+    getAvailableProperties()
+      .then((data) => {
+        if (cancelled) return
+        setProperties(data)
+        setLoadStatus('ready')
+      })
+      .catch(() => {
+        if (cancelled) return
+        setLoadStatus('error')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [reloadToken])
+
+  function retryLoad() {
+    setLoadStatus('loading')
+    setReloadToken((token) => token + 1)
+  }
 
   // Un único manejador para todos los campos del formulario.
   function handleFilterChange(event) {
@@ -57,7 +87,7 @@ function PropertiesPage() {
     const minBedrooms =
       filters.bedrooms === '' ? null : Number(filters.bedrooms)
 
-    const filtered = availableProperties.filter((property) => {
+    const filtered = properties.filter((property) => {
       if (query) {
         const searchable = normalizeText(
           [
@@ -114,7 +144,7 @@ function PropertiesPage() {
     }
 
     return sorted
-  }, [filters])
+  }, [filters, properties])
 
   return (
     <section className="catalog">
@@ -135,16 +165,33 @@ function PropertiesPage() {
           onReset={resetFilters}
           hasFilters={hasFilters}
           resultCount={results.length}
-          totalCount={availableProperties.length}
+          totalCount={properties.length}
+          isLoading={loadStatus === 'loading'}
         />
 
-        {results.length > 0 ? (
+        {loadStatus === 'loading' && (
+          <div className="catalog__grid">
+            <PropertyGridSkeleton count={6} />
+          </div>
+        )}
+
+        {loadStatus === 'error' && (
+          <DataError
+            title="No pudimos cargar el catálogo"
+            description="Revisa tu conexión a internet e inténtalo de nuevo. Las propiedades siguen guardadas en la base de datos."
+            onRetry={retryLoad}
+          />
+        )}
+
+        {loadStatus === 'ready' && results.length > 0 && (
           <div className="property-grid catalog__grid">
             {results.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>
-        ) : (
+        )}
+
+        {loadStatus === 'ready' && results.length === 0 && (
           <div className="catalog__empty">
             <h2>No encontramos propiedades con esos filtros</h2>
             <p>

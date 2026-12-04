@@ -1,10 +1,41 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import DataError from '../components/DataError'
 import PropertyCard from '../components/PropertyCard'
+import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
 import WhatsAppLink from '../components/WhatsAppLink'
-import { featuredProperties } from '../data/properties'
+import { getFeaturedProperties } from '../lib/propertiesApi'
 import './HomePage.css'
 
 function HomePage() {
+  const [featured, setFeatured] = useState([])
+  const [featuredStatus, setFeaturedStatus] = useState('loading')
+  const [reloadToken, setReloadToken] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+
+    getFeaturedProperties()
+      .then((data) => {
+        if (cancelled) return
+        setFeatured(data)
+        setFeaturedStatus('ready')
+      })
+      .catch(() => {
+        if (cancelled) return
+        setFeaturedStatus('error')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [reloadToken])
+
+  function retryFeatured() {
+    setFeaturedStatus('loading')
+    setReloadToken((token) => token + 1)
+  }
+
   return (
     <>
       <section className="hero">
@@ -55,11 +86,32 @@ function HomePage() {
             </Link>
           </header>
 
-          <div className="property-grid">
-            {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          {featuredStatus === 'loading' && (
+            <PropertyGridSkeleton count={3} />
+          )}
+
+          {featuredStatus === 'error' && (
+            <DataError
+              title="No pudimos cargar las propiedades destacadas"
+              description="Revisa tu conexión a internet e inténtalo de nuevo."
+              onRetry={retryFeatured}
+            />
+          )}
+
+          {featuredStatus === 'ready' && featured.length > 0 && (
+            <div className="property-grid">
+              {featured.map((property) => (
+                <PropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+          )}
+
+          {featuredStatus === 'ready' && featured.length === 0 && (
+            <p className="section__empty">
+              Pronto publicaremos propiedades destacadas.{' '}
+              <Link to="/propiedades">Ver el catálogo completo</Link>.
+            </p>
+          )}
         </div>
       </section>
 

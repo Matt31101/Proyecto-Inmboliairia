@@ -1,6 +1,7 @@
 /**
- * Datos de ejemplo para construir la interfaz antes de conectar Supabase.
- * En la Etapa 7 estos datos se sustituirán por consultas a la base de datos.
+ * Datos de ejemplo de respaldo cuando Supabase todavía no está configurado.
+ * También sirven como referencia para supabase/seed.sql.
+ * Con Supabase configurado, la web lee las propiedades de la base de datos.
  * Todos los precios están expresados en pesos uruguayos (UYU).
  */
 export const properties = [
