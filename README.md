@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 5 de 11 completada (portada, catálogo y ficha de propiedad con galería y contacto).
+**Estado actual:** Etapa 6 de 11 preparada (portada, catálogo, ficha de propiedad y conexión de Supabase configurable).
 
 ## Tecnologías
 
@@ -51,7 +51,7 @@ Antes de publicar, edita `src/lib/siteConfig.js`:
 | `city` | Ciudad donde opera |
 | `currency` | Moneda de los precios (`UYU` por defecto) |
 | `locale` | Formato regional (`es-UY` por defecto) |
-| `whatsappNumber` | Número con prefijo de país y solo dígitos (ej. `34600111222`) |
+| `whatsappNumber` | Número con prefijo de país y solo dígitos (ej. `59891234567`) |
 
 Mientras `whatsappNumber` esté vacío, los botones de WhatsApp abren la
 aplicación con el mensaje escrito y permiten elegir el destinatario.
@@ -67,16 +67,20 @@ automáticamente con el formato local (`UYU 19.500.000`).
 | `npm run build` | Genera la versión de producción en `dist/` |
 | `npm run preview` | Previsualiza localmente la versión de producción |
 | `npm run lint` | Revisa el código con Oxlint |
+| `npm run supabase:check` | Verifica la URL y la clave pública de Supabase |
 
 ## Estructura del proyecto
 
 ```text
 Proyecto Inmobiliaria/
 ├─ docs/
-│  └─ DECISIONES.md        # Registro de decisiones técnicas
+│  ├─ DECISIONES.md        # Registro de decisiones técnicas
+│  └─ SUPABASE.md          # Guía para crear el proyecto y configurar las claves
 ├─ public/
 │  ├─ favicon.svg          # Icono del sitio
 │  └─ images/              # Fotografías de ejemplo
+├─ scripts/
+│  └─ check-supabase.mjs   # Verificador de la conexión con Supabase
 ├─ src/
 │  ├─ components/          # Header, Footer, Layout, tarjetas, filtros y galería
 │  ├─ data/
@@ -85,12 +89,14 @@ Proyecto Inmobiliaria/
 │  │  ├─ format.js         # Formato de precios
 │  │  ├─ propertyLabels.js # Nombres de operaciones y tipos
 │  │  ├─ siteConfig.js     # Datos del sitio, moneda y WhatsApp
+│  │  ├─ supabaseClient.js # Cliente público de Supabase
 │  │  └─ text.js           # Búsqueda sin distinguir tildes
 │  ├─ pages/               # Inicio, catálogo, detalle, contacto y 404
 │  ├─ styles/
 │  │  └─ global.css        # Reset, variables y utilidades de diseño
 │  ├─ App.jsx              # Definición de rutas
 │  └─ main.jsx             # Punto de entrada de React
+├─ .env.example            # Plantilla de variables (sí se sube a Git)
 ├─ .gitignore
 ├─ index.html              # Documento HTML base
 ├─ package.json
@@ -100,8 +106,8 @@ Proyecto Inmobiliaria/
 
 ## Variables de entorno (a partir de la Etapa 6)
 
-Se guardarán en un archivo `.env.local` en la raíz del proyecto. **Nunca se
-sube a Git** (ya está incluido en `.gitignore`).
+Se guardan en un archivo `.env.local` en la raíz del proyecto. **Nunca se sube a
+Git** (ya está incluido en `.gitignore`). Hay una plantilla en `.env.example`.
 
 ```env
 VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
@@ -111,6 +117,8 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - La `anon key` es pública por diseño: los permisos reales los aplican las
   políticas RLS de Supabase.
 - La `service_role key` **nunca** se usará en el frontend.
+- Comprueba la conexión con `npm run supabase:check`.
+- Guía completa: [`docs/SUPABASE.md`](docs/SUPABASE.md).
 
 ## Seguridad
 
@@ -126,7 +134,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 3 — Diseño de la página principal.
 - [x] Etapa 4 — Catálogo de propiedades.
 - [x] Etapa 5 — Detalles de propiedades.
-- [ ] Etapa 6 — Configuración de Supabase.
+- [x] Etapa 6 — Configuración de Supabase (cliente y verificación listos).
 - [ ] Etapa 7 — Conexión de la base de datos.
 - [ ] Etapa 8 — Panel administrativo.
 - [ ] Etapa 9 — Automatización de consultas.

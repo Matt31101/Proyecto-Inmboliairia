@@ -1,0 +1,111 @@
+# Configuración de Supabase
+
+Supabase será la base de datos, el sistema de autenticación y el almacenamiento
+de fotografías del proyecto. En esta etapa solo se deja la conexión preparada;
+las tablas y las políticas de seguridad se crean en la Etapa 7.
+
+## 1. Crear la cuenta y el proyecto
+
+1. Entra en [supabase.com/dashboard](https://supabase.com/dashboard) e inicia
+   sesión o crea una cuenta gratuita.
+2. Pulsa **New project**.
+3. Completa los datos:
+   - **Name:** `proyecto-inmobiliaria` (o el nombre real de la inmobiliaria).
+   - **Database Password:** genera una contraseña segura y guárdala en un lugar
+     privado. No se usa en el frontend, pero la necesitarás para administrar la
+     base de datos.
+   - **Region:** `South America (São Paulo)`, la opción más cercana a Uruguay.
+   - **Plan:** Free.
+4. Crea el proyecto y espera uno o dos minutos hasta que termine de prepararse.
+
+## 2. Obtener la URL y la clave pública
+
+Dentro del proyecto:
+
+1. Abre **Project Settings** (el engranaje) → **API** o **Data API**.
+2. Copia estos dos valores:
+   - **Project URL:** algo como `https://abcdefgh.supabase.co`.
+   - **anon public** o **Publishable key:** una clave larga que puede empezar
+     por `sb_publishable_...`.
+3. **Nunca uses en el frontend** la clave **service_role** ni una **secret key**
+   (`sb_secret_...`). Esa clave salta todas las reglas de seguridad y debe
+   quedarse solo en un servidor.
+
+La URL y la clave anon/publishable son públicas por diseño. La seguridad real
+la aplican las políticas RLS (Row Level Security) de la base de datos.
+
+## 3. Completar `.env.local`
+
+En la carpeta del proyecto ya existe un archivo `.env.local` (ignorado por Git)
+con las dos variables vacías. Ábrelo y completa:
+
+```env
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=tu-clave-anon-o-publishable
+```
+
+Reglas:
+
+- Sin comillas y sin espacios alrededor del `=`.
+- No añadas `/rest/v1` al final de la URL.
+- El archivo `.env.local` **no se sube a Git**.
+- Si el servidor de desarrollo estaba encendido, reinícialo para que lea los
+  valores nuevos.
+
+Si necesitas empezar de cero, copia el archivo de ejemplo:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+## 4. Verificar la conexión
+
+Con los valores completos, ejecuta:
+
+```powershell
+npm run supabase:check
+```
+
+Resultado esperado:
+
+```text
+✅ Conexión correcta con Supabase.
+   Proyecto: https://tu-proyecto.supabase.co
+   Clave pública válida (anon/publishable).
+```
+
+El verificador también revisa que no hayas pegado por error una clave secreta
+y se niega a continuar si detecta `service_role`.
+
+## 5. Qué queda configurado
+
+| Pieza | Estado |
+|---|---|
+| Dependencia `@supabase/supabase-js` | Instalada |
+| Variables en `.env.local` | Las completas tú con tus datos |
+| Cliente en `src/lib/supabaseClient.js` | Listo; devuelve `null` si falta configuración |
+| Verificador `npm run supabase:check` | Listo |
+| Tablas, relaciones y RLS | Etapa 7 |
+| Inicio de sesión del administrador | Etapa 8 |
+| Almacenamiento de fotografías | Etapa 8 |
+
+Mientras no haya configuración, la web sigue funcionando con los datos de
+ejemplo de `src/data/properties.js`.
+
+## 6. Problemas frecuentes
+
+| Mensaje | Qué revisar |
+|---|---|
+| `Faltan VITE_SUPABASE_URL...` | Que `.env.local` exista y las dos variables tengan valor |
+| `Supabase respondió con el estado 401` | La clave no es la anon/publishable del proyecto |
+| `Supabase respondió con el estado 404` | La URL tiene un sufijo de más, como `/rest/v1` |
+| `No se pudo conectar` | Conexión a internet o URL mal escrita |
+| El cambio no se aplica en la web | Reinicia `npm run dev` después de editar `.env.local` |
+
+## 7. Seguridad
+
+- `.env.local` está en `.gitignore`: no se sube al repositorio.
+- La clave anon/publishable puede estar en el navegador; no es un secreto.
+- La clave service_role/secret **nunca** se usa en React ni se comparte.
+- Las políticas RLS se diseñarán en la Etapa 7 y son la verdadera barrera de
+  seguridad.

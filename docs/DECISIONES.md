@@ -217,6 +217,32 @@ meses y para no repetir debates ya resueltos.
 - **Alternativa descartada:** mostrar la ficha con un aviso de "vendida"
   (seguiría exponiendo datos que ya no corresponden).
 
+## 24. Supabase como backend del proyecto
+
+- **Decisión:** usar Supabase para la base de datos PostgreSQL, la autenticación
+  del administrador y el almacenamiento de fotografías.
+- **Motivo:** evita mantener un servidor propio y ofrece un plan gratuito
+  suficiente para empezar. Su seguridad se apoya en políticas RLS, que se
+  aplican en la base de datos y no dependen del código del navegador.
+- **Configuración:** proyecto en la región `South America (São Paulo)`, la más
+  cercana a Uruguay.
+- **Alternativa descartada:** crear un backend propio con Node (más trabajo,
+  más superficie de error y un servidor que mantener).
+
+## 25. Claves de Supabase y variables de entorno
+
+- **Decisión:** el frontend usa solo la URL del proyecto y la clave pública
+  `anon`/`publishable`, guardadas en `.env.local`.
+- **Seguridad:** `.env.local` está excluido de Git y existe `.env.example` como
+  plantilla sin datos reales. La clave `service_role`/`secret` nunca se usa en
+  React porque omite las políticas RLS.
+- **Verificación:** `npm run supabase:check` comprueba que las variables existan,
+  que la URL sea válida, que la clave no sea secreta y que el proyecto responda.
+- **Motivo:** separar configuración de código permite usar el mismo proyecto en
+  local y en producción sin publicar credenciales.
+- **Alternativa descartada:** escribir la URL y la clave dentro del código
+  (quedarían en Git y habría que editar archivos para cada entorno).
+
 ---
 
 ## Decisiones pendientes
@@ -237,3 +263,4 @@ meses y para no repetir debates ya resueltos.
 | 2026-12-04 | Etapa 4: catálogo, buscador, filtros y responsive (moneda provisional EUR). |
 | 2026-12-04 | Moneda definitiva: UYU. Precios, filtros y datos de ejemplo adaptados a Uruguay. |
 | 2026-12-04 | Etapa 5: ficha de propiedad, galería, características y contacto. |
+| 2026-12-04 | Etapa 6: cliente de Supabase, variables de entorno y verificador de conexión. |

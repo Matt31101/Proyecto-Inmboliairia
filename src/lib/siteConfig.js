@@ -13,7 +13,7 @@ export const siteConfig = {
   currencyName: 'pesos uruguayos',
   locale: 'es-UY',
   // Número de WhatsApp con prefijo de país y solo dígitos.
-  // Ejemplo: 34600111222. Si está vacío, WhatsApp abre con el
+  // Ejemplo para Uruguay: 59891234567. Si está vacío, WhatsApp abre con el
   // mensaje escrito y permite elegir el destinatario.
   whatsappNumber: '',
 }
