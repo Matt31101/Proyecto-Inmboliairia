@@ -1,0 +1,133 @@
+# Registro de decisiones técnicas
+
+Este documento explica **qué decidimos**, **por qué** y **qué alternativas
+descartamos**. Sirve para que el proyecto siga siendo comprensible dentro de
+meses y para no repetir debates ya resueltos.
+
+---
+
+## 1. Aplicación SPA con React + Vite
+
+- **Decisión:** una Single Page Application construida con React y Vite.
+- **Motivo:** es el entorno más sencillo y rápido para aprender React, con
+  recarga en caliente y una configuración mínima.
+- **Alternativas descartadas:** Next.js (más complejidad y conceptos de
+  servidor que no necesitamos ahora) y HTML/JS sin framework (difícil de
+  mantener cuando crezca el panel).
+
+## 2. Supabase como backend completo
+
+- **Decisión:** usar Supabase para base de datos PostgreSQL, autenticación y
+  almacenamiento de imágenes, sin servidor propio.
+- **Motivo:** elimina la necesidad de programar y mantener una API; incluye
+  seguridad por filas (RLS) y un plan gratuito suficiente para empezar.
+- **Alternativas descartadas:** backend propio con Node/Express (más código,
+  despliegue y mantenimiento) y servicios separados de base de datos,
+  autenticación y archivos (más integraciones y más coste).
+
+## 3. CSS puro con variables de diseño
+
+- **Decisión:** escribir CSS propio apoyado en variables CSS (`:root`), sin
+  Tailwind ni librerías de componentes.
+- **Motivo:** lo solicitó el cliente, reduce dependencias y permite entender
+  cada estilo. Las variables centralizan colores, tipografía y espacios.
+- **Alternativas descartadas:** Tailwind CSS y Bootstrap (dependencias extra y
+  menos control didáctico).
+
+## 4. JavaScript, no TypeScript
+
+- **Decisión:** todo el código en JavaScript.
+- **Motivo:** requisito del proyecto y menor curva de aprendizaje inicial.
+- **Nota:** si en el futuro se migra a TypeScript, la estructura de carpetas
+  se puede conservar.
+
+## 5. react-router-dom para la navegación
+
+- **Decisión:** usar `react-router-dom` para las rutas públicas y privadas.
+- **Motivo:** necesitamos URLs reales (`/propiedades/:slug`, `/contacto`,
+  `/admin`) y protección de rutas del panel. Es el estándar del ecosistema.
+- **Alternativas descartadas:** navegación manual con estado (URLs falsas, sin
+  enlaces compartibles ni botón atrás) y Next.js (descartado en la decisión 1).
+
+## 6. Sin librería de formularios ni de iconos (por ahora)
+
+- **Decisión:** validación con JavaScript nativo y iconos SVG propios cuando
+  hagan falta.
+- **Motivo:** evitar dependencias innecesarias en esta fase.
+- **Revisión:** si los formularios del panel se complican, se evaluará una
+  librería y se pedirá autorización.
+
+## 7. Fuentes del sistema
+
+- **Decisión:** usar pilas de fuentes del sistema (`Segoe UI` para texto y
+  `Georgia` para títulos).
+- **Motivo:** cero peticiones externas, carga inmediata y aspecto profesional.
+- **Alternativa descartada:** Google Fonts (más latencia, dependencia externa y
+  configuración de privacidad).
+
+## 8. Datos de prueba antes de conectar Supabase
+
+- **Decisión:** las Etapas 3 a 5 usarán datos locales de ejemplo.
+- **Motivo:** permite aprender y validar la interfaz sin depender todavía de la
+  configuración de la base de datos. En la Etapa 7 se sustituyen por datos
+  reales.
+
+## 9. Seguridad basada en RLS
+
+- **Decisión:** la seguridad real vive en las políticas RLS de Supabase, no en
+  ocultar botones del frontend.
+- **Motivo:** cualquiera puede inspeccionar el JavaScript; las reglas de la
+  base de datos son la única barrera fiable.
+- **Reglas previstas:**
+  - Lectura pública de propiedades no vendidas.
+  - Escritura de propiedades solo para administradores.
+  - Inserción pública de consultas; lectura solo para administradores.
+  - Imágenes: lectura pública, subida y borrado solo autenticados.
+- **Claves:** la `anon key` puede ser pública; la `service_role key` nunca se
+  incluye en el frontend.
+
+## 10. Notificaciones por correo: aplazadas
+
+- **Decisión:** las consultas se avisan visualmente en el panel administrativo;
+  no se envía correo automático en la primera versión.
+- **Motivo:** el envío de correo requiere un servicio externo (SMTP/Resend) y
+  configuración adicional. No estaba solicitado como imprescindible.
+- **Revisión:** se puede añadir más adelante con autorización expresa.
+
+## 11. Contacto por WhatsApp mediante enlace
+
+- **Decisión:** generar enlaces `https://wa.me/<numero>?text=<mensaje>` con el
+  número configurado en una variable de entorno.
+- **Motivo:** no requiere API de pago ni integración adicional.
+- **Nota:** el número de teléfono es un dato público, no una clave secreta.
+
+## 12. Nombre de carpeta y nombre técnico
+
+- **Decisión:** la carpeta se llama `Proyecto Inmobiliaria` (nombre visible) y
+  el paquete npm se llama `inmobiliaria-app` (sin espacios, válido para npm).
+- **Motivo:** mantener el nombre que eligió el cliente sin romper las
+  convenciones de npm.
+
+## 13. Linter incluido por la plantilla
+
+- **Decisión:** conservar Oxlint, incluido por create-vite.
+- **Motivo:** detecta errores comunes sin configuración adicional.
+- **Uso:** `npm run lint`.
+
+---
+
+## Decisiones pendientes
+
+| Tema | Cuándo se decide |
+|---|---|
+| Servicio de despliegue (Vercel/Netlify) | Etapa 11 |
+| Formato y moneda por defecto | Etapa 4 |
+| Estrategia SEO para fichas (meta dinámicos) | Etapa 11 |
+| Frameworks de testing automatizado | Etapa 10 |
+| Envío de correos automáticos | Futuro, con autorización |
+
+## Historial
+
+| Fecha | Cambio |
+|---|---|
+| 2026-12-04 | Creación del registro con las decisiones de las Etapas 1 y 2. |
