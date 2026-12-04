@@ -179,10 +179,10 @@ meses y para no repetir debates ya resueltos.
 
 - **Decisión:** normalizar el texto antes de comparar: minúsculas y sin
   diacríticos (`ático` → `atico`).
-- **Motivo:** quien busca "gracia" debe encontrar "Gràcia", y "atico" debe
-  encontrar "Ático". Mejora la experiencia sin añadir dependencias.
+- **Motivo:** quien escribe "atico" debe encontrar "Ático", sin depender de
+  mayúsculas ni tildes. Mejora la experiencia sin añadir dependencias.
 - **Alternativa descartada:** comparación exacta con `toLowerCase()` (falla con
-  tildes y caracteres catalanes).
+  tildes).
 
 ## 21. Datos de ejemplo adaptados a Uruguay
 
@@ -192,6 +192,30 @@ meses y para no repetir debates ya resueltos.
   la web.
 - **Nota:** siguen siendo datos ficticios. Se reemplazarán por propiedades
   reales desde el panel de administración.
+
+## 22. Ficha de propiedad con galería
+
+- **Decisión:** la ruta `/propiedades/:slug` busca la propiedad por su `slug` y
+  muestra una galería con imagen principal y miniaturas, precio en UYU,
+  dormitorios, baños, superficie, descripción, características y botones de
+  contacto.
+- **Motivo:** cada propiedad necesita una página propia y compartible. La
+  galería cambia de imagen sin recargar y funciona con teclado.
+- **Contacto:** el botón de WhatsApp lleva un mensaje con el nombre y la zona de
+  la propiedad. El botón "Solicitar información" abre `/contacto` con el slug
+  en la dirección; el formulario completo se añade en la Etapa 9.
+- **Alternativa descartada:** crear una página HTML distinta por propiedad (no
+  escala y duplica código).
+
+## 23. Las propiedades retiradas no son accesibles por URL
+
+- **Decisión:** la ficha solo busca entre las propiedades disponibles. Si el
+  `slug` no existe o la propiedad está vendida, se muestra un mensaje de
+  "propiedad no disponible" con acceso al catálogo.
+- **Motivo:** una propiedad vendida no debe poder consultarse ni compartirse por
+  un enlace directo. En la Etapa 7 la política RLS reforzará esta regla.
+- **Alternativa descartada:** mostrar la ficha con un aviso de "vendida"
+  (seguiría exponiendo datos que ya no corresponden).
 
 ---
 
@@ -212,3 +236,4 @@ meses y para no repetir debates ya resueltos.
 | 2026-12-04 | Etapa 3: layout, rutas, portada, tarjetas y responsive. |
 | 2026-12-04 | Etapa 4: catálogo, buscador, filtros y responsive (moneda provisional EUR). |
 | 2026-12-04 | Moneda definitiva: UYU. Precios, filtros y datos de ejemplo adaptados a Uruguay. |
+| 2026-12-04 | Etapa 5: ficha de propiedad, galería, características y contacto. |

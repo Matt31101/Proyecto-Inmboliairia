@@ -18,6 +18,14 @@ export const properties = [
     bathrooms: 3,
     area: 280,
     image: '/images/villa-piscina.jpg',
+    images: [
+      '/images/villa-piscina.jpg',
+      '/images/casa-jardin.jpg',
+      '/images/hero.jpg',
+    ],
+    description:
+      'Villa de líneas contemporáneas con amplios ventanales, piscina y jardín consolidado. Se encuentra en un entorno tranquilo de Solanas, a pocos minutos de las playas y de Punta del Este.',
+    amenities: ['Piscina', 'Jardín', 'Terraza', 'Garaje', 'Calefacción'],
     status: 'disponible',
     featured: true,
     createdAt: '2026-11-20',
@@ -36,6 +44,14 @@ export const properties = [
     bathrooms: 2,
     area: 95,
     image: '/images/apartamento.jpg',
+    images: [
+      '/images/apartamento.jpg',
+      '/images/estudio.jpg',
+      '/images/loft.jpg',
+    ],
+    description:
+      'Apartamento de dos dormitorios, muy luminoso y bien distribuido. Está en el Centro de Montevideo, cerca de transporte, comercios y servicios.',
+    amenities: ['Ascensor', 'Portería', 'Balcón', 'Amueblado'],
     status: 'disponible',
     featured: true,
     createdAt: '2026-11-18',
@@ -54,6 +70,14 @@ export const properties = [
     bathrooms: 3,
     area: 220,
     image: '/images/casa-jardin.jpg',
+    images: [
+      '/images/casa-jardin.jpg',
+      '/images/villa-piscina.jpg',
+      '/images/casa-blanca.jpg',
+    ],
+    description:
+      'Casa moderna con jardín y espacios abiertos, pensada para la vida familiar. Ubicada en Carrasco, combina tranquilidad residencial con fácil acceso a la ciudad.',
+    amenities: ['Jardín', 'Garaje', 'Parrillero', 'Calefacción'],
     status: 'disponible',
     featured: true,
     createdAt: '2026-11-15',
@@ -72,6 +96,19 @@ export const properties = [
     bathrooms: 2,
     area: 120,
     image: '/images/atico-terraza.jpg',
+    images: [
+      '/images/atico-terraza.jpg',
+      '/images/piso-salon.jpg',
+      '/images/apartamento.jpg',
+    ],
+    description:
+      'Ático con terraza propia y vistas despejadas. Tres dormitorios, ambientes amplios y una ubicación privilegiada en Pocitos.',
+    amenities: [
+      'Terraza',
+      'Vista despejada',
+      'Ascensor',
+      'Aire acondicionado',
+    ],
     status: 'disponible',
     featured: false,
     createdAt: '2026-11-12',
@@ -90,6 +127,14 @@ export const properties = [
     bathrooms: 1,
     area: 45,
     image: '/images/estudio.jpg',
+    images: [
+      '/images/estudio.jpg',
+      '/images/apartamento.jpg',
+      '/images/loft.jpg',
+    ],
+    description:
+      'Estudio funcional y amueblado, ideal para una persona o pareja. A pasos del Parque Rodó, la rambla y los principales servicios.',
+    amenities: ['Amueblado', 'Ascensor', 'Cocina equipada'],
     status: 'disponible',
     featured: false,
     createdAt: '2026-11-10',
@@ -108,6 +153,14 @@ export const properties = [
     bathrooms: 2,
     area: 150,
     image: '/images/duplex.jpg',
+    images: [
+      '/images/duplex.jpg',
+      '/images/piso-salon.jpg',
+      '/images/casa-jardin.jpg',
+    ],
+    description:
+      'Dúplex familiar de tres dormitorios con patio y espacio de parrillero. Se ubica en Buceo, cerca de la rambla y de zona comercial.',
+    amenities: ['Patio', 'Garaje', 'Parrillero'],
     status: 'disponible',
     featured: false,
     createdAt: '2026-11-08',
@@ -126,6 +179,14 @@ export const properties = [
     bathrooms: 2,
     area: 105,
     image: '/images/piso-salon.jpg',
+    images: [
+      '/images/piso-salon.jpg',
+      '/images/atico-terraza.jpg',
+      '/images/apartamento.jpg',
+    ],
+    description:
+      'Piso reformado en el corazón de la Ciudad Vieja. Conserva el encanto del casco histórico con comodidades actuales.',
+    amenities: ['Reformado', 'Balcón', 'Ascensor'],
     status: 'disponible',
     featured: false,
     createdAt: '2026-11-05',
@@ -144,6 +205,14 @@ export const properties = [
     bathrooms: 3,
     area: 200,
     image: '/images/chalet.jpg',
+    images: [
+      '/images/chalet.jpg',
+      '/images/casa-jardin.jpg',
+      '/images/hero.jpg',
+    ],
+    description:
+      'Casa adosada con jardín, parrillero y garaje. Pensada para familias que buscan tranquilidad sin alejarse de los servicios.',
+    amenities: ['Jardín', 'Parrillero', 'Garaje'],
     status: 'disponible',
     featured: false,
     createdAt: '2026-11-02',
@@ -162,6 +231,14 @@ export const properties = [
     bathrooms: 1,
     area: 70,
     image: '/images/loft.jpg',
+    images: [
+      '/images/loft.jpg',
+      '/images/estudio.jpg',
+      '/images/apartamento.jpg',
+    ],
+    description:
+      'Loft con altillo, mucha luz natural y ambientes integrados. En Punta Carretas, cerca de la rambla y de todo lo necesario.',
+    amenities: ['Altillo', 'Luminoso', 'Ascensor'],
     status: 'disponible',
     featured: false,
     createdAt: '2026-10-28',
@@ -180,6 +257,14 @@ export const properties = [
     bathrooms: 4,
     area: 320,
     image: '/images/casa-blanca.jpg',
+    images: [
+      '/images/casa-blanca.jpg',
+      '/images/villa-piscina.jpg',
+      '/images/casa-jardin.jpg',
+    ],
+    description:
+      'Chalet familiar con piscina, jardín y amplios espacios comunes. A minutos de las playas de Punta del Este.',
+    amenities: ['Piscina', 'Jardín', 'Garaje', 'Seguridad'],
     status: 'vendida',
     featured: false,
     createdAt: '2026-10-20',

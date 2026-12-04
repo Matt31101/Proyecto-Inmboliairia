@@ -9,7 +9,8 @@ export const siteConfig = {
   email: 'contacto@ejemplo.com', // TODO: correo real de la inmobiliaria
   city: 'Montevideo', // TODO: ciudad real
   // Moneda y formato de todos los precios del sitio.
-  currency: 'UYU', // peso uruguayo
+  currency: 'UYU',
+  currencyName: 'pesos uruguayos',
   locale: 'es-UY',
   // Número de WhatsApp con prefijo de país y solo dígitos.
   // Ejemplo: 34600111222. Si está vacío, WhatsApp abre con el

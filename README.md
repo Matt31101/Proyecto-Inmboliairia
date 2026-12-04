@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 4 de 11 completada (portada y catálogo con buscador, filtros y diseño responsive).
+**Estado actual:** Etapa 5 de 11 completada (portada, catálogo y ficha de propiedad con galería y contacto).
 
 ## Tecnologías
 
@@ -78,7 +78,7 @@ Proyecto Inmobiliaria/
 │  ├─ favicon.svg          # Icono del sitio
 │  └─ images/              # Fotografías de ejemplo
 ├─ src/
-│  ├─ components/          # Header, Footer, Layout, tarjetas y filtros
+│  ├─ components/          # Header, Footer, Layout, tarjetas, filtros y galería
 │  ├─ data/
 │  │  └─ properties.js     # Datos de ejemplo (se sustituyen en la Etapa 7)
 │  ├─ lib/
@@ -125,7 +125,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 2 — Creación del proyecto React.
 - [x] Etapa 3 — Diseño de la página principal.
 - [x] Etapa 4 — Catálogo de propiedades.
-- [ ] Etapa 5 — Detalles de propiedades.
+- [x] Etapa 5 — Detalles de propiedades.
 - [ ] Etapa 6 — Configuración de Supabase.
 - [ ] Etapa 7 — Conexión de la base de datos.
 - [ ] Etapa 8 — Panel administrativo.
