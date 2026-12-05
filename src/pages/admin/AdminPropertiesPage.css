@@ -1,0 +1,336 @@
+.admin-page {
+  display: grid;
+  gap: var(--space-5);
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+.admin-notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.admin-notice--success {
+  color: #175b35;
+  background-color: #eaf6ef;
+  border: 1px solid #bfe3cd;
+}
+
+.admin-notice--error {
+  color: var(--color-danger);
+  background-color: #fdf1f0;
+  border: 1px solid #f5c9c5;
+}
+
+.admin-notice button {
+  flex: none;
+  padding: 0 0.25rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.admin-loading {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.admin-loading__spinner {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 3px solid var(--color-primary-soft);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: admin-loading-spin 0.8s linear infinite;
+}
+
+@keyframes admin-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: clamp(2.5rem, 6vw, 4rem) var(--space-5);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.admin-empty h2 {
+  font-size: 1.5rem;
+}
+
+.admin-empty p {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+}
+
+.admin-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.admin-summary strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  background-color: #faf9f6;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: var(--space-3) var(--space-4);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #fcfbf8;
+}
+
+.admin-property-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 250px;
+}
+
+.admin-property-cell img {
+  flex: none;
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+}
+
+.admin-property-cell__title {
+  display: block;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-property-cell__title:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.admin-property-cell p {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.admin-property-cell code {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill--disponible {
+  color: #175b35;
+  background-color: #e5f5ec;
+}
+
+.status-pill--reservada {
+  color: #7a5200;
+  background-color: #fdf1d6;
+}
+
+.status-pill--vendida {
+  color: #5f6461;
+  background-color: #ececea;
+}
+
+.status-pill--alquilada {
+  color: #1f4b75;
+  background-color: #e5eef7;
+}
+
+.admin-table__price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.admin-table__actions a,
+.admin-table__actions button {
+  padding: 0;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.admin-table__actions a:hover,
+.admin-table__actions button:hover {
+  color: var(--color-primary-dark);
+}
+
+.admin-table__actions .admin-table__delete {
+  color: var(--color-danger);
+}
+
+.admin-table__actions .admin-table__delete:hover {
+  color: #7f1912;
+}
+
+.admin-table__actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+@media (max-width: 780px) {
+  .admin-table-wrap {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tr,
+  .admin-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tr {
+    padding: var(--space-4);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .admin-table td {
+    display: grid;
+    grid-template-columns: 6.8rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 0.4rem 0;
+    border: 0;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .admin-table td[data-label="Propiedad"] {
+    display: block;
+    padding: 0 0 var(--space-3);
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .admin-table td[data-label="Propiedad"]::before {
+    display: none;
+  }
+
+  .admin-property-cell {
+    min-width: 0;
+  }
+
+  .admin-table__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-property-cell {
+    align-items: flex-start;
+  }
+
+  .admin-property-cell img {
+    width: 68px;
+    height: 52px;
+  }
+
+  .admin-table td {
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-loading__spinner {
+    animation: none;
+  }
+}

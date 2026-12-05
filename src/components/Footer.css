@@ -1,68 +1,93 @@
-.site-footer {
-  background-color: #14201c;
+﻿.site-footer {
+  position: relative;
+  background:
+    radial-gradient(800px 260px at 80% 0%, rgba(125, 226, 195, 0.1), transparent 70%),
+    linear-gradient(180deg, #12211d 0%, #0f1c18 100%);
   color: #b9c7c1;
 }
 
 .site-footer__inner {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 1fr;
-  gap: var(--space-6);
-  padding: var(--space-7) 0 var(--space-6);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: 3.5rem 0 2.5rem;
 }
 
 .site-footer__name {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
-  color: #ffffff;
+  font-size: 1.7rem;
+  color: #f2f8f6;
+  letter-spacing: -0.01em;
 }
 
 .site-footer__text {
-  max-width: 40ch;
-  margin-top: var(--space-3);
-  font-size: 0.95rem;
+  max-width: 38ch;
+  margin-top: 1rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #a9bbb5;
 }
 
 .site-footer__title {
-  margin-bottom: var(--space-3);
-  color: #8fa39a;
+  margin-bottom: 1rem;
+  color: #8fa8a0;
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .site-footer__nav a,
 .site-footer__contact a {
-  display: block;
-  padding: 0.3rem 0;
-  color: #d7e2dd;
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: #d5e3de;
   font-size: 0.95rem;
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .site-footer__nav a:hover,
 .site-footer__contact a:hover {
   color: #ffffff;
-  text-decoration: underline;
+  transform: translateX(2px);
 }
 
 .site-footer__contact p {
-  padding: 0.3rem 0;
+  padding: 0.35rem 0;
   font-size: 0.95rem;
 }
 
 .site-footer__bottom {
-  padding: var(--space-4) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 1.1rem 0 1.6rem;
+  border-top: 1px solid rgba(173, 198, 189, 0.16);
   color: #8fa39a;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+}
+
+.site-footer__admin {
+  color: #9fb3ab;
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.site-footer__admin:hover {
+  color: #e7f2ee;
+  border-bottom-color: rgba(231, 242, 238, 0.35);
 }
 
 @media (max-width: 780px) {
   .site-footer__inner {
     grid-template-columns: 1fr;
-    gap: var(--space-5);
+    gap: 1.75rem;
   }
 }

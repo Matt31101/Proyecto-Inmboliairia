@@ -31,6 +31,9 @@ function Footer() {
         <p>
           © {currentYear} {siteConfig.name}. Todos los derechos reservados.
         </p>
+        <Link className="site-footer__admin" to="/admin/login">
+          Acceso administrador
+        </Link>
       </div>
     </footer>
   )

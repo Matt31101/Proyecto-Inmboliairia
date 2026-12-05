@@ -25,3 +25,21 @@ export const propertyTypeOptions = [
   { value: 'atico', label: 'Ático' },
   { value: 'duplex', label: 'Dúplex' },
 ]
+
+/**
+ * Estados internos de una publicación.
+ * Solo las propiedades "disponible" aparecen en el sitio público.
+ */
+export const propertyStatusLabels = {
+  disponible: 'Disponible',
+  reservada: 'Reservada',
+  vendida: 'Vendida',
+  alquilada: 'Alquilada',
+}
+
+export const propertyStatusOptions = [
+  { value: 'disponible', label: 'Disponible' },
+  { value: 'reservada', label: 'Reservada' },
+  { value: 'vendida', label: 'Vendida' },
+  { value: 'alquilada', label: 'Alquilada' },
+]

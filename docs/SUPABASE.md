@@ -87,8 +87,8 @@ y se niega a continuar si detecta `service_role`.
 | Cliente en `src/lib/supabaseClient.js` | Listo |
 | Verificador `npm run db:check` | Listo; confirma tablas, datos y RLS |
 | Tablas, relaciones y RLS | Creadas y verificadas (Etapa 7) |
-| Inicio de sesión del administrador | Etapa 8 |
-| Almacenamiento de fotografías | Etapa 8 |
+| Inicio de sesión del administrador | Listo (Etapa 8) |
+| Almacenamiento de fotografías | Listo (Etapa 8; ejecutar migración de Storage) |
 
 Si falta configuración, la web usa los datos de ejemplo de
 `src/data/properties.js` para poder seguir trabajando sin conexión.
@@ -150,4 +150,21 @@ mayúsculas, como en la Etapa 4.
   proyecto, no el navegador.
 - El esquema usa permisos explícitos y RLS. Aunque alguien conozca la clave
   pública, la base no le devuelve propiedades retiradas ni consultas privadas.
-- La Etapa 8 crea el usuario administrador y asigna su rol.
+
+## 10. Activar el panel de administración (Etapa 8)
+
+1. **Crear el usuario administrador** en Supabase: Authentication → Users → Add user (correo + contraseña).
+2. **Asignar el rol admin** (SQL Editor), reemplazando el correo:
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'tu-correo@ejemplo.com';
+```
+
+3. **Crear el bucket de fotografías** ejecutando la migración
+   [`supabase/migrations/20261204010000_property_images_storage.sql`](../supabase/migrations/20261204010000_property_images_storage.sql)
+   en el SQL Editor (igual que el esquema de la Etapa 7).
+4. Inicia sesión en `http://localhost:5173/admin/login` y prueba crear/editar/eliminar una propiedad.
+
+> Nota: si el usuario ya tenía sesión, debe cerrar sesión y volver a entrar para que el rol nuevo quede en el token.

@@ -1,0 +1,226 @@
+.admin-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: 100svh;
+  background-color: var(--color-bg);
+}
+
+.admin-login__visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+}
+
+.admin-login__visual > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-login__visual::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(
+    160deg,
+    rgba(21, 63, 53, 0.82),
+    rgba(21, 63, 53, 0.42) 55%,
+    rgba(21, 63, 53, 0.7)
+  );
+}
+
+.admin-login__visual-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: #ffffff;
+}
+
+.admin-login__brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-3);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-login__brand:hover {
+  color: #ffffff;
+}
+
+.admin-login__brand img {
+  padding: 0.15rem;
+  background-color: #ffffff;
+  border-radius: 9px;
+}
+
+.admin-login__pitch {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 34rem;
+  padding-bottom: clamp(1rem, 6vh, 4rem);
+}
+
+.admin-login__pitch-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.admin-login__pitch-text {
+  max-width: 38ch;
+  margin-top: var(--space-3);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 1rem;
+}
+
+.admin-login__panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.admin-login__form-wrap {
+  display: grid;
+  gap: var(--space-2);
+  width: min(420px, 100%);
+}
+
+.admin-login__back {
+  justify-self: start;
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.admin-login__back:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.admin-login__mobile-brand {
+  display: none;
+}
+
+.admin-login h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+}
+
+.admin-login__lead {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.admin-login__form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.admin-login__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-login__field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.admin-login__field input {
+  width: 100%;
+  padding: 0.72rem 0.8rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.admin-login__field input:hover {
+  border-color: #cbd6d0;
+}
+
+.admin-login__field input:focus {
+  border-color: var(--color-primary);
+}
+
+.admin-login__error {
+  padding: 0.65rem 0.8rem;
+  color: var(--color-danger);
+  background-color: #fdf1f0;
+  border: 1px solid #f5c9c5;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.admin-login__submit {
+  width: 100%;
+  margin-top: var(--space-1);
+  padding-block: 0.85rem;
+}
+
+.admin-login__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.admin-login__help {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .admin-login {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-login__visual {
+    display: none;
+  }
+
+  .admin-login__panel {
+    min-height: 100svh;
+  }
+
+  .admin-login__mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .admin-login__mobile-brand img {
+    padding: 0.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+  }
+
+  .admin-login__back {
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-login__panel {
+    padding: var(--space-5) var(--space-4);
+  }
+}

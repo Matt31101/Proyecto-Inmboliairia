@@ -267,12 +267,27 @@ meses y para no repetir debates ya resueltos.
   esquema versionado permite recrear el proyecto y revisar los cambios. Las
   reglas de visibilidad quedan en la base y no dependen del navegador.
 - **Comprobación:** `npm run db:check` confirma que las tablas existen, que se
-  leen las propiedades disponibles y que RLS oculta las demás. La Etapa 8
-  asignará el rol `admin` al usuario del panel.
+  leen las propiedades disponibles y que RLS oculta las demás.
 - **Respaldo local:** `src/data/properties.js` se conserva para que la web
   funcione sin configuración y como referencia de los datos iniciales.
 - **Alternativa descartada:** crear las tablas a mano sin archivo versionado
   (imposible de reproducir y fácil de dejar incompleto).
+
+## 27. Panel administrativo con Supabase Auth y RLS
+
+- **Decisión:** el panel vive bajo `/admin` y usa Supabase Auth (correo y
+  contraseña) para la sesión. La autorización no depende del frontend: solo se
+  considera administrador a quien tiene `app_metadata.role = "admin"`.
+- **Protección:** `ProtectedRoute` bloquea el renderizado de páginas privadas
+  si no hay sesión de administrador. Además, las tablas y el bucket de fotos
+  exigen el rol `admin` por RLS/políticas de Storage.
+- **CRUD:** el administrador puede listar, crear, editar y eliminar propiedades.
+  Las fotos se suben a un bucket público `property-images`; la lectura es
+  pública, pero la escritura/borrado queda reservada al admin.
+- **Motivo:** resolver la gestión real del catálogo (Etapa 8) sin crear un
+  backend propio y manteniendo la seguridad en la base de datos.
+- **Alternativa descartada:** proteger solo con rutas ocultas en el frontend
+  (inseguro) o usar `user_metadata` para el rol (el usuario podría modificarlo).
 
 ---
 
@@ -296,3 +311,4 @@ meses y para no repetir debates ya resueltos.
 | 2026-12-04 | Etapa 5: ficha de propiedad, galería, características y contacto. |
 | 2026-12-04 | Etapa 6: cliente de Supabase, variables de entorno y verificador de conexión. |
 | 2026-12-04 | Etapa 7: esquema y RLS, datos iniciales y catálogo conectado a Supabase. |
+| 2026-12-04 | Etapa 8: panel admin con login, protección por rol y CRUD de propiedades. |

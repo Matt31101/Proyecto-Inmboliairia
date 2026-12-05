@@ -5,7 +5,7 @@ import { supabase } from './supabaseClient'
  * Columnas que necesita la interfaz. Se piden de forma explícita para
  * no depender de columnas internas que se añadan en el futuro.
  */
-const PROPERTY_COLUMNS = `
+export const PROPERTY_COLUMNS = `
   id,
   slug,
   title,
@@ -30,7 +30,7 @@ const PROPERTY_COLUMNS = `
  * Convierte una fila de PostgreSQL (snake_case) al formato que usan
  * los componentes de React (camelCase).
  */
-function mapProperty(row) {
+export function mapProperty(row) {
   const images =
     Array.isArray(row.images) && row.images.length > 0
       ? row.images

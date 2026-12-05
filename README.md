@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 7 de 11 completada (portada, catálogo y ficha de propiedad leen las propiedades desde Supabase con RLS).
+**Estado actual:** Etapa 8 de 11 completada (panel de administración con acceso privado y CRUD de propiedades).
 
 ## Tecnologías
 
@@ -142,7 +142,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 5 — Detalles de propiedades.
 - [x] Etapa 6 — Configuración de Supabase (cliente y verificación listos).
 - [x] Etapa 7 — Conexión de la base de datos (esquema, RLS y datos reales).
-- [ ] Etapa 8 — Panel administrativo.
+- [x] Etapa 8 — Panel administrativo.
 - [ ] Etapa 9 — Automatización de consultas.
 - [ ] Etapa 10 — Seguridad y pruebas.
 - [ ] Etapa 11 — Optimización y publicación.
