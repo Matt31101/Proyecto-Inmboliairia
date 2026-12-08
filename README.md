@@ -4,7 +4,7 @@ Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 8 de 11 completada (panel de administración con acceso privado y CRUD de propiedades).
+**Estado actual:** Etapa 10 completada. Etapa 11 preparada para Netlify; falta elegir el dominio para canonical y sitemap.
 
 ## Tecnologías
 
@@ -67,22 +67,38 @@ automáticamente con el formato local (`UYU 19.500.000`).
 | `npm run build` | Genera la versión de producción en `dist/` |
 | `npm run preview` | Previsualiza localmente la versión de producción |
 | `npm run lint` | Revisa el código con Oxlint |
+| `npm test` | Ejecuta las pruebas automatizadas con `node --test` |
 | `npm run supabase:check` | Verifica la URL y la clave pública de Supabase |
 | `npm run db:check` | Comprueba tablas, datos y RLS de la base de datos |
+| `npm run security:check` | Busca claves secretas en `src/`; las pruebas RLS remotas requieren una base de prueba desechable |
+
+## Publicación y SEO
+
+El proveedor preparado es Netlify. [`netlify.toml`](netlify.toml) define `npm run build`, la publicación de `dist`, el fallback de rutas SPA y cabeceras de seguridad y caché. La app actualiza título, descripción y Open Graph por ruta; acceso administrador, panel y 404 se marcan `noindex`. No hay canonical ni sitemap absoluto hasta definir el dominio. La configuración es client-side y no prerenderiza metadata para bots que no ejecutan JavaScript.
+
+Antes de publicar, sustituye el nombre, correo y datos de contacto de ejemplo en `src/lib/siteConfig.js` y configura en Netlify las variables públicas de Supabase indicadas en `docs/SUPABASE.md`. No cargues claves `service_role` o `sb_secret` en el frontend.
+
+Por seguridad, `security:check` no consulta ni modifica Supabase por defecto. Para las pruebas RLS remotas se deben proporcionar `INMOBILIARIA_SECURITY_TEST_URL`, `INMOBILIARIA_SECURITY_TEST_KEY` y `INMOBILIARIA_SECURITY_TEST_CONFIRM=BASE_DE_PRUEBA_DESECHABLE` para un proyecto separado de la URL de `.env.local`. Si una política permite una escritura, los datos de prueba podrían quedar en ese proyecto desechable.
 
 ## Estructura del proyecto
 
 ```text
 Proyecto Inmobiliaria/
 ├─ docs/
+│  ├─ constitution.md      # Principios verificables del proyecto
+│  ├─ producto.md          # Reglas y formatos de la aplicación
 │  ├─ DECISIONES.md        # Registro de decisiones técnicas
-│  └─ SUPABASE.md          # Guía para crear el proyecto y configurar las claves
+│  └─ SUPABASE.md          # Guía de configuración de Supabase
+├─ netlify.toml            # Build, rutas SPA y cabeceras del alojamiento
 ├─ public/
 │  ├─ favicon.svg          # Icono del sitio
 │  └─ images/              # Fotografías de ejemplo
 ├─ scripts/
 │  ├─ check-database.mjs   # Comprueba tablas, datos y RLS
+│  ├─ check-security.mjs   # Escaneo local y sondas RLS optativas aisladas
 │  └─ check-supabase.mjs   # Verificador de la conexión con Supabase
+├─ specs/                  # Specs activas y plantilla
+├─ tests/                  # Pruebas automatizadas con node:test
 ├─ src/
 │  ├─ components/          # Header, Footer, Layout, tarjetas, filtros y galería
 │  ├─ data/
@@ -128,7 +144,7 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 
 ## Seguridad
 
-- El panel de administración usará autenticación de Supabase.
+- El panel de administración usa autenticación de Supabase.
 - Las operaciones de escritura están protegidas por políticas RLS.
 - Los formularios se validan antes de enviar datos.
 - Las consultas de interesados solo pueden leerlas administradores autenticados.
@@ -143,9 +159,9 @@ VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
 - [x] Etapa 6 — Configuración de Supabase (cliente y verificación listos).
 - [x] Etapa 7 — Conexión de la base de datos (esquema, RLS y datos reales).
 - [x] Etapa 8 — Panel administrativo.
-- [ ] Etapa 9 — Automatización de consultas.
-- [ ] Etapa 10 — Seguridad y pruebas.
-- [ ] Etapa 11 — Optimización y publicación.
+- [x] Etapa 9 — Automatización de consultas.
+- [x] Etapa 10 — Seguridad y pruebas.
+- [ ] Etapa 11 — Preparación lista; falta dominio para canonical y sitemap.
 
 ## Convención de commits
 
@@ -175,3 +191,9 @@ las propiedades cuando esté listo el panel de administración.
 - Casa adosada: `photo-1568605114967-8130f3a36994`
 - Loft: `photo-1493809842364-78817add7ffb`
 - Chalet vendido: `photo-1564013799919-ab600027ffc6`
+---
+
+## Licencia
+
+Este repositorio incluye un archivo LICENCIA (y LICENSE) con los términos de uso.
+Las fotografías de ejemplo en public/images/ provienen de Unsplash y mantienen su licencia original.
