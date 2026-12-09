@@ -1,0 +1,21 @@
+.share-property {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.share-property__status {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.share-property__url {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.8rem;
+}

@@ -94,7 +94,7 @@ try {
   console.log('✅ Conexión correcta con Supabase.')
   console.log(`   Proyecto: ${url}`)
   console.log('   Clave pública válida (anon/publishable).')
-  console.log('   Siguiente paso: crear las tablas y políticas en la Etapa 7.')
+  console.log('   Ejecuta npm run db:check para revisar tablas y políticas RLS.')
 } catch (error) {
   console.error('❌ No se pudo conectar con Supabase.')
   console.error(`   ${error.message}`)

@@ -14,6 +14,8 @@ function Layout() {
 
   return (
     <div className="site">
+      <div className="grain" aria-hidden="true" />
+
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>

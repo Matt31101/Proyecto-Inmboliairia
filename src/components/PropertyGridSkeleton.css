@@ -1,14 +1,14 @@
 .property-skeleton {
   overflow: hidden;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
 .property-skeleton__media {
   aspect-ratio: 3 / 2;
-  background: var(--color-primary-soft);
+  background: var(--surface-2);
 }
 
 .property-skeleton__body {
@@ -21,7 +21,7 @@
   display: block;
   height: 0.8rem;
   border-radius: 999px;
-  background: var(--color-primary-soft);
+  background: var(--surface-2);
 }
 
 .property-skeleton__line--price {
@@ -54,7 +54,7 @@
   }
 
   50% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
 }
 

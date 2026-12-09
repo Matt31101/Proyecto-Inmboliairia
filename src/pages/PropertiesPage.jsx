@@ -1,35 +1,52 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import DataError from '../components/DataError'
 import PropertyCard from '../components/PropertyCard'
 import PropertyFilters from '../components/PropertyFilters'
 import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
-import { getAvailableProperties } from '../lib/propertiesApi'
+import Reveal from '../components/Reveal'
+import ShinyText from '../components/reactbits/ShinyText'
 import {
-  operationLabels,
-  propertyTypeLabels,
-} from '../lib/propertyLabels'
-import { normalizeText } from '../lib/text'
+  FAVORITE_SLUGS_KEY,
+  isFavoriteSlug,
+  isSavedSearch,
+  SAVED_SEARCHES_KEY,
+  useBrowserList,
+} from '../lib/browserPreferences'
+import { getAvailableProperties } from '../lib/propertiesApi'
+import { operationLabels, propertyTypeLabels } from '../lib/propertyLabels'
+import {
+  filterAndSortProperties,
+  hasActiveFilters,
+  initialFilters,
+  readFiltersFromParams,
+  writeFiltersToParams,
+} from '../lib/propertyCatalog'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import './PropertiesPage.css'
 
-/**
- * Valores iniciales de los filtros.
- * Se usan al entrar por primera vez y al pulsar "Limpiar filtros".
- */
-const initialFilters = {
-  query: '',
-  operation: 'todas',
-  propertyType: 'todos',
-  bedrooms: '',
-  minPrice: '',
-  maxPrice: '',
-  sort: 'recientes',
-}
-
 function PropertiesPage() {
-  const [filters, setFilters] = useState(initialFilters)
+  useDocumentTitle('Catálogo de propiedades', {
+    description:
+      'Explorá casas y apartamentos disponibles para comprar o alquilar en Uruguay. Filtrá por zona, tipo, dormitorios y precio.',
+  })
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramsKey = searchParams.toString()
+  const [syncedParamsKey, setSyncedParamsKey] = useState(paramsKey)
+  const [filters, setFilters] = useState(() => readFiltersFromParams(searchParams))
   const [properties, setProperties] = useState([])
   const [loadStatus, setLoadStatus] = useState('loading')
   const [reloadToken, setReloadToken] = useState(0)
+  const favorites = useBrowserList(FAVORITE_SLUGS_KEY, isFavoriteSlug)
+  const savedSearches = useBrowserList(SAVED_SEARCHES_KEY, isSavedSearch)
+  const [saveMessage, setSaveMessage] = useState('')
+
+  // Si se llega desde otra página con nuevos parámetros en la URL
+  // (por ejemplo /propiedades?zona=Pocitos), sincronizamos los filtros.
+  if (syncedParamsKey !== paramsKey) {
+    setSyncedParamsKey(paramsKey)
+    setFilters(readFiltersFromParams(new URLSearchParams(paramsKey)))
+  }
 
   // Carga las propiedades desde Supabase al entrar en el catálogo.
   useEffect(() => {
@@ -64,110 +81,99 @@ function PropertiesPage() {
 
   function resetFilters() {
     setFilters(initialFilters)
+    setSearchParams({}, { replace: true })
   }
 
-  const hasFilters =
-    filters.query.trim() !== '' ||
-    filters.operation !== 'todas' ||
-    filters.propertyType !== 'todos' ||
-    filters.bedrooms !== '' ||
-    filters.minPrice !== '' ||
-    filters.maxPrice !== ''
+  const hasFilters = hasActiveFilters(filters)
+  const serializedSearch = writeFiltersToParams(filters).toString()
+
+  function saveCurrentSearch() {
+    if (!hasFilters) return
+    if (!savedSearches.available) {
+      setSaveMessage('No se pueden guardar búsquedas en este navegador.')
+      return
+    }
+    if (savedSearches.items.some((item) => item.query === serializedSearch)) {
+      setSaveMessage('Esta búsqueda ya está guardada.')
+      return
+    }
+
+    const label = [
+      filters.query.trim(),
+      filters.operation !== 'todas' ? operationLabels[filters.operation] : '',
+      filters.propertyType !== 'todos' ? propertyTypeLabels[filters.propertyType] : '',
+      filters.bedrooms ? `${filters.bedrooms}+ dormitorios` : '',
+      filters.minPrice ? `desde ${filters.minPrice}` : '',
+      filters.maxPrice ? `hasta ${filters.maxPrice}` : '',
+      filters.sort !== 'recientes' ? filters.sort.replaceAll('-', ' ') : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
+
+    const saved = savedSearches.update((current) => [
+      ...current,
+      { label: label || 'Búsqueda personalizada', query: serializedSearch },
+    ])
+    setSaveMessage(saved ? 'Búsqueda guardada en este navegador.' : 'No se pudo guardar la búsqueda.')
+  }
 
   /**
    * useMemo evita recalcular la lista en cada render.
    * Solo se recalcula cuando cambian los filtros.
    */
-  const results = useMemo(() => {
-    const query = normalizeText(filters.query)
-    const minPrice =
-      filters.minPrice === '' ? null : Number(filters.minPrice)
-    const maxPrice =
-      filters.maxPrice === '' ? null : Number(filters.maxPrice)
-    const minBedrooms =
-      filters.bedrooms === '' ? null : Number(filters.bedrooms)
-
-    const filtered = properties.filter((property) => {
-      if (query) {
-        const searchable = normalizeText(
-          [
-            property.title,
-            property.location,
-            property.city,
-            propertyTypeLabels[property.propertyType],
-            operationLabels[property.operation],
-          ].join(' '),
-        )
-
-        if (!searchable.includes(query)) return false
-      }
-
-      if (
-        filters.operation !== 'todas' &&
-        property.operation !== filters.operation
-      ) {
-        return false
-      }
-
-      if (
-        filters.propertyType !== 'todos' &&
-        property.propertyType !== filters.propertyType
-      ) {
-        return false
-      }
-
-      if (minBedrooms !== null && property.bedrooms < minBedrooms) {
-        return false
-      }
-
-      if (minPrice !== null && property.price < minPrice) return false
-      if (maxPrice !== null && property.price > maxPrice) return false
-
-      return true
-    })
-
-    // Copiamos antes de ordenar para no modificar los datos originales.
-    const sorted = [...filtered]
-
-    switch (filters.sort) {
-      case 'precio-asc':
-        sorted.sort((a, b) => a.price - b.price)
-        break
-      case 'precio-desc':
-        sorted.sort((a, b) => b.price - a.price)
-        break
-      case 'superficie':
-        sorted.sort((a, b) => b.area - a.area)
-        break
-      default:
-        sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    }
-
-    return sorted
-  }, [filters, properties])
+  const results = useMemo(
+    () => filterAndSortProperties(properties, filters),
+    [filters, properties],
+  )
 
   return (
     <section className="catalog">
       <div className="container">
-        <header className="catalog__header">
-          <p className="eyebrow">Catálogo</p>
-          <h1>Encuentra tu próxima propiedad</h1>
-          <p className="catalog__lead">
-            Explora las propiedades disponibles y filtra por operación, tipo,
-            dormitorios o precio para acotar la búsqueda. Todos los precios
-            están expresados en pesos uruguayos (UYU).
+        <Reveal as="header" className="catalog__header">
+          <p className="eyebrow">
+            <ShinyText
+              text="Catálogo"
+              color="#a9c7b4"
+              shineColor="#ffffff"
+              speed={3}
+              shineWidth={60}
+            />
           </p>
-        </header>
+          <h1>Encontrá tu próxima propiedad</h1>
+          <p className="catalog__lead">
+            Explorá las propiedades disponibles y filtrá por operación, tipo,
+            dormitorios o precio para acotar la búsqueda. Los precios se
+            muestran en la moneda de cada publicación.
+          </p>
+        </Reveal>
 
-        <PropertyFilters
-          filters={filters}
-          onChange={handleFilterChange}
-          onReset={resetFilters}
-          hasFilters={hasFilters}
-          resultCount={results.length}
-          totalCount={properties.length}
-          isLoading={loadStatus === 'loading'}
-        />
+        <Reveal className="catalog__filter-block" delay={80}>
+          <PropertyFilters
+            filters={filters}
+            onChange={handleFilterChange}
+            onReset={resetFilters}
+            hasFilters={hasFilters}
+            resultCount={results.length}
+            totalCount={properties.length}
+            isLoading={loadStatus === 'loading'}
+          />
+          <div className="catalog__saved-actions">
+            <button
+              className="btn btn--ghost"
+              type="button"
+              disabled={!hasFilters || !savedSearches.available}
+              onClick={saveCurrentSearch}
+            >
+              Guardar búsqueda
+            </button>
+            <Link className="catalog__saved-link" to="/guardados">
+              Mis guardados ({favorites.items.length} favoritos · {savedSearches.items.length} búsquedas)
+            </Link>
+          </div>
+          <p className="catalog__saved-status" role="status" aria-live="polite">
+            {saveMessage}
+          </p>
+        </Reveal>
 
         {loadStatus === 'loading' && (
           <div className="catalog__grid">
@@ -185,8 +191,10 @@ function PropertiesPage() {
 
         {loadStatus === 'ready' && results.length > 0 && (
           <div className="property-grid catalog__grid">
-            {results.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+            {results.map((property, index) => (
+              <Reveal key={property.id} delay={(index % 3) * 90}>
+                <PropertyCard property={property} index={index} />
+              </Reveal>
             ))}
           </div>
         )}
@@ -195,7 +203,7 @@ function PropertiesPage() {
           <div className="catalog__empty">
             <h2>No encontramos propiedades con esos filtros</h2>
             <p>
-              Prueba a ampliar el rango de precio, cambiar la operación o
+              Probá ampliar el rango de precio, cambiar la operación o
               eliminar algún filtro.
             </p>
             <button

@@ -1,0 +1,128 @@
+.contact {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.contact__glow {
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: 900px;
+  height: 620px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 199, 180, 0.11), transparent 62%);
+  pointer-events: none;
+}
+
+.contact__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.contact__title {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 340;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.contact__title em {
+  color: var(--sage);
+  font-style: italic;
+  font-weight: 320;
+}
+
+.contact__lead {
+  max-width: 42ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.contact__magnet {
+  display: inline-flex;
+}
+
+.contact__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  transition: color 0.2s var(--ease);
+}
+
+.contact__phone:hover {
+  color: var(--fg);
+}
+
+.contact__trust {
+  display: grid;
+  gap: 10px;
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.contact__trust li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact__trust li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.contact__card.spotlight-card {
+  padding: 32px;
+  border-radius: 24px;
+}
+
+@media (max-width: 900px) {
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__card.spotlight-card {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__card.spotlight-card {
+    padding: 22px 18px;
+  }
+}
+.contact__owner-link {
+  display: inline-flex;
+  margin-top: 1rem;
+  color: var(--brass);
+  font-size: 0.88rem;
+  text-underline-offset: 4px;
+}
+

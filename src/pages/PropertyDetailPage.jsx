@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PagePlaceholder from '../components/PagePlaceholder'
+import FavoriteButton from '../components/FavoriteButton'
 import PropertyGallery from '../components/PropertyGallery'
+import SharePropertyButton from '../components/SharePropertyButton'
 import WhatsAppLink from '../components/WhatsAppLink'
 import { formatPrice } from '../lib/format'
 import { getPropertyBySlug } from '../lib/propertiesApi'
@@ -10,6 +12,7 @@ import {
   propertyTypeLabels,
 } from '../lib/propertyLabels'
 import { siteConfig } from '../lib/siteConfig'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import './PropertyDetailPage.css'
 
 function LocationIcon() {
@@ -33,6 +36,13 @@ function PropertyDetailPage() {
   // Si el slug cambia, se considera cargando hasta recibir su resultado.
   const loadStatus = result.slug === slug ? result.status : 'loading'
   const property = result.slug === slug ? result.property : null
+
+  useDocumentTitle(property?.title ?? 'Detalle de propiedad', {
+    description:
+      property?.description ||
+      'Consultá los detalles de esta propiedad en venta o alquiler en Uruguay.',
+    noIndex: loadStatus !== 'ready' || !property,
+  })
 
   useEffect(() => {
     let cancelled = false
@@ -72,7 +82,7 @@ function PropertyDetailPage() {
       <PagePlaceholder
         eyebrow="Error de conexión"
         title="No pudimos cargar esta propiedad"
-        description="Revisa tu conexión a internet e inténtalo de nuevo. La propiedad sigue guardada en la base de datos."
+        description="Revisá tu conexión a internet e intentá de nuevo. La propiedad sigue guardada en la base de datos."
       >
         <button
           className="btn btn--primary"
@@ -91,7 +101,7 @@ function PropertyDetailPage() {
       <PagePlaceholder
         eyebrow="Propiedad no disponible"
         title="No encontramos esta propiedad"
-        description="Puede que se haya vendido o alquilado, o que el enlace no sea correcto. En el catálogo encontrarás las propiedades que siguen disponibles."
+        description="Puede que se haya vendido o alquilado, o que el enlace no sea correcto. En el catálogo vas a encontrar las propiedades que siguen disponibles."
       >
         <Link className="btn btn--primary" to="/propiedades">
           Ver propiedades disponibles
@@ -108,6 +118,7 @@ function PropertyDetailPage() {
     price,
     currency,
     location,
+    city,
     bedrooms,
     bathrooms,
     area,
@@ -143,6 +154,24 @@ function PropertyDetailPage() {
             <LocationIcon />
             {location}
           </p>
+
+          <div className="property-detail__quick-actions">
+            <FavoriteButton slug={slug} title={title} />
+            <SharePropertyButton slug={slug} title={title} />
+            <a
+              className="property-detail__map-link"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                location && city && !location.toLocaleLowerCase().includes(city.toLocaleLowerCase())
+                  ? `${location}, ${city}`
+                  : location || city,
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LocationIcon />
+              Ver zona en el mapa
+            </a>
+          </div>
 
           <ul className="property-detail__summary">
             <li>

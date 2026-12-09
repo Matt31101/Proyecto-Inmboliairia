@@ -16,15 +16,15 @@
 }
 
 .admin-notice--success {
-  color: #175b35;
-  background-color: #eaf6ef;
-  border: 1px solid #bfe3cd;
+  color: var(--sage-strong);
+  background-color: rgba(169, 199, 180, 0.1);
+  border: 1px solid rgba(169, 199, 180, 0.28);
 }
 
 .admin-notice--error {
   color: var(--color-danger);
-  background-color: #fdf1f0;
-  border: 1px solid #f5c9c5;
+  background-color: rgba(201, 106, 106, 0.1);
+  border: 1px solid rgba(201, 106, 106, 0.28);
 }
 
 .admin-notice button {
@@ -118,7 +118,7 @@
   letter-spacing: 0.08em;
   text-align: left;
   text-transform: uppercase;
-  background-color: #faf9f6;
+  background-color: var(--surface-2);
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
@@ -134,7 +134,7 @@
 }
 
 .admin-table tbody tr:hover {
-  background-color: #fcfbf8;
+  background-color: rgba(241, 238, 231, 0.035);
 }
 
 .admin-property-cell {
@@ -185,23 +185,23 @@
 }
 
 .status-pill--disponible {
-  color: #175b35;
-  background-color: #e5f5ec;
+  color: var(--sage-strong);
+  background-color: rgba(169, 199, 180, 0.12);
 }
 
 .status-pill--reservada {
-  color: #7a5200;
-  background-color: #fdf1d6;
+  color: var(--brass);
+  background-color: rgba(201, 168, 106, 0.14);
 }
 
 .status-pill--vendida {
-  color: #5f6461;
-  background-color: #ececea;
+  color: var(--muted);
+  background-color: rgba(241, 238, 231, 0.08);
 }
 
 .status-pill--alquilada {
-  color: #1f4b75;
-  background-color: #e5eef7;
+  color: #a9c7d8;
+  background-color: rgba(93, 151, 183, 0.14);
 }
 
 .admin-table__price {

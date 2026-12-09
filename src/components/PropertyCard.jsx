@@ -1,9 +1,21 @@
 import { Link } from 'react-router-dom'
+import FavoriteButton from './FavoriteButton'
+import PropertyImage from './PropertyImage'
+import { Area, ArrowUpRight, Bath, Bed, Pin } from './Icons'
+import GlareHover from './reactbits/GlareHover'
+import SpotlightCard from './reactbits/SpotlightCard'
 import { formatPrice } from '../lib/format'
-import { operationLabels } from '../lib/propertyLabels'
+import { operationLabels, propertyStatusLabels } from '../lib/propertyLabels'
 import './PropertyCard.css'
 
-function PropertyCard({ property }) {
+const statusClass = {
+  disponible: 'is-available',
+  reservada: 'is-reserved',
+  vendida: 'is-sold',
+  alquilada: 'is-sold',
+}
+
+function PropertyCard({ property, index = 0 }) {
   const {
     slug,
     title,
@@ -15,45 +27,92 @@ function PropertyCard({ property }) {
     bathrooms,
     area,
     image,
+    status = 'disponible',
   } = property
 
   const operationLabel = operationLabels[operation] ?? operationLabels.venta
+  const statusLabel = propertyStatusLabels[status] ?? propertyStatusLabels.disponible
 
   return (
-    <article className="property-card">
+    <article className="pcard" style={{ '--i': index }}>
       <Link
-        className="property-card__media"
+        className="pcard__link"
         to={`/propiedades/${slug}`}
-        aria-label={`Ver ${title}`}
+        aria-label={`Ver ${title}, ${location}`}
       >
-        <img
-          src={image}
-          alt={`Fotografía de ${title}`}
-          width="800"
-          height="533"
-          loading="lazy"
-          decoding="async"
-        />
-        <span className="property-card__tag">{operationLabel}</span>
+        <SpotlightCard
+          className="pcard__card"
+          theme="dark"
+          spotlightColor="rgba(169, 199, 180, 0.9)"
+          intensity={0.1}
+          spotlightSize={300}
+          borderGlow={0.55}
+          grain={0.1}
+          style={{
+            background: 'var(--surface)',
+            '--spotlight-card-border': 'var(--line)',
+            '--spotlight-card-shadow': 'none',
+          }}
+        >
+          <GlareHover
+            className="pcard__media"
+            width="100%"
+            height="auto"
+            borderRadius="0"
+            borderColor="transparent"
+            glareColor="#e7f0e8"
+            glareOpacity={0.2}
+            glareSize={36}
+            transitionDuration={900}
+            variant="streak"
+          >
+            <PropertyImage
+              src={image}
+              alt={`Fotografía de ${title}`}
+              loading="lazy"
+              width="800"
+              height="600"
+            />
+            <span className="pcard__op">{operationLabel}</span>
+            <span className={`pcard__status ${statusClass[status] ?? ''}`}>
+              <span className="pcard__dot" aria-hidden="true" />
+              {statusLabel}
+            </span>
+          </GlareHover>
+
+          <div className="pcard__body">
+            <p className="pcard__area">
+              <Pin size={14} />
+              {location}
+            </p>
+
+            <h3 className="pcard__title">{title}</h3>
+
+            <ul className="pcard__meta">
+              <li>
+                <Bed size={16} />
+                {bedrooms} dorm.
+              </li>
+              <li>
+                <Bath size={16} />
+                {bathrooms} baños
+              </li>
+              <li>
+                <Area size={16} />
+                {area} m²
+              </li>
+            </ul>
+
+            <div className="pcard__foot">
+              <p className="pcard__price">{formatPrice(price, operation, currency)}</p>
+              <span className="pcard__arrow" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
+            </div>
+          </div>
+        </SpotlightCard>
       </Link>
-
-      <div className="property-card__body">
-        <p className="property-card__price">
-          {formatPrice(price, operation, currency)}
-        </p>
-
-        <h3 className="property-card__title">
-          <Link to={`/propiedades/${slug}`}>{title}</Link>
-        </h3>
-
-        <p className="property-card__location">{location}</p>
-
-        <ul className="property-card__features">
-          <li>{bedrooms} dorm.</li>
-          <li>{bathrooms} baños</li>
-          <li>{area} m²</li>
-        </ul>
-      </div>
+      <FavoriteButton slug={slug} title={title} className="pcard__favorite" />
     </article>
   )
 }

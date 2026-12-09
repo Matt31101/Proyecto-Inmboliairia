@@ -1,4 +1,4 @@
-import { normalizeText } from './text'
+import { normalizeText } from './text.js'
 
 /**
  * Convierte un título en una dirección válida para la URL.

@@ -5,7 +5,7 @@
 export const siteConfig = {
   name: 'Proyecto Inmobiliaria',
   description:
-    'Compra, alquiler y acompañamiento para encontrar tu próximo hogar.',
+    'Compra, alquiler y acompañamiento para encontrar tu próximo hogar en Uruguay.',
   email: 'contacto@ejemplo.com', // TODO: correo real de la inmobiliaria
   city: 'Montevideo', // TODO: ciudad real
   // Moneda y formato de todos los precios del sitio.

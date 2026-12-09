@@ -5,7 +5,6 @@ descartamos**. Sirve para que el proyecto siga siendo comprensible dentro de
 meses y para no repetir debates ya resueltos.
 
 ---
-
 ## 1. Aplicación SPA con React + Vite
 
 - **Decisión:** una Single Page Application construida con React y Vite.
@@ -290,14 +289,38 @@ meses y para no repetir debates ya resueltos.
   (inseguro) o usar `user_metadata` para el rol (el usuario podría modificarlo).
 
 ---
+## 28. Gestión de consultas de interesados (Etapa 9)
+
+- **Decisión:** centralizar el envío de consultas públicas en `LeadForm` (`src/components/LeadForm.jsx`) y `inquiriesApi.js` (`createInquiry`, `getAllInquiries`, `updateInquiryStatus`), conectado a `/contacto`, al bloque de contacto de la portada y a la sección `/admin/consultas`.
+- **Flujo:** desde `/propiedades/:slug`, "Solicitar información" enlaza a `/contacto?propiedad=<slug>` mostrando la vista previa del inmueble y asociando `property_id` al registro en `inquiries`. En `/admin/consultas`, el administrador filtra por estado (`nueva`, `contactada`, `cerrada`), actualiza el seguimiento y puede responder por correo o WhatsApp.
+- **Identidad visual:** el sitio público adopta una paleta oscura editorial (`#0a0c0b`, `#a9c7b4` salvia, `#c9a86a` latón) y división de código por rutas (`React.lazy` + `Suspense`); en ese momento el panel `/admin` conserva la paleta clara. La decisión 30 actualiza esa elección para el acceso y el panel autenticado.
+- **Motivo:** completar la captura y seguimiento de consultas respetando las políticas RLS existentes sin añadir servicios externos obligatorios.
+- **Alternativa descartada:** enviar consultas solo por `mailto:` o WhatsApp sin persistencia ni historial en el panel.
+
+## 29. Pruebas automatizadas y verificación de seguridad (Etapa 10)
+
+- **Decisión:** usar el runner nativo de Node (`node --test` y `node:assert/strict` en `tests/`) para pruebas unitarias de lógica pura. `scripts/check-security.mjs` busca referencias a secretos localmente y solo envía sondas RLS si se configura un proyecto de prueba desechable explícito, distinto al de `.env.local`.
+- **Motivo:** mantener pruebas rápidas sin sumar dependencias y evitar que las pruebas de seguridad lean o alteren datos reales si una política falla.
+- **Alternativa descartada:** instalar un framework completo con DOM simulado cuando la interfaz puede revisarse en navegador.
+
+## 30. Preparación SEO y publicación de la Etapa 11
+
+- **Decisión:** preparar Netlify con `npm run build`, `dist`, reescritura SPA y cabeceras; actualizar título, description, Open Graph y robots por ruta en el cliente. El acceso y el panel autenticado comparten la identidad editorial oscura.
+- **Motivo:** completar la preparación sin agregar dependencias ni publicar en una cuenta externa.
+- **Pendiente:** el dominio define canonical y sitemap. La marca y los datos de contacto de ejemplo deben reemplazarse antes de publicar.
+## 31. Guardados y captación en el sitio público
+
+- **Decisión:** favoritos y búsquedas se guardan localmente sin cuenta ni datos personales; propietarios usan el formulario existente y las consultas actuales. Compartir usa la API nativa o copia del enlace. El mapa abre una búsqueda por zona/ciudad, sin coordenadas inventadas.
+- **Motivo:** mejorar la experiencia y captar propietarios sin añadir servicios, dependencias, campos ni permisos de base de datos.
+- **Fuera de alcance:** avisos automáticos, sincronización entre dispositivos y pines exactos hasta disponer de coordenadas confiables.
 
 ## Decisiones pendientes
 
 | Tema | Cuándo se decide |
 |---|---|
-| Servicio de despliegue (Vercel/Netlify) | Etapa 11 |
-| Estrategia SEO para fichas (meta dinámicos) | Etapa 11 |
-| Frameworks de testing automatizado | Etapa 10 |
+| Servicio de despliegue | Resuelto: Netlify, configuración en `netlify.toml` |
+| SEO por ruta | Resuelto en cliente; canonical y sitemap esperan el dominio |
+| Frameworks de testing automatizado | Resuelto en Etapa 10 (`node --test`) |
 | Envío de correos automáticos | Futuro, con autorización |
 
 ## Historial
@@ -312,3 +335,6 @@ meses y para no repetir debates ya resueltos.
 | 2026-12-04 | Etapa 6: cliente de Supabase, variables de entorno y verificador de conexión. |
 | 2026-12-04 | Etapa 7: esquema y RLS, datos iniciales y catálogo conectado a Supabase. |
 | 2026-12-04 | Etapa 8: panel admin con login, protección por rol y CRUD de propiedades. |
+| 2026-12-06 | Etapa 9: formulario de consultas con Supabase, gestión en `/admin/consultas`, rediseño editorial oscuro del sitio público y división de código por rutas. |
+| 2026-12-06 | Etapa 10: suite `node --test`, validación compartida de consultas, hardening de enlaces y `npm run security:check`. |
+| 2026-12-06 | Etapa 11: metadatos por ruta, acceso admin con identidad pública y preparación Netlify; dominio/canonical/sitemap pendientes. |

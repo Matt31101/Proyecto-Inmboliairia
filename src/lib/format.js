@@ -1,4 +1,4 @@
-import { siteConfig } from './siteConfig'
+import { siteConfig } from './siteConfig.js'
 
 /**
  * Formatea un precio en la moneda configurada (UYU por defecto).

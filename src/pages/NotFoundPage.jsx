@@ -1,11 +1,13 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 function NotFoundPage() {
+  useDocumentTitle('Página no encontrada', { noIndex: true })
   return (
     <PagePlaceholder
       eyebrow="Error 404"
       title="Página no encontrada"
-      description="La dirección que has escrito no existe o la página se ha movido. Vuelve al inicio para seguir explorando propiedades."
+      description="La dirección que escribiste no existe o la página se movió. Volvé al inicio para seguir explorando propiedades."
     />
   )
 }

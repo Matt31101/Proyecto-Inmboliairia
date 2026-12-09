@@ -1,4 +1,4 @@
-# Dependencias
+﻿# Dependencias
 node_modules
 
 # Build
@@ -19,11 +19,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Cobertura / reportes locales
+coverage
+
 # Editores y sistema
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj

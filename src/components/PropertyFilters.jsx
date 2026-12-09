@@ -58,7 +58,7 @@ function PropertyFilters({
           id="filtro-buscar"
           name="query"
           type="search"
-          placeholder="Busca por título, zona o ciudad…"
+          placeholder="Buscá por título, zona o ciudad..."
           autoComplete="off"
           value={filters.query}
           onChange={onChange}
@@ -193,7 +193,7 @@ function PropertyFilters({
       <div className="filters__footer">
         <p className="filters__count" role="status" aria-live="polite">
           {isLoading ? (
-            'Cargando propiedades…'
+            'Cargando propiedades...'
           ) : (
             <>
               <strong>{resultCount}</strong> {resultsLabel}

@@ -12,6 +12,23 @@
     var(--color-bg);
 }
 
+.admin-gate--public {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--fg);
+  --color-text-muted: var(--muted);
+  --color-primary: var(--sage);
+  --color-primary-dark: var(--sage-strong);
+  --color-primary-soft: var(--surface-2);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+
+  background:
+    radial-gradient(900px 480px at 50% -10%, var(--surface-2), transparent 72%),
+    var(--bg);
+  color: var(--fg);
+}
+
 .admin-gate__card {
   display: grid;
   justify-items: start;
@@ -22,6 +39,35 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+.admin-gate--public .admin-gate__card {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-gate.admin-gate--public .btn--primary {
+  background: var(--sage);
+  color: #0b110d;
+  box-shadow: var(--shadow-glow);
+}
+
+.admin-gate.admin-gate--public .btn--primary:hover {
+  background: var(--sage-strong);
+  color: #0b110d;
+}
+
+.admin-gate.admin-gate--public .btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+
+.admin-gate.admin-gate--public .btn--ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--sage);
+  color: var(--fg);
 }
 
 .admin-gate__brand {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import DataError from '../../components/DataError'
+import PropertyImage from '../../components/PropertyImage'
 import { deleteProperty, getAllProperties } from '../../lib/adminPropertiesApi'
 import { formatPrice } from '../../lib/format'
 import {
@@ -205,7 +206,7 @@ function AdminPropertiesPage() {
                   <tr key={property.id}>
                     <td data-label="Propiedad">
                       <div className="admin-property-cell">
-                        <img
+                        <PropertyImage
                           src={property.image}
                           alt=""
                           width="80"
@@ -260,7 +261,7 @@ function AdminPropertiesPage() {
                           <Link
                             to={`/propiedades/${property.slug}`}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                           >
                             Ver ficha
                           </Link>

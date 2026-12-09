@@ -2,9 +2,14 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { siteConfig } from '../../lib/siteConfig'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import './AdminLayout.css'
 
 function AdminLayout() {
+  useDocumentTitle('Administración', {
+    description: 'Panel privado de administración de propiedades y consultas.',
+    noIndex: true,
+  })
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
   const [isSigningOut, setIsSigningOut] = useState(false)
@@ -55,7 +60,7 @@ function AdminLayout() {
             className="admin-sidebar__site"
             to="/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Ver sitio público <span aria-hidden="true">↗</span>
           </Link>

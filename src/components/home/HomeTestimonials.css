@@ -1,0 +1,146 @@
+.testimonials {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.testimonials__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonials__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.testimonials__btn:hover {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #0b110d;
+}
+
+.testimonials__counter {
+  min-width: 62px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.testimonials__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.testimonials__track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials__track:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.quote.spotlight-card {
+  display: flex;
+  flex: 0 0 calc((100% - 40px) / 3);
+  flex-direction: column;
+  min-height: 290px;
+  padding: 28px;
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+  scroll-margin-left: 0;
+}
+
+.quote__stars {
+  display: flex;
+  gap: 4px;
+  color: var(--brass);
+}
+
+.quote blockquote {
+  margin: 22px 0 0;
+  color: rgba(241, 238, 231, 0.9);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 350;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.quote__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.quote__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--sage);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.quote__name,
+.quote__detail {
+  display: block;
+}
+
+.quote__name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.quote__detail {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .quote.spotlight-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .quote.spotlight-card {
+    flex-basis: 88%;
+    min-height: 260px;
+    padding: 24px;
+  }
+
+  .testimonials__nav {
+    align-self: flex-start;
+  }
+}

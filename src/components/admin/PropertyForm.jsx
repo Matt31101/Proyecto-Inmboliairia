@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PropertyImage from '../PropertyImage'
 import { Link } from 'react-router-dom'
 import { getImageUploadErrorMessage, uploadPropertyImage } from '../../lib/adminPropertiesApi'
 import {
@@ -715,7 +716,7 @@ function PropertyForm({
             <ul className="image-list">
               {values.images.map((image, index) => (
                 <li className="image-list__item" key={`${image}-${index}`}>
-                  <img
+                  <PropertyImage
                     src={image}
                     alt={`Fotografía ${index + 1} de la propiedad`}
                     loading="lazy"

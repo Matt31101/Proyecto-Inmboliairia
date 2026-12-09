@@ -3,9 +3,14 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import AdminGate from '../../components/admin/AdminGate'
 import { useAuth } from '../../context/auth-context'
 import { siteConfig } from '../../lib/siteConfig'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import './LoginPage.css'
 
 function LoginPage() {
+  useDocumentTitle('Acceso administrador', {
+    description: 'Acceso privado para administrar las publicaciones inmobiliarias.',
+    noIndex: true,
+  })
   const { status, error: authError, session, isAdmin, signIn, signOut } =
     useAuth()
   const location = useLocation()
@@ -25,6 +30,7 @@ function LoginPage() {
   if (status === 'loading') {
     return (
       <AdminGate
+        variant="public"
         title="Comprobando sesión"
         description="Estamos verificando si ya tienes una sesión abierta."
         busy
@@ -35,6 +41,7 @@ function LoginPage() {
   if (status === 'disabled') {
     return (
       <AdminGate
+        variant="public"
         title="Supabase no está configurado"
         description="Faltan las variables de entorno. Revisa .env.local y reinicia el servidor de desarrollo."
       >
@@ -48,6 +55,7 @@ function LoginPage() {
   if (status === 'error') {
     return (
       <AdminGate
+        variant="public"
         title="No pudimos comprobar la sesión"
         description={authError ?? 'Recarga la página e inténtalo de nuevo.'}
       >
@@ -69,6 +77,7 @@ function LoginPage() {
   if (session) {
     return (
       <AdminGate
+        variant="public"
         title="Esta cuenta no tiene permisos"
         description={`La sesión está abierta como ${session.user.email}, pero esa cuenta no tiene el rol de administrador.`}
       >

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PropertyImage from './PropertyImage'
 import './PropertyGallery.css'
 
 /**
@@ -13,13 +14,13 @@ function PropertyGallery({ images, title }) {
   return (
     <div className="gallery">
       <figure className="gallery__main">
-        <img
+        <PropertyImage
           src={activeImage}
           alt={`Fotografía ${safeIndex + 1} de ${title}`}
           width="1200"
           height="800"
           fetchPriority="high"
-          decoding="async"
+          decoding="auto"
         />
         <figcaption className="gallery__count" aria-live="polite">
           {safeIndex + 1} / {images.length}
@@ -41,7 +42,7 @@ function PropertyGallery({ images, title }) {
               aria-pressed={index === safeIndex}
               onClick={() => setActiveIndex(index)}
             >
-              <img
+              <PropertyImage
                 src={image}
                 alt=""
                 width="160"

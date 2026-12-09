@@ -1,39 +1,67 @@
 import { Link } from 'react-router-dom'
-import { siteConfig } from '../lib/siteConfig'
+import { Mail, Pin, Whatsapp } from './Icons'
+import { buildWhatsAppUrl, siteConfig } from '../lib/siteConfig'
 import './Footer.css'
 
 const currentYear = new Date().getFullYear()
 
 function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container site-footer__inner">
-        <div>
-          <p className="site-footer__name">{siteConfig.name}</p>
-          <p className="site-footer__text">{siteConfig.description}</p>
+    <footer className="footer">
+      <div className="container">
+        <div className="footer__grid">
+          <div className="footer__brand">
+            <Link className="brand" to="/" aria-label={`${siteConfig.name}, ir al inicio`}>
+              {siteConfig.name}
+              <span className="brand__dot" aria-hidden="true" />
+            </Link>
+            <p>{siteConfig.description}</p>
+            <span className="footer__city">{siteConfig.city}</span>
+          </div>
+
+          <nav className="footer__col" aria-label="Navegación del pie">
+            <h3>Navegación</h3>
+            <Link to="/">Inicio</Link>
+            <Link to="/propiedades">Propiedades</Link>
+            <Link to="/contacto">Contacto</Link>
+            <Link to="/propietarios">Ofrecer una propiedad</Link>
+          </nav>
+
+          <div className="footer__col">
+            <h3>Contacto</h3>
+            <a href={`mailto:${siteConfig.email}`}>
+              <Mail size={15} />
+              {siteConfig.email}
+            </a>
+            <a
+              href={buildWhatsAppUrl('Hola, me gustaría recibir información sobre una propiedad.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Whatsapp size={15} />
+              WhatsApp
+            </a>
+            <span className="footer__text">
+              <Pin size={15} />
+              {siteConfig.city}
+            </span>
+          </div>
         </div>
 
-        <nav className="site-footer__nav" aria-label="Enlaces del pie de página">
-          <h2 className="site-footer__title">Navegación</h2>
-          <Link to="/">Inicio</Link>
-          <Link to="/propiedades">Propiedades</Link>
-          <Link to="/contacto">Contacto</Link>
-        </nav>
-
-        <div className="site-footer__contact">
-          <h2 className="site-footer__title">Contacto</h2>
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-          <p>{siteConfig.city}</p>
+        <div className="footer__bottom">
+          <span>
+            © {currentYear} {siteConfig.name}. Todos los derechos reservados.
+          </span>
+          <span className="footer__bottom-links">
+            <Link to="/admin/login">Acceso administrador</Link>
+            <span aria-hidden="true">·</span>
+            <span>Diseñado en {siteConfig.city}</span>
+          </span>
         </div>
-      </div>
 
-      <div className="container site-footer__bottom">
-        <p>
-          © {currentYear} {siteConfig.name}. Todos los derechos reservados.
-        </p>
-        <Link className="site-footer__admin" to="/admin/login">
-          Acceso administrador
-        </Link>
+        <div className="footer__word" aria-hidden="true">
+          {siteConfig.name}
+        </div>
       </div>
     </footer>
   )

@@ -6,9 +6,9 @@ import './AdminGate.css'
  * Pantalla neutral para estados de carga o configuración del panel.
  * Se usa antes de mostrar cualquier dato privado.
  */
-function AdminGate({ title, description, busy = false, children }) {
+function AdminGate({ title, description, busy = false, variant, children }) {
   return (
-    <main className="admin-gate">
+    <main className={`admin-gate${variant ? ` admin-gate--${variant}` : ''}`}>
       <div className="admin-gate__card">
         <Link className="admin-gate__brand" to="/">
           <img src="/favicon.svg" alt="" width="34" height="34" />

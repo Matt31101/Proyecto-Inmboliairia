@@ -1,0 +1,127 @@
+.admin-inquiries-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-inquiries-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.admin-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.78rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-filter-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.admin-filter-chip.is-active {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.admin-filter-chip span {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.admin-inquiry-contact {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.admin-inquiry-contact a {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.admin-inquiry-contact a.admin-inquiry-wa {
+  color: var(--sage-strong);
+  font-weight: 500;
+}
+
+.admin-inquiry-contact span {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.admin-inquiry-property {
+  font-size: 0.9rem;
+}
+
+.admin-inquiry-property-link {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.admin-inquiry-property-link:hover {
+  color: var(--color-primary-dark);
+}
+
+.admin-inquiry-property--muted {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.admin-inquiry-message {
+  max-width: 42ch;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+@media (max-width: 780px) {
+  .admin-inquiry-message {
+    max-width: 100%;
+  }
+}
+
+.status-select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.status-select--nueva {
+  background: rgba(169, 199, 180, 0.12);
+  border-color: rgba(169, 199, 180, 0.3);
+  color: var(--sage-strong);
+}
+
+.status-select--contactada {
+  background: rgba(201, 168, 106, 0.14);
+  border-color: rgba(201, 168, 106, 0.3);
+  color: var(--brass);
+}
+
+.status-select--cerrada {
+  background: rgba(241, 238, 231, 0.08);
+  border-color: var(--line);
+  color: var(--muted);
+}
