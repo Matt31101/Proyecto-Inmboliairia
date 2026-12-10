@@ -18,7 +18,10 @@ function SharePropertyButton({ slug, title }) {
   }
 
   async function shareProperty() {
-    const url = new URL(`/propiedades/${slug}`, window.location.origin).href
+    const url = new URL(
+      `${import.meta.env.BASE_URL}propiedades/${slug}`,
+      window.location.origin,
+    ).href
     setMessage('')
     setCopyUrl('')
 
