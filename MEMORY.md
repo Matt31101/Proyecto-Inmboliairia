@@ -1,20 +1,20 @@
 # MEMORY.md
 
 ## Estado actual
-Etapa 10 completada. Etapa 11: SEO, Netlify y rediseño de administración. Etapa 12 completada: mejoras públicas de propietarios, guardados, mapa, compartir y Reveal. El dominio sigue pendiente para canonical y sitemap. Conservar los cambios previos sin confirmar.
+Etapa 10 completada. Etapa 11: SEO, Netlify y rediseño de administración. Etapa 12 completada: mejoras públicas de propietarios, guardados, mapa, compartir y Reveal. El sitio está publicado en GitHub Pages: https://matt31101.github.io/Proyecto-Inmboliairia/ (rama `gh-pages`, script `scripts/publicar-pages.ps1`). El dominio sigue pendiente para canonical y sitemap.
 
 ## En curso
 Fases 1 y 2 del agente completadas. Spec activa: `specs/etapa-12-experiencia-publica/`.
 
 ## Siguiente paso
-Recibir el dominio para configurar canonical y sitemap. Confirmar los datos comerciales reales antes de publicar.
+Recibir el dominio para configurar canonical y sitemap. Reemplazar los datos comerciales de ejemplo (correo, WhatsApp, nombre) en el sitio ya publicado.
 
 ## Decisiones y porqué
 - React + Vite, JavaScript, CSS propio y React Router; mantener la arquitectura simple ya adoptada.
 - Supabase con RLS aplica permisos de datos; nunca exponer clave secreta en frontend.
 - UYU y `es-UY` son el formato actual de precios. Las reglas completas están en `docs/producto.md`.
 - `docs/DECISIONES.md` conserva el registro histórico técnico.
-- Netlify es el proveedor seleccionado; `netlify.toml` configura el build SPA. No se publicó el sitio ni se creó una cuenta externa.
+- Netlify sigue como alternativa con `netlify.toml` (build SPA). La publicación activa es GitHub Pages sobre `gh-pages`, con base `/Proyecto-Inmboliairia/`, `404.html` para rutas SPA y `publicUrl()` para las imágenes locales. El token de Git no tiene permiso `workflow`, por eso se publica por rama y no con Actions.
 - El panel autenticado ahora comparte fondos oscuros, texto claro y acentos salvia/latón en navegación, listados, consultas y formularios. Conserva su estructura y lógica de datos.
 - La Etapa 12 reutiliza `LeadForm`/consultas, almacena favoritos y filtros localmente sin PII, usa mapas por zona/ciudad y compartir con fallback. No agrega dependencias ni cambia el esquema.
 - Las imágenes de propiedades pasan por `PropertyImage`: si la URL falta o falla, la interfaz pública, la tabla y el formulario del panel muestran `/images/hero.jpg`, según la regla del producto.
@@ -27,7 +27,7 @@ Recibir el dominio para configurar canonical y sitemap. Confirmar los datos come
 - No declarar pruebas que no se ejecutaron.
 
 ## Deuda técnica
-El canonical y el sitemap dependen del dominio. Nombre/correo/WhatsApp siguen siendo datos de ejemplo y deben reemplazarse antes de publicar. Los metadatos se generan en el cliente; no hay prerender para bots sin JavaScript. Chunk principal: 498.74 kB (145.36 kB gzip). Correo automático aplazado y sujeto a autorización.
+El canonical y el sitemap dependen del dominio. Nombre/correo/WhatsApp siguen siendo datos de ejemplo y deben reemplazarse en el sitio publicado. Los metadatos se generan en el cliente; no hay prerender para bots sin JavaScript. Chunk principal: 498.74 kB (145.36 kB gzip). Correo automático aplazado y sujeto a autorización.
 
 ## Dudas
 El dominio y los datos comerciales reales aún no se proporcionaron. El correo automático sigue siendo una mejora futura que requiere autorización.
