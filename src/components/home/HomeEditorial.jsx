@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import ScrollExpand from '../reactbits/ScrollExpand'
 import { ArrowUpRight } from '../Icons'
+import { publicUrl } from '../../lib/publicUrl'
 import './HomeEditorial.css'
 
 function HomeEditorial() {
@@ -8,7 +9,7 @@ function HomeEditorial() {
     <section className="editorial" aria-label="Nuestra mirada sobre los espacios">
       <ScrollExpand
         useWindowScroll
-        src="/images/piso-salon.jpg"
+        src={publicUrl('/images/piso-salon.jpg')}
         alt="Interior luminoso de una vivienda con ambientes amplios"
         startWidth={66}
         startHeight={62}

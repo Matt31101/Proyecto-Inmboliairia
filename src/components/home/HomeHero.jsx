@@ -4,6 +4,7 @@ import PropertyImage from '../PropertyImage'
 import { ArrowRight } from '../Icons'
 import Reveal from '../Reveal'
 import ShinyText from '../reactbits/ShinyText'
+import { publicUrl } from '../../lib/publicUrl'
 import { formatPrice } from '../../lib/format'
 import {
   propertyStatusLabels,
@@ -176,7 +177,7 @@ function HomeHero({ property, zones = [], stats = [] }) {
           ) : (
             <figure className="featured featured--empty">
               <div className="featured__media">
-                <img src="/images/hero.jpg" alt="" width="900" height="1125" />
+                <img src={publicUrl('/images/hero.jpg')} alt="" width="900" height="1125" />
               </div>
             </figure>
           )}

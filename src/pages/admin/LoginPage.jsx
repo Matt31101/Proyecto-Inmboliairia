@@ -4,6 +4,7 @@ import AdminGate from '../../components/admin/AdminGate'
 import { useAuth } from '../../context/auth-context'
 import { siteConfig } from '../../lib/siteConfig'
 import { useDocumentTitle } from '../../lib/useDocumentTitle'
+import { publicUrl } from '../../lib/publicUrl'
 import './LoginPage.css'
 
 function LoginPage() {
@@ -31,8 +32,8 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="Comprobando sesión"
-        description="Estamos verificando si ya tienes una sesión abierta."
+        title="Comprobando sesiÃ³n"
+        description="Estamos verificando si ya tienes una sesiÃ³n abierta."
         busy
       />
     )
@@ -42,7 +43,7 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="Supabase no está configurado"
+        title="Supabase no estÃ¡ configurado"
         description="Faltan las variables de entorno. Revisa .env.local y reinicia el servidor de desarrollo."
       >
         <Link className="btn btn--primary" to="/">
@@ -56,8 +57,8 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="No pudimos comprobar la sesión"
-        description={authError ?? 'Recarga la página e inténtalo de nuevo.'}
+        title="No pudimos comprobar la sesiÃ³n"
+        description={authError ?? 'Recarga la pÃ¡gina e intÃ©ntalo de nuevo.'}
       >
         <button
           className="btn btn--primary"
@@ -79,10 +80,10 @@ function LoginPage() {
       <AdminGate
         variant="public"
         title="Esta cuenta no tiene permisos"
-        description={`La sesión está abierta como ${session.user.email}, pero esa cuenta no tiene el rol de administrador.`}
+        description={`La sesiÃ³n estÃ¡ abierta como ${session.user.email}, pero esa cuenta no tiene el rol de administrador.`}
       >
         <button className="btn btn--primary" type="button" onClick={signOut}>
-          Cerrar sesión
+          Cerrar sesiÃ³n
         </button>
         <Link className="btn btn--ghost" to="/">
           Volver al sitio
@@ -96,12 +97,12 @@ function LoginPage() {
     setFormError('')
 
     if (!email.trim() || !email.includes('@')) {
-      setFormError('Escribe un correo electrónico válido.')
+      setFormError('Escribe un correo electrÃ³nico vÃ¡lido.')
       return
     }
 
     if (password.length < 6) {
-      setFormError('La contraseña debe tener al menos 6 caracteres.')
+      setFormError('La contraseÃ±a debe tener al menos 6 caracteres.')
       return
     }
 
@@ -120,10 +121,10 @@ function LoginPage() {
   return (
     <main className="admin-login">
       <section className="admin-login__visual" aria-hidden="true">
-        <img src="/images/hero.jpg" alt="" width="1600" height="900" />
+        <img src={publicUrl('/images/hero.jpg')} alt="" width="1600" height="900" />
         <div className="admin-login__visual-content">
           <Link className="admin-login__brand" to="/">
-            <img src="/favicon.svg" alt="" width="34" height="34" />
+            <img src={publicUrl('/favicon.svg')} alt="" width="34" height="34" />
             <span>{siteConfig.name}</span>
           </Link>
 
@@ -142,23 +143,23 @@ function LoginPage() {
       <section className="admin-login__panel">
         <div className="admin-login__form-wrap">
           <Link className="admin-login__back" to="/">
-            <span aria-hidden="true">←</span> Volver al sitio
+            <span aria-hidden="true">â†</span> Volver al sitio
           </Link>
 
           <Link className="admin-login__mobile-brand" to="/">
-            <img src="/favicon.svg" alt="" width="32" height="32" />
+            <img src={publicUrl('/favicon.svg')} alt="" width="32" height="32" />
             <span>{siteConfig.name}</span>
           </Link>
 
           <p className="eyebrow">Acceso</p>
-          <h1>Iniciar sesión</h1>
+          <h1>Iniciar sesiÃ³n</h1>
           <p className="admin-login__lead">
             Introduce la cuenta de administrador para gestionar las propiedades.
           </p>
 
           <form className="admin-login__form" onSubmit={handleSubmit} noValidate>
             <div className="admin-login__field">
-              <label htmlFor="admin-email">Correo electrónico</label>
+              <label htmlFor="admin-email">Correo electrÃ³nico</label>
               <input
                 id="admin-email"
                 name="email"
@@ -173,13 +174,13 @@ function LoginPage() {
             </div>
 
             <div className="admin-login__field">
-              <label htmlFor="admin-password">Contraseña</label>
+              <label htmlFor="admin-password">ContraseÃ±a</label>
               <input
                 id="admin-password"
                 name="password"
                 type="password"
                 autoComplete="current-password"
-                placeholder="Tu contraseña"
+                placeholder="Tu contraseÃ±a"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
@@ -197,7 +198,7 @@ function LoginPage() {
               type="submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Entrando…' : 'Entrar al panel'}
+              {isSubmitting ? 'Entrandoâ€¦' : 'Entrar al panel'}
             </button>
           </form>
 
