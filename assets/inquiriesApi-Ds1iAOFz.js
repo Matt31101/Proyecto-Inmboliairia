@@ -1,0 +1,11 @@
+import{n as e,r as t,t as n}from"./index-BKvNf9yO.js";var r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function i(e){let t=String(e??``).trim();return t===``?null:t}function a(e){let t={},n=String(e?.name??``).trim(),i=String(e?.email??``).trim(),a=String(e?.phone??``).trim(),o=String(e?.message??``).trim();return n.length<2?t.name=`Escribí tu nombre (al menos 2 caracteres).`:n.length>100&&(t.name=`El nombre no puede superar los 100 caracteres.`),(!r.test(i)||i.length>254)&&(t.email=`Escribí un correo válido (ejemplo: nombre@correo.com).`),a&&(a.replace(/\D/g,``).length<6?t.phone=`El teléfono debe tener al menos 6 dígitos.`:a.length>40&&(t.phone=`El teléfono no puede superar los 40 caracteres.`)),o.length<10?t.message=`Contanos un poco más (al menos 10 caracteres).`:o.length>2e3&&(t.message=`El mensaje no puede superar los 2000 caracteres.`),t}async function o({propertyId:n=null,name:r,email:o,phone:s,message:c}){if(!e)throw Error(`El formulario no está conectado a la base de datos. Configura Supabase para recibir consultas.`);let l=a({name:r,email:o,phone:s,message:c}),u=Object.values(l)[0];if(u)throw Error(u);let d={property_id:n,name:String(r??``).trim(),email:String(o??``).trim(),phone:i(s),message:String(c??``).trim(),status:`nueva`},{error:f}=await t.from(`inquiries`).insert(d);if(f)throw Error(`No pudimos enviar tu consulta. Intentá de nuevo.`)}async function s(){let{data:e,error:t}=await n().from(`inquiries`).select(`
+      id,
+      property_id,
+      name,
+      email,
+      phone,
+      message,
+      status,
+      created_at,
+      properties ( title, slug )
+    `).order(`created_at`,{ascending:!1});if(t)throw Error(`No pudimos cargar las consultas.`);return(e??[]).map(e=>({id:e.id,propertyId:e.property_id,propertyTitle:e.properties?.title??null,propertySlug:e.properties?.slug??null,name:e.name,email:e.email,phone:e.phone??``,message:e.message,status:e.status,createdAt:e.created_at}))}async function c(e,t){let{error:r}=await n().from(`inquiries`).update({status:t}).eq(`id`,e);if(r)throw Error(`No pudimos actualizar el estado de la consulta.`)}export{a as i,s as n,c as r,o as t};

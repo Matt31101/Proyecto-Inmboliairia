@@ -1,0 +1,1 @@
+import{T as e,c as t,i as n}from"./index-BKvNf9yO.js";var r=e();function i(){return n(`Página no encontrada`,{noIndex:!0}),(0,r.jsx)(t,{eyebrow:`Error 404`,title:`Página no encontrada`,description:`La dirección que escribiste no existe o la página se movió. Volvé al inicio para seguir explorando propiedades.`})}export{i as default};

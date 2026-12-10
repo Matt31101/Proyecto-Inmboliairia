@@ -1,0 +1,1 @@
+import{d as e}from"./index-BKvNf9yO.js";function t(t,n,r=e.currency){let i=new Intl.NumberFormat(e.locale,{style:`currency`,currency:r,currencyDisplay:`code`,maximumFractionDigits:0}).format(t);return n===`alquiler`?`${i}/mes`:i}export{t};
