@@ -78,6 +78,16 @@ El proveedor preparado es Netlify. [`netlify.toml`](netlify.toml) define `npm ru
 
 Antes de publicar, sustituye el nombre, correo y datos de contacto de ejemplo en `src/lib/siteConfig.js` y configura en Netlify las variables públicas de Supabase indicadas en `docs/SUPABASE.md`. No cargues claves `service_role` o `sb_secret` en el frontend.
 
+### GitHub Pages
+
+Sitio publicado: <https://matt31101.github.io/Proyecto-Inmboliairia/>. La rama `gh-pages` contiene la carpeta `dist` compilada con base `/Proyecto-Inmboliairia/` y un `404.html` que permite abrir rutas como `/propiedades/...`. Para actualizarlo después de un cambio:
+
+```powershell
+.\scripts\publicar-pages.ps1
+```
+
+El script compila con las variables de `.env.local` (solo URL y clave pública de Supabase; nunca `service_role`), arma la rama `gh-pages` y la sube. GitHub Pages tarda uno o dos minutos en reflejar la versión nueva.
+
 Por seguridad, `security:check` no consulta ni modifica Supabase por defecto. Para las pruebas RLS remotas se deben proporcionar `INMOBILIARIA_SECURITY_TEST_URL`, `INMOBILIARIA_SECURITY_TEST_KEY` y `INMOBILIARIA_SECURITY_TEST_CONFIRM=BASE_DE_PRUEBA_DESECHABLE` para un proyecto separado de la URL de `.env.local`. Si una política permite una escritura, los datos de prueba podrían quedar en ese proyecto desechable.
 
 ## Estructura del proyecto
