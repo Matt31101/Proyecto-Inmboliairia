@@ -4,7 +4,7 @@ import { publicUrl } from '../../lib/publicUrl'
 import './AdminGate.css'
 
 /**
- * Pantalla neutral para estados de carga o configuraciÃ³n del panel.
+ * Pantalla neutral para estados de carga o configuración del panel.
  * Se usa antes de mostrar cualquier dato privado.
  */
 function AdminGate({ title, description, busy = false, variant, children }) {

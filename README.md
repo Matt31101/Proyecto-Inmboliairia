@@ -1,10 +1,27 @@
 # Proyecto Inmobiliaria
 
+![Portada de Proyecto Inmobiliaria](docs/screenshots/home.jpg)
+
 Plataforma web para publicar, buscar y administrar propiedades en venta y
 alquiler. Incluye un sitio público (catálogo, fichas y contacto) y un panel
 privado para gestionar publicaciones, fotografías y consultas de interesados.
 
-**Estado actual:** Etapa 10 completada. Etapa 11 preparada para Netlify; falta elegir el dominio para canonical y sitemap.
+**Demo online:** https://matt31101.github.io/Proyecto-Inmboliairia/
+
+**Estado:** demo publicada en GitHub Pages con Supabase conectado. El catálogo,
+las fichas, los filtros, los guardados y el panel de administración funcionan.
+Los datos de marca y contacto son de ejemplo; antes de publicar hay que
+reemplazarlos y definir el dominio definitivo.
+
+## Qué mirar
+
+- **Home:** hero editorial, buscador rápido, propiedades destacadas y zonas.
+- **Catálogo:** búsqueda por texto, filtros por operación, tipo, dormitorios y
+  precio, orden y guardado de búsquedas.
+- **Ficha:** galería, características, mapa, compartir, favoritos y consulta.
+- **Panel:** login, CRUD de propiedades, imágenes y consultas de interesados.
+- **SEO:** metadata por ruta, `robots.txt` y `sitemap.xml` para la demo.
+- **Calidad:** Lighthouse 93 accesibilidad / 100 buenas prácticas / 100 SEO.
 
 ## Tecnologías
 
@@ -53,7 +70,8 @@ Antes de publicar, edita `src/lib/siteConfig.js`:
 | `locale` | Formato regional (`es-UY` por defecto) |
 | `whatsappNumber` | Número con prefijo de país y solo dígitos (ej. `59891234567`) |
 
-Mientras `whatsappNumber` esté vacío, los botones de WhatsApp abren la
+La demo usa `59899123456` como número de ejemplo. Reemplazalo por el real
+antes de publicar; si lo dejás vacío, los botones de WhatsApp abren la
 aplicación con el mensaje escrito y permiten elegir el destinatario.
 
 Los precios de ejemplo están en **pesos uruguayos (UYU)** y se formatean
@@ -74,7 +92,7 @@ automáticamente con el formato local (`UYU 19.500.000`).
 
 ## Publicación y SEO
 
-El proveedor preparado es Netlify. [`netlify.toml`](netlify.toml) define `npm run build`, la publicación de `dist`, el fallback de rutas SPA y cabeceras de seguridad y caché. La app actualiza título, descripción y Open Graph por ruta; acceso administrador, panel y 404 se marcan `noindex`. No hay canonical ni sitemap absoluto hasta definir el dominio. La configuración es client-side y no prerenderiza metadata para bots que no ejecutan JavaScript.
+El proveedor preparado es Netlify. [`netlify.toml`](netlify.toml) define `npm run build`, la publicación de `dist`, el fallback de rutas SPA y cabeceras de seguridad y caché. La app actualiza título, descripción y Open Graph por ruta; acceso administrador, panel y 404 se marcan `noindex`. La demo incluye `public/robots.txt` y `public/sitemap.xml` apuntando a GitHub Pages; al conectar un dominio propio hay que actualizar esas URLs y el canonical. La configuración es client-side y no prerenderiza metadata para bots que no ejecutan JavaScript.
 
 Antes de publicar, sustituye el nombre, correo y datos de contacto de ejemplo en `src/lib/siteConfig.js` y configura en Netlify las variables públicas de Supabase indicadas en `docs/SUPABASE.md`. No cargues claves `service_role` o `sb_secret` en el frontend.
 

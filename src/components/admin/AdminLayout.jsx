@@ -7,8 +7,8 @@ import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import './AdminLayout.css'
 
 function AdminLayout() {
-  useDocumentTitle('AdministraciÃ³n', {
-    description: 'Panel privado de administraciÃ³n de propiedades y consultas.',
+  useDocumentTitle('Administración', {
+    description: 'Panel privado de administración de propiedades y consultas.',
     noIndex: true,
   })
   const { user, signOut } = useAuth()
@@ -34,10 +34,10 @@ function AdminLayout() {
             <img src={publicUrl('/favicon.svg')} alt="" width="34" height="34" />
             <span>{siteConfig.name}</span>
           </Link>
-          <p className="admin-sidebar__label">Panel de administraciÃ³n</p>
+          <p className="admin-sidebar__label">Panel de administración</p>
         </div>
 
-        <nav className="admin-sidebar__nav" aria-label="NavegaciÃ³n del panel">
+        <nav className="admin-sidebar__nav" aria-label="Navegación del panel">
           <NavLink
             to="/admin/propiedades"
             className={({ isActive }) =>
@@ -63,7 +63,7 @@ function AdminLayout() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver sitio pÃºblico <span aria-hidden="true">â†—</span>
+            Ver sitio público <span aria-hidden="true">↗</span>
           </Link>
 
           <p className="admin-sidebar__user" title={user?.email ?? ''}>
@@ -76,7 +76,7 @@ function AdminLayout() {
             onClick={handleSignOut}
             disabled={isSigningOut}
           >
-            {isSigningOut ? 'Cerrando sesiÃ³nâ€¦' : 'Cerrar sesiÃ³n'}
+            {isSigningOut ? 'Cerrando sesión…' : 'Cerrar sesión'}
           </button>
         </div>
       </aside>

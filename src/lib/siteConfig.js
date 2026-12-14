@@ -6,16 +6,16 @@ export const siteConfig = {
   name: 'Proyecto Inmobiliaria',
   description:
     'Compra, alquiler y acompañamiento para encontrar tu próximo hogar en Uruguay.',
-  email: 'contacto@ejemplo.com', // TODO: correo real de la inmobiliaria
+  email: 'contacto@proyecto-inmobiliaria.uy', // demo: reemplazar por el correo real
   city: 'Montevideo', // TODO: ciudad real
   // Moneda y formato de todos los precios del sitio.
   currency: 'UYU',
   currencyName: 'pesos uruguayos',
   locale: 'es-UY',
   // Número de WhatsApp con prefijo de país y solo dígitos.
-  // Ejemplo para Uruguay: 59891234567. Si está vacío, WhatsApp abre con el
-  // mensaje escrito y permite elegir el destinatario.
-  whatsappNumber: '',
+  // Demo: mismo número de los otros proyectos del portfolio. Reemplazar por
+  // el real antes de publicar.
+  whatsappNumber: '59899123456',
 }
 
 /**

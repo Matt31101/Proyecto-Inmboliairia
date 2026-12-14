@@ -32,8 +32,8 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="Comprobando sesiÃ³n"
-        description="Estamos verificando si ya tienes una sesiÃ³n abierta."
+        title="Comprobando sesión"
+        description="Estamos verificando si ya tienes una sesión abierta."
         busy
       />
     )
@@ -43,7 +43,7 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="Supabase no estÃ¡ configurado"
+        title="Supabase no está configurado"
         description="Faltan las variables de entorno. Revisa .env.local y reinicia el servidor de desarrollo."
       >
         <Link className="btn btn--primary" to="/">
@@ -57,8 +57,8 @@ function LoginPage() {
     return (
       <AdminGate
         variant="public"
-        title="No pudimos comprobar la sesiÃ³n"
-        description={authError ?? 'Recarga la pÃ¡gina e intÃ©ntalo de nuevo.'}
+        title="No pudimos comprobar la sesión"
+        description={authError ?? 'Recarga la página e inténtalo de nuevo.'}
       >
         <button
           className="btn btn--primary"
@@ -80,10 +80,10 @@ function LoginPage() {
       <AdminGate
         variant="public"
         title="Esta cuenta no tiene permisos"
-        description={`La sesiÃ³n estÃ¡ abierta como ${session.user.email}, pero esa cuenta no tiene el rol de administrador.`}
+        description={`La sesión está abierta como ${session.user.email}, pero esa cuenta no tiene el rol de administrador.`}
       >
         <button className="btn btn--primary" type="button" onClick={signOut}>
-          Cerrar sesiÃ³n
+          Cerrar sesión
         </button>
         <Link className="btn btn--ghost" to="/">
           Volver al sitio
@@ -97,12 +97,12 @@ function LoginPage() {
     setFormError('')
 
     if (!email.trim() || !email.includes('@')) {
-      setFormError('Escribe un correo electrÃ³nico vÃ¡lido.')
+      setFormError('Escribe un correo electrónico válido.')
       return
     }
 
     if (password.length < 6) {
-      setFormError('La contraseÃ±a debe tener al menos 6 caracteres.')
+      setFormError('La contraseña debe tener al menos 6 caracteres.')
       return
     }
 
@@ -143,7 +143,7 @@ function LoginPage() {
       <section className="admin-login__panel">
         <div className="admin-login__form-wrap">
           <Link className="admin-login__back" to="/">
-            <span aria-hidden="true">â†</span> Volver al sitio
+            <span aria-hidden="true">←</span> Volver al sitio
           </Link>
 
           <Link className="admin-login__mobile-brand" to="/">
@@ -152,14 +152,14 @@ function LoginPage() {
           </Link>
 
           <p className="eyebrow">Acceso</p>
-          <h1>Iniciar sesiÃ³n</h1>
+          <h1>Iniciar sesión</h1>
           <p className="admin-login__lead">
             Introduce la cuenta de administrador para gestionar las propiedades.
           </p>
 
           <form className="admin-login__form" onSubmit={handleSubmit} noValidate>
             <div className="admin-login__field">
-              <label htmlFor="admin-email">Correo electrÃ³nico</label>
+              <label htmlFor="admin-email">Correo electrónico</label>
               <input
                 id="admin-email"
                 name="email"
@@ -174,13 +174,13 @@ function LoginPage() {
             </div>
 
             <div className="admin-login__field">
-              <label htmlFor="admin-password">ContraseÃ±a</label>
+              <label htmlFor="admin-password">Contraseña</label>
               <input
                 id="admin-password"
                 name="password"
                 type="password"
                 autoComplete="current-password"
-                placeholder="Tu contraseÃ±a"
+                placeholder="Tu contraseña"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
@@ -198,7 +198,7 @@ function LoginPage() {
               type="submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Entrandoâ€¦' : 'Entrar al panel'}
+              {isSubmitting ? 'Entrando…' : 'Entrar al panel'}
             </button>
           </form>
 
