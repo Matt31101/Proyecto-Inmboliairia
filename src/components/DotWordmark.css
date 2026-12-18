@@ -1,0 +1,16 @@
+.dot-wordmark {
+  position: relative;
+  box-sizing: content-box;
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.dot-wordmark__canvas {
+  position: absolute;
+  display: block;
+  height: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}

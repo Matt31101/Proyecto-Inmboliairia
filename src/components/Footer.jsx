@@ -1,11 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Mail, Pin, Whatsapp } from './Icons'
+import DotWordmark from './DotWordmark'
 import { buildWhatsAppUrl, siteConfig } from '../lib/siteConfig'
 import './Footer.css'
 
 const currentYear = new Date().getFullYear()
 
 function Footer() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
   return (
     <footer className="footer" data-header-tone="dark">
       <div className="container">
@@ -59,9 +63,17 @@ function Footer() {
           </span>
         </div>
 
-        <div className="footer__word" aria-hidden="true">
-          {siteConfig.name}
-        </div>
+        {isHome ? (
+          <DotWordmark
+            text={siteConfig.name}
+            className="footer__word"
+            color="#f1ece6"
+          />
+        ) : (
+          <div className="footer__word" aria-hidden="true">
+            {siteConfig.name}
+          </div>
+        )}
       </div>
     </footer>
   )
