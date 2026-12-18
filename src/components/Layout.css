@@ -1,4 +1,6 @@
 .site {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -7,7 +9,10 @@
 }
 
 .site__main {
+  position: relative;
+  z-index: 1;
   flex: 1;
+  background: transparent;
 }
 
 /* Enlace de accesibilidad: solo visible al navegar con teclado */

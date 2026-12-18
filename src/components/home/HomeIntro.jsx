@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import CountUp from '../reactbits/CountUp/CountUp'
 import Magnet from '../reactbits/Magnet'
 import ShinyText from '../reactbits/ShinyText'
 import PropertyImage from '../PropertyImage'
@@ -7,7 +6,7 @@ import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import './HomeIntro.css'
 
-function HomeIntro({ stats = [], images = [] }) {
+function HomeIntro({ images = [] }) {
   return (
     <section
       className="home-section intro"
@@ -46,24 +45,6 @@ function HomeIntro({ stats = [], images = [] }) {
               </Link>
             </Magnet>
           </div>
-        </Reveal>
-
-        <Reveal className="intro__stats" delay={90}>
-          {stats.map((metric, index) => (
-            <div className="intro__stat" key={metric.label}>
-              <strong>
-                <CountUp
-                  to={metric.value}
-                  from={0}
-                  duration={1.7}
-                  delay={index * 0.12}
-                  suffix={metric.suffix ?? ''}
-                  trigger="view"
-                />
-              </strong>
-              <span>{metric.label}</span>
-            </div>
-          ))}
         </Reveal>
       </div>
 

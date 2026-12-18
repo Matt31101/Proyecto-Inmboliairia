@@ -229,6 +229,7 @@
 
   .filters__grid.is-open {
     display: grid;
+    animation: filters-reveal 0.28s var(--ease) both;
   }
 
   .filters__footer {
@@ -243,11 +244,26 @@
   }
 }
 
+@keyframes filters-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .filters__search input,
   .filters .field input,
   .filters .field select,
   .filters__toggle-icon {
     transition: none;
+  }
+
+  .filters__grid.is-open {
+    animation: none;
   }
 }

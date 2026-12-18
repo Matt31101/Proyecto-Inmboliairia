@@ -69,18 +69,8 @@
   border-bottom: 0;
 }
 
-.step__num {
-  color: var(--home-cream);
-  font-family: var(--home-font);
-  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
 .step h3 {
-  margin-top: clamp(16px, 2vw, 26px);
+  margin-top: 0;
   color: var(--home-cream);
   font-family: var(--home-font);
   font-size: clamp(1.9rem, 3.1vw, 2.7rem);

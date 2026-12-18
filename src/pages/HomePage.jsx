@@ -2,7 +2,6 @@
 import { useNavigate } from 'react-router-dom'
 import DataError from '../components/DataError'
 import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
-import HomeBackground from '../components/home/HomeBackground'
 import HomeContact from '../components/home/HomeContact'
 import HomeEditorial from '../components/home/HomeEditorial'
 import HomeFaq from '../components/home/HomeFaq'
@@ -57,16 +56,6 @@ function HomePage() {
   }
 
   const zones = useMemo(() => buildZones(properties), [properties])
-  const cityCount = new Set(properties.map((property) => property.city).filter(Boolean)).size
-
-  const stats = useMemo(
-    () => [
-      { value: properties.length, label: 'Propiedades activas' },
-      { value: cityCount, label: 'Ciudades' },
-      { value: 24, suffix: ' h', label: 'Respuesta máxima' },
-    ],
-    [properties.length, cityCount],
-  )
 
   const galleryImages = useMemo(() => {
     const seen = new Set()
@@ -85,7 +74,6 @@ function HomePage() {
 
   return (
     <div className="home">
-      <HomeBackground />
       <HomeHero zones={zones} />
 
       {status === 'error' && (
@@ -115,7 +103,7 @@ function HomePage() {
 
       {status === 'ready' && (
         <>
-          <HomeIntro stats={stats} images={galleryImages} />
+          <HomeIntro images={galleryImages} />
           <HomeProperties properties={properties} />
           <HomeZones
             zones={zones}

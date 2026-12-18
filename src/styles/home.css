@@ -47,7 +47,7 @@
 }
 
 .site--home .site__main {
-  background: var(--home-cream);
+  background: transparent;
 }
 
 .site--home .container {

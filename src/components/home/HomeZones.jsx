@@ -59,9 +59,6 @@ function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
                     onClick={() => onSelect?.(zone.name)}
                     aria-label={`Ver propiedades en ${zone.name}`}
                   >
-                    <span className="zone__index">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
                     <span className="zone__name">{zone.name}</span>
                     <span className="zone__note">{zone.note}</span>
                     <span className="zone__count">

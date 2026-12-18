@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl } from '../lib/siteConfig'
+import StarBorder from './reactbits/StarBorder'
 import './WhatsAppLink.css'
 
 function WhatsAppIcon() {
@@ -24,15 +25,28 @@ function WhatsAppLink({
   children = 'WhatsApp',
 }) {
   return (
-    <a
-      className={className}
+    <StarBorder
+      as="a"
       href={buildWhatsAppUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
+      className={`${className} whatsapp-link`}
+      theme="dark"
+      color="#dcf4e3"
+      trailColor="#a8dbb8"
+      backgroundColor="#2f7d4f"
+      textColor="#ffffff"
+      borderColor="rgba(255, 255, 255, 0.34)"
+      radius={999}
+      thickness={1}
+      duration={6}
+      trailLength={0.26}
+      glow={0.35}
+      hover="lap"
     >
       <WhatsAppIcon />
       <span>{children}</span>
-    </a>
+    </StarBorder>
   )
 }
 

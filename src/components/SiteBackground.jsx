@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react'
-import DotGrid from '../reactbits/DotGrid'
+import DotGrid from './reactbits/DotGrid'
+import './SiteBackground.css'
 
-function HomeBackground() {
+/**
+ * Fondo interactivo compartido por todas las páginas públicas:
+ * trama de puntos WebGL que reacciona al puntero y un halo cálido que lo sigue.
+ */
+function SiteBackground() {
   const layerRef = useRef(null)
 
   useEffect(() => {
@@ -35,8 +40,8 @@ function HomeBackground() {
   }, [])
 
   return (
-    <div className="home-bg" ref={layerRef} aria-hidden="true">
-      <div className="home-bg__spot" />
+    <div className="site-background" ref={layerRef} aria-hidden="true">
+      <div className="site-background__spot" />
       <DotGrid
         dotSize={3}
         gap={29}
@@ -63,4 +68,4 @@ function HomeBackground() {
   )
 }
 
-export default HomeBackground
+export default SiteBackground

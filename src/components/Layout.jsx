@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
+import SiteBackground from './SiteBackground'
 import ClickSpark from './reactbits/ClickSpark/ClickSpark'
 import '../styles/home.css'
 import './Layout.css'
@@ -17,6 +18,7 @@ function Layout() {
 
   return (
     <div className={`site${isHome ? ' site--home' : ''}`}>
+      <SiteBackground />
       <div className="grain" aria-hidden="true" />
 
       <a className="skip-link" href="#contenido">
