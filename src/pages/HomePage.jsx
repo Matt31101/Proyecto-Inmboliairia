@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom'
 import DataError from '../components/DataError'
 import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
+import HomeBackground from '../components/home/HomeBackground'
 import HomeContact from '../components/home/HomeContact'
 import HomeEditorial from '../components/home/HomeEditorial'
 import HomeFaq from '../components/home/HomeFaq'
@@ -90,6 +91,7 @@ function HomePage() {
 
   return (
     <div className="home">
+      <HomeBackground />
       <HomeHero zones={zones} />
 
       {status === 'error' && (

@@ -78,7 +78,7 @@
 .home-section {
   position: relative;
   padding: clamp(72px, 8.5vw, 128px) 0;
-  background: var(--home-cream);
+  background: transparent;
   color: var(--home-brown);
 }
 
@@ -431,6 +431,8 @@
    Pie de página en la portada
    ========================================================= */
 .site--home .footer {
+  position: relative;
+  z-index: 5;
   border-top: 0;
   background: var(--home-brown);
   color: var(--home-cream);

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight } from '../Icons'
 import { publicUrl } from '../../lib/publicUrl'
@@ -34,9 +34,54 @@ function ChevronDown() {
 
 function HomeHero({ zones = [] }) {
   const navigate = useNavigate()
+  const heroRef = useRef(null)
   const [operation, setOperation] = useState('todas')
   const [area, setArea] = useState('todas')
   const [propertyType, setPropertyType] = useState('todos')
+
+  useEffect(() => {
+    const node = heroRef.current
+    if (!node) return undefined
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    let frame = 0
+    let x = 0
+    let y = 0
+
+    const apply = () => {
+      frame = 0
+      node.style.setProperty('--hero-x', x.toFixed(3))
+      node.style.setProperty('--hero-y', y.toFixed(3))
+    }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(apply)
+    }
+
+    const onMove = (event) => {
+      if (reduceMotion.matches || !finePointer.matches) return
+      const rect = node.getBoundingClientRect()
+      x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
+      y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2))
+      schedule()
+    }
+
+    const onLeave = () => {
+      x = 0
+      y = 0
+      schedule()
+    }
+
+    node.addEventListener('pointermove', onMove, { passive: true })
+    node.addEventListener('pointerleave', onLeave)
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      node.removeEventListener('pointermove', onMove)
+      node.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
 
   function handleSearch(event) {
     event.preventDefault()
@@ -53,6 +98,7 @@ function HomeHero({ zones = [] }) {
   return (
     <>
       <section
+        ref={heroRef}
         className="hero"
         data-header-tone="dark"
         aria-label="Presentación y búsqueda de propiedades"
@@ -67,6 +113,7 @@ function HomeHero({ zones = [] }) {
           />
         </div>
         <div className="hero__shade" aria-hidden="true" />
+        <div className="hero__glow" aria-hidden="true" />
 
         <div className="container hero__inner">
           <ul className="hero__labels" aria-label="La inmobiliaria en breve">

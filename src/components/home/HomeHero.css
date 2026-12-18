@@ -18,8 +18,11 @@
   height: 100%;
   object-fit: cover;
   object-position: 58% 62%;
-  transform: scale(1.02);
+  transform: scale(1.05)
+    translate3d(calc(var(--hero-x, 0) * -13px), calc(var(--hero-y, 0) * -9px), 0);
+  transition: transform 0.8s var(--home-ease);
   filter: saturate(0.8) contrast(1.04) brightness(0.78) sepia(0.08);
+  will-change: transform;
 }
 
 .hero__shade {
@@ -38,7 +41,22 @@
   pointer-events: none;
 }
 
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    circle at calc(50% + var(--hero-x, 0) * 34%) calc(50% + var(--hero-y, 0) * 34%),
+    rgba(224, 168, 116, 0.22),
+    transparent 40%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
 .hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -338,7 +356,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__media img {
-    transform: none;
+    transform: scale(1.02);
+    transition: none;
+  }
+
+  .hero__glow {
+    display: none;
   }
 
   .hero__scroll svg,
