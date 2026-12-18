@@ -36,6 +36,7 @@ function PropertyGallery({ images, title }) {
             alt={`Fotografía ${safeIndex + 1} de ${title}`}
             width="1200"
             height="800"
+            sizes="(max-width: 900px) calc(100vw - 36px), 720px"
             fetchPriority="high"
             decoding="auto"
           />
@@ -65,6 +66,7 @@ function PropertyGallery({ images, title }) {
                 alt=""
                 width="160"
                 height="107"
+                sizes="160px"
                 loading="lazy"
                 decoding="async"
               />

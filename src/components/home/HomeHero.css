@@ -13,6 +13,10 @@
   z-index: -2;
 }
 
+.hero__picture {
+  display: contents;
+}
+
 .hero__media img {
   width: 100%;
   height: 100%;
@@ -41,17 +45,28 @@
   pointer-events: none;
 }
 
+/* Luz estática que solo se traslada con transform (sin repintar el gradiente). */
 .hero__glow {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
   z-index: 0;
+  width: 56vmax;
+  height: 56vmax;
+  margin: -28vmax 0 0 -28vmax;
   background: radial-gradient(
-    circle at calc(50% + var(--hero-x, 0) * 34%) calc(50% + var(--hero-y, 0) * 34%),
+    circle closest-side,
     rgba(224, 168, 116, 0.22),
-    transparent 40%
+    transparent 84%
+  );
+  transform: translate3d(
+    calc(var(--hero-x, 0) * 34vw),
+    calc(var(--hero-y, 0) * 34vh),
+    0
   );
   mix-blend-mode: screen;
   pointer-events: none;
+  will-change: transform;
 }
 
 .hero__inner {

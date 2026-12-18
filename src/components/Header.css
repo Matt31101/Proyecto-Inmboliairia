@@ -37,14 +37,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(241, 236, 230, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(241, 236, 230, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   pointer-events: none;
 }
 
 .site-header--home.site-header--tone-dark.site-header--solid::before {
-  background: rgba(43, 24, 16, 0.72);
+  background: rgba(43, 24, 16, 0.78);
 }
 
 .site-header--home.site-header--solid.site-header--open,
@@ -277,6 +277,20 @@
     font-family: var(--font-ui);
     font-size: 14px;
     letter-spacing: -0.01em;
+  }
+}
+
+/* En móvil el blur de una barra fija sobre el fondo animado cuesta caro:
+   un fondo casi opaco se ve igual de limpio y mantiene el scroll suave. */
+@media (max-width: 960px) {
+  .site-header--solid::before {
+    background: rgba(241, 236, 230, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header--home.site-header--tone-dark.site-header--solid::before {
+    background: rgba(43, 24, 16, 0.92);
   }
 }
 

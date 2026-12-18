@@ -58,11 +58,11 @@
   --color-danger: #a13a2a;
 
   /* Tipografía */
-  --font-body: 'Inter', 'Inter Tight', 'Segoe UI', system-ui, -apple-system,
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system,
     Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-heading: 'Inter', 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Inter', 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
-  --font-ui: 'Inter', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-brand: 'Fraunces', Georgia, 'Times New Roman', serif;
 
   /* Medidas */
@@ -141,6 +141,11 @@ svg,
 video {
   display: block;
   max-width: 100%;
+}
+
+/* Las variantes WebP usan <picture> sin caja para no alterar el layout del <img>. */
+picture.property-image {
+  display: contents;
 }
 
 ul {
@@ -501,7 +506,6 @@ button.chip:hover {
     opacity 0.8s var(--ease),
     transform 0.8s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal.is-in {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './DotWordmark.css'
 
-const FONT_FAMILY = "'Inter', 'Inter Tight', 'Segoe UI', system-ui, sans-serif"
+const FONT_FAMILY = "'Inter', 'Segoe UI', system-ui, sans-serif"
 const TRACKING_EM = -0.05
 const TAU = Math.PI * 2
 
@@ -58,6 +58,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
     let buildRaf = 0
     let lastTime = 0
     let visible = true
+    let wrapRect = null
     let touchReleaseTimer = 0
     let colorValue = color
 
@@ -79,6 +80,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
     function build() {
       if (destroyed) return
       const rect = wrap.getBoundingClientRect()
+      wrapRect = rect
       const W = Math.max(140, Math.round(rect.width))
       builtWidth = rect.width
       colorValue = color || getComputedStyle(wrap).color || '#f1ece6'
@@ -333,7 +335,9 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
       const drag = 0.02
       const stiffness = 135
       const damping = 10.5
-      const substeps = 2
+      // Euler semi-implícito estable con dt <= 0.032 (omega * h < 0.4):
+      // un solo paso por frame alcanza y cuesta la mitad.
+      const substeps = 1
       const h = dt / substeps
       const maxOff = maxDisplacement
 
@@ -352,7 +356,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
               const ny = dy / d
               let offX = nx * push * fall - ny * swirl * fall + p.vx * drag * fall
               let offY = ny * push * fall + nx * swirl * fall + p.vy * drag * fall
-              const offLen = Math.hypot(offX, offY)
+              const offLen = Math.sqrt(offX * offX + offY * offY)
               if (offLen > maxOff) {
                 const scale = maxOff / offLen
                 offX *= scale
@@ -429,8 +433,13 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
       raf = requestAnimationFrame(frame)
     }
 
+    function readWrapRect() {
+      if (!wrapRect) wrapRect = wrap.getBoundingClientRect()
+      return wrapRect
+    }
+
     function localFromClient(clientX, clientY) {
-      const rect = wrap.getBoundingClientRect()
+      const rect = readWrapRect()
       const scaleX = rect.width ? scene.W / rect.width : 1
       const scaleY = rect.height ? scene.H / rect.height : 1
       return {
@@ -463,7 +472,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
       if (!scene) return
       if (pointerType === 'touch') {
         if (!pointer.touchDown) return
-        const rect = wrap.getBoundingClientRect()
+        const rect = readWrapRect()
         const scaleX = rect.width ? scene.W / rect.width : 1
         const scaleY = rect.height ? scene.H / rect.height : 1
         pointer.tx = clamp((clientX - rect.left) * scaleX, 0, scene.W)
@@ -484,6 +493,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
     }
 
     function onPointerMove(event) {
+      if (!visible || !scene) return
       syncPointer(event.clientX, event.clientY, event.pointerType)
     }
 
@@ -518,6 +528,8 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
     }
 
     function onScroll() {
+      wrapRect = null
+      if (!visible || !scene) return
       if (pointer.clientX === null || pointer.clientY === null) return
       if (pointer.touchDown) return
       syncPointer(pointer.clientX, pointer.clientY, 'mouse')
@@ -558,6 +570,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
+        wrapRect = null
         if (visible) wake()
       },
       { threshold: 0.01 },

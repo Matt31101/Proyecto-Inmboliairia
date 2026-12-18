@@ -105,6 +105,7 @@ function ContactPage() {
                 alt=""
                 width="72"
                 height="54"
+                sizes="72px"
               />
               <div className="contact-page__property-info">
                 <span>Consulta por propiedad</span>

@@ -15,7 +15,7 @@
   --home-line: rgba(64, 37, 26, 0.16);
   --home-line-soft: rgba(64, 37, 26, 0.1);
   --home-line-light: rgba(241, 236, 230, 0.2);
-  --home-font: 'Inter', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --home-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --home-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --home-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --home-gutter: clamp(20px, 2.2vw, 32px);

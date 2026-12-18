@@ -13,14 +13,22 @@ function HomeEditorial() {
       data-header-tone="dark"
       aria-labelledby="home-cta-title"
     >
-      <img
-        className="home-cta-section__bg"
-        src={publicUrl('/images/casa-blanca.jpg')}
-        alt=""
-        width="1600"
-        height="1067"
-        loading="lazy"
-      />
+      <picture className="home-cta-section__picture">
+        <source
+          srcSet={`${publicUrl('/images/casa-blanca-480.webp')} 480w, ${publicUrl('/images/casa-blanca-800.webp')} 800w, ${publicUrl('/images/casa-blanca.webp')} 1200w`}
+          sizes="100vw"
+          type="image/webp"
+        />
+        <img
+          className="home-cta-section__bg"
+          src={publicUrl('/images/casa-blanca.jpg')}
+          alt=""
+          width="1600"
+          height="1067"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div className="home-cta-section__shade" aria-hidden="true" />
 
       <div className="container home-cta-section__inner">

@@ -5,7 +5,10 @@ import GlareHover from '../reactbits/GlareHover'
 import { formatPrice } from '../../lib/format'
 import { operationLabels, propertyTypeLabels } from '../../lib/propertyLabels'
 
-function HomePropertyCard({ property }) {
+function HomePropertyCard({
+  property,
+  sizes = '(max-width: 760px) calc(100vw - 40px), (max-width: 1560px) 46vw, 720px',
+}) {
   const {
     slug,
     title,
@@ -47,6 +50,7 @@ function HomePropertyCard({ property }) {
               loading="lazy"
               width="1200"
               height="900"
+              sizes={sizes}
             />
           </GlareHover>
         </Link>

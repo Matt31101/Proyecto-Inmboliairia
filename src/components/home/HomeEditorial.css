@@ -12,6 +12,10 @@
   text-align: center;
 }
 
+.home-cta-section__picture {
+  display: contents;
+}
+
 .home-cta-section__bg {
   position: absolute;
   inset: 0;

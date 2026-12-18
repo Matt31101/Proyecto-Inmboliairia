@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
@@ -11,9 +11,14 @@ function Layout() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
 
-  // Al cambiar de página, volvemos arriba (sin animación).
-  useEffect(() => {
+  // Al cambiar de página, volvemos arriba antes de pintar y sin animación
+  // (el scroll suave global no debe arrastrar la vista anterior).
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const previous = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
     window.scrollTo(0, 0)
+    root.style.scrollBehavior = previous
   }, [pathname])
 
   return (

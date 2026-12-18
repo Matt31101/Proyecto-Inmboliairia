@@ -55,20 +55,17 @@ function Header() {
   const [menuState, setMenuState] = useState({ open: false, pathname })
   const isOpen = menuState.open && menuState.pathname === pathname
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // En la portada el encabezado es fijo y adapta su tono según la sección que queda debajo.
+  // Un solo listener de scroll con rAF: en la portada el encabezado es fijo
+  // y adapta su tono según la sección que queda debajo; en el resto siempre
+  // es sólido, así que no necesita trabajo extra.
   useEffect(() => {
     if (!isHome) return undefined
 
     let frame = 0
-    const updateTone = () => {
+    const update = () => {
       frame = 0
+      const nextScrolled = window.scrollY > 12
+      setScrolled((current) => (current === nextScrolled ? current : nextScrolled))
       const probe = 44
       let next = 'dark'
       document.querySelectorAll('[data-header-tone]').forEach((node) => {
@@ -81,11 +78,11 @@ function Header() {
     }
 
     const requestUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(updateTone)
+      if (!frame) frame = requestAnimationFrame(update)
     }
 
-    updateTone()
-    const timer = window.setTimeout(updateTone, 350)
+    update()
+    const timer = window.setTimeout(update, 350)
     window.addEventListener('scroll', requestUpdate, { passive: true })
     window.addEventListener('resize', requestUpdate)
 

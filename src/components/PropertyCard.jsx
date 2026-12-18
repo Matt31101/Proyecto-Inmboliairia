@@ -77,6 +77,7 @@ function PropertyCard({ property, index = 0 }) {
               loading="lazy"
               width="800"
               height="600"
+              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 900px) 46vw, 400px"
             />
             <span className="pcard__op">{operationLabel}</span>
             <span className={`pcard__status ${statusClass[status] ?? ''}`}>

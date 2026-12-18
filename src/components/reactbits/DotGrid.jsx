@@ -221,8 +221,14 @@ const DotGrid = ({
     gl.vertexAttribDivisor(2, 1);
     gl.bindVertexArray(null);
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduced = motionQuery.matches;
+    const onMotionChange = () => {
+      reduced = motionQuery.matches;
+      wake();
+    };
     const view = { width: 0, height: 0, left: 0, top: 0, ratio: 1 };
+    const colors = { key: '', base: [1, 1, 1], accent: [1, 1, 1] };
     const grid = { count: 0, cols: 1, rows: 1, cell: 1, centerX: 0, centerY: 0, reach: 1 };
     let rest = new Float32Array(0);
     let offset = new Float32Array(0);
@@ -277,7 +283,9 @@ const DotGrid = ({
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(settingsRef.current.dpr ?? window.devicePixelRatio ?? 1, 2);
+      // El fondo va fijo a pantalla completa: 1.5x alcanza para puntos nítidos
+      // y reduce bastante el fill-rate en pantallas retina y móviles.
+      const ratio = Math.min(settingsRef.current.dpr ?? window.devicePixelRatio ?? 1, 1.5);
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
       Object.assign(view, { width, height, left: rect.left, top: rect.top, ratio });
@@ -295,7 +303,7 @@ const DotGrid = ({
       const stiffness = omega * omega;
       const damping = 2 * zeta * omega;
       const radius = Math.max(1, s.proximity);
-      const speed = Math.hypot(pointer.vx, pointer.vy);
+      const speed = Math.sqrt(pointer.vx * pointer.vx + pointer.vy * pointer.vy);
       const drive = s.mouseInteraction && pointer.inside ? 6500 * Math.tanh(speed / 900) * s.strength * motion : 0;
       const dirX = speed > 0.001 ? pointer.vx / speed : 0;
       const dirY = speed > 0.001 ? pointer.vy / speed : 0;
@@ -320,7 +328,7 @@ const DotGrid = ({
         if (drive > 0) {
           const ex = rx + offset[index] - pointer.x;
           const ey = ry + offset[index + 1] - pointer.y;
-          const distance = Math.hypot(ex, ey);
+          const distance = Math.sqrt(ex * ex + ey * ey);
           if (distance < radius) {
             const weight = smootherstep(1 - distance / radius) * drive;
             const nx = distance > 0.001 ? ex / distance : 0;
@@ -337,7 +345,7 @@ const DotGrid = ({
           if (shock.amplitude <= 0) continue;
           const ex = rx - shock.x;
           const ey = ry - shock.y;
-          const distance = Math.hypot(ex, ey);
+          const distance = Math.sqrt(ex * ex + ey * ey);
           const u = (distance - shock.front) / width;
           if (Math.abs(u) < 3 && distance > 0.001) {
             const nx = ex / distance;
@@ -413,10 +421,14 @@ const DotGrid = ({
       for (let i = 0; i < grid.count; i++) {
         const index = i * 2;
         const target = i * 4;
+        const evx = velocity[index] + wave[target + 2];
+        const evy = velocity[index + 1] + wave[target + 3];
+        const edx = offset[index] + wave[target];
+        const edy = offset[index + 1] + wave[target + 1];
         energy[i] = Math.min(
           1,
-          (Math.hypot(velocity[index] + wave[target + 2], velocity[index + 1] + wave[target + 3]) / 380) * 0.85 +
-            (Math.hypot(offset[index] + wave[target], offset[index + 1] + wave[target + 1]) / (grid.cell * 2.2)) * 0.35
+          (Math.sqrt(evx * evx + evy * evy) / 380) * 0.85 +
+            (Math.sqrt(edx * edx + edy * edy) / (grid.cell * 2.2)) * 0.35
         );
       }
       for (let i = shocks.length - 1; i >= 0; i--) {
@@ -442,7 +454,9 @@ const DotGrid = ({
         const y = rest[index + 1] + offset[index + 1] + wave[source + 1];
         let glowing = energy[i];
         if (pointer.presence > 0.001) {
-          const distance = Math.hypot(x - pointer.x, y - pointer.y);
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
           if (distance < radius)
             glowing = Math.max(glowing, smootherstep(1 - distance / radius) * 0.4 * pointer.presence);
         }
@@ -461,8 +475,14 @@ const DotGrid = ({
         instances[target + 4] = glowing;
         instances[target + 5] = scale;
       }
-      const base = toRgb(s.baseColor);
-      const accent = toRgb(s.activeColor);
+      const colorKey = `${s.baseColor}|${s.activeColor}`;
+      if (colorKey !== colors.key) {
+        colors.key = colorKey;
+        colors.base = toRgb(s.baseColor);
+        colors.accent = toRgb(s.activeColor);
+      }
+      const base = colors.base;
+      const accent = colors.accent;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -518,12 +538,9 @@ const DotGrid = ({
       raf = requestAnimationFrame(frame);
     };
 
-    const locate = event => {
-      const rect = canvas.getBoundingClientRect();
-      view.left = rect.left;
-      view.top = rect.top;
-      return [event.clientX - rect.left, event.clientY - rect.top];
-    };
+    // El canvas se usa fijo a pantalla completa: su rect solo cambia al
+    // redimensionar (lo actualiza ResizeObserver), así no se lee en cada evento.
+    const locate = event => [event.clientX - view.left, event.clientY - view.top];
 
     const onMove = event => {
       if (!settingsRef.current.mouseInteraction) return;
@@ -572,6 +589,7 @@ const DotGrid = ({
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerout', onOut);
     window.addEventListener('blur', onLeave);
+    motionQuery.addEventListener?.('change', onMotionChange);
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
@@ -618,6 +636,7 @@ const DotGrid = ({
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerout', onOut);
       window.removeEventListener('blur', onLeave);
+      motionQuery.removeEventListener?.('change', onMotionChange);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteBuffer(cornerBuffer);
       gl.deleteBuffer(instanceBuffer);

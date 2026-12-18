@@ -719,6 +719,7 @@ function PropertyForm({
                   <PropertyImage
                     src={image}
                     alt={`Fotografía ${index + 1} de la propiedad`}
+                    sizes="140px"
                     loading="lazy"
                   />
 

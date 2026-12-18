@@ -47,40 +47,104 @@ function HomeHero({ zones = [] }) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     let frame = 0
+    let last = 0
     let x = 0
     let y = 0
+    let targetX = 0
+    let targetY = 0
+    let pointerX = 0
+    let pointerY = 0
+    let hasTarget = false
+    let heroRect = null
 
-    const apply = () => {
-      frame = 0
+    const write = () => {
       node.style.setProperty('--hero-x', x.toFixed(3))
       node.style.setProperty('--hero-y', y.toFixed(3))
     }
 
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(apply)
+    const step = (now) => {
+      frame = 0
+      if (reduceMotion.matches) return
+      if (hasTarget) {
+        hasTarget = false
+        if (!heroRect) heroRect = node.getBoundingClientRect()
+        const rect = heroRect
+        if (rect.width && rect.height) {
+          targetX = Math.max(-1, Math.min(1, ((pointerX - rect.left) / rect.width - 0.5) * 2))
+          targetY = Math.max(-1, Math.min(1, ((pointerY - rect.top) / rect.height - 0.5) * 2))
+        }
+      }
+      const dt = last ? Math.min(0.05, Math.max(0.001, (now - last) / 1000)) : 1 / 60
+      last = now
+      const follow = 1 - Math.exp(-dt / 0.12)
+      x += (targetX - x) * follow
+      y += (targetY - y) * follow
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) < 0.002) {
+        x = targetX
+        y = targetY
+        write()
+        last = 0
+        return
+      }
+      write()
+      frame = requestAnimationFrame(step)
+    }
+
+    const wake = () => {
+      if (frame || reduceMotion.matches || !finePointer.matches) return
+      last = 0
+      frame = requestAnimationFrame(step)
     }
 
     const onMove = (event) => {
       if (reduceMotion.matches || !finePointer.matches) return
-      const rect = node.getBoundingClientRect()
-      x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2))
-      y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2))
-      schedule()
+      pointerX = event.clientX
+      pointerY = event.clientY
+      hasTarget = true
+      wake()
     }
 
     const onLeave = () => {
-      x = 0
-      y = 0
-      schedule()
+      targetX = 0
+      targetY = 0
+      wake()
+    }
+
+    const onModeChange = () => {
+      if (reduceMotion.matches || !finePointer.matches) {
+        if (frame) cancelAnimationFrame(frame)
+        frame = 0
+        last = 0
+        hasTarget = false
+        targetX = 0
+        targetY = 0
+        x = 0
+        y = 0
+        write()
+      } else {
+        wake()
+      }
+    }
+
+    const invalidateRect = () => {
+      heroRect = null
     }
 
     node.addEventListener('pointermove', onMove, { passive: true })
     node.addEventListener('pointerleave', onLeave)
+    window.addEventListener('scroll', invalidateRect, { passive: true })
+    window.addEventListener('resize', invalidateRect)
+    reduceMotion.addEventListener?.('change', onModeChange)
+    finePointer.addEventListener?.('change', onModeChange)
 
     return () => {
       if (frame) cancelAnimationFrame(frame)
       node.removeEventListener('pointermove', onMove)
       node.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('scroll', invalidateRect)
+      window.removeEventListener('resize', invalidateRect)
+      reduceMotion.removeEventListener?.('change', onModeChange)
+      finePointer.removeEventListener?.('change', onModeChange)
     }
   }, [])
 
@@ -105,13 +169,16 @@ function HomeHero({ zones = [] }) {
         aria-label="Presentación y búsqueda de propiedades"
       >
         <div className="hero__media" aria-hidden="true">
-          <img
-            src={publicUrl('/images/casa-jardin.jpg')}
-            alt=""
-            width="1600"
-            height="1067"
-            fetchPriority="high"
-          />
+          <picture className="hero__picture">
+            <source srcSet={publicUrl('/images/casa-jardin.webp')} type="image/webp" />
+            <img
+              src={publicUrl('/images/casa-jardin.jpg')}
+              alt=""
+              width="1600"
+              height="1067"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
         <div className="hero__shade" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />

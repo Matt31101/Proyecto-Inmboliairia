@@ -211,6 +211,7 @@ function AdminPropertiesPage() {
                           alt=""
                           width="80"
                           height="60"
+                          sizes="80px"
                           loading="lazy"
                         />
                         <div>

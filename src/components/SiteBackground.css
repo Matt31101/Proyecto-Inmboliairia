@@ -11,14 +11,21 @@
   height: 100%;
 }
 
+/* Gradiente estático: el halo solo se traslada con transform (sin repintar). */
 .site-background__spot {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 880px;
+  height: 880px;
+  margin: -440px 0 0 -440px;
   background: radial-gradient(
-    circle 440px at var(--spot-x, 50%) var(--spot-y, 38%),
+    circle 440px at 50% 50%,
     rgba(190, 122, 74, 0.11),
     transparent 72%
   );
+  transform: translate3d(var(--spot-x, 50vw), var(--spot-y, 38vh), 0);
+  will-change: transform;
   pointer-events: none;
 }
 

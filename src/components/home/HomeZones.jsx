@@ -90,6 +90,7 @@ function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
                   loading="lazy"
                   width="900"
                   height="1100"
+                  sizes="(max-width: 900px) calc(100vw - 40px), 420px"
                 />
               </div>
               <div className="zones__preview-cap">

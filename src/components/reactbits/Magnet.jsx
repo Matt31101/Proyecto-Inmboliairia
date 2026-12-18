@@ -12,6 +12,17 @@ const smoothstep = (edge0, edge1, value) => {
 const registry = new Set();
 const field = { pointer: null, owner: null };
 let detach = null;
+let arbitrateFrame = 0;
+
+// Los rects se cachean: solo se releen al montar, al hacer scroll/resize o si
+// cambia el tamaño del wrapper, nunca en cada pointermove ni en cada frame.
+const entryRect = entry => {
+  if (!entry.rect || entry.rectDirty) {
+    entry.rect = entry.wrapper.getBoundingClientRect();
+    entry.rectDirty = false;
+  }
+  return entry.rect;
+};
 
 const reach = (rect, pointer) => {
   const dx = pointer.x - (rect.left + rect.width / 2);
@@ -28,7 +39,7 @@ const arbitrate = () => {
     const s = entry.settings.current;
     let near = null;
     if (field.pointer && !s.disabled && !entry.reduce) {
-      near = reach(entry.wrapper.getBoundingClientRect(), field.pointer);
+      near = reach(entryRect(entry), field.pointer);
       if (near.outside > s.padding) near = null;
     }
     if (!s.exclusive) {
@@ -49,6 +60,15 @@ const arbitrate = () => {
   if (winner) winner.wake();
 };
 
+const markRectsDirty = () => {
+  for (const entry of registry) entry.rectDirty = true;
+  if (arbitrateFrame) return;
+  arbitrateFrame = requestAnimationFrame(() => {
+    arbitrateFrame = 0;
+    arbitrate();
+  });
+};
+
 const attach = () => {
   const onPointerMove = event => {
     if (event.pointerType === 'touch') return;
@@ -59,13 +79,20 @@ const attach = () => {
     field.pointer = null;
     arbitrate();
   };
+  const onClick = () => markRectsDirty();
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('scroll', arbitrate, { passive: true, capture: true });
+  window.addEventListener('scroll', markRectsDirty, { passive: true, capture: true });
+  window.addEventListener('resize', markRectsDirty);
+  window.addEventListener('click', onClick, true);
   document.documentElement.addEventListener('pointerleave', onLeave);
   window.addEventListener('blur', onLeave);
   return () => {
+    if (arbitrateFrame) cancelAnimationFrame(arbitrateFrame);
+    arbitrateFrame = 0;
     window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('scroll', arbitrate, { capture: true });
+    window.removeEventListener('scroll', markRectsDirty, { capture: true });
+    window.removeEventListener('resize', markRectsDirty);
+    window.removeEventListener('click', onClick, true);
     document.documentElement.removeEventListener('pointerleave', onLeave);
     window.removeEventListener('blur', onLeave);
   };
@@ -141,7 +168,7 @@ const Magnet = ({
       const target = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 };
       if (s.disabled || reduce || !field.pointer) return { target, engaged: false };
       if (s.exclusive && field.owner !== entry) return { target, engaged: false };
-      const rect = wrapper.getBoundingClientRect();
+      const rect = entryRect(entry);
       const { dx, dy, outside } = reach(rect, field.pointer);
       if (outside > s.padding) return { target, engaged: false };
       const pull = s.padding > 0 ? 1 - smoothstep(s.padding * 0.5, s.padding, outside) : 1;
@@ -202,9 +229,14 @@ const Magnet = ({
       if (!raf) raf = requestAnimationFrame(frame);
     }
 
-    const entry = { wrapper, settings: settingsRef, reduce, wake, active: false };
+    const entry = { wrapper, settings: settingsRef, reduce, wake, active: false, rect: null, rectDirty: true };
     registry.add(entry);
     if (!detach) detach = attach();
+    const resizeObserver = new ResizeObserver(() => {
+      entry.rectDirty = true;
+      wake();
+    });
+    resizeObserver.observe(wrapper);
     wakeRef.current = () => {
       arbitrate();
       wake();
@@ -212,6 +244,7 @@ const Magnet = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
       wakeRef.current = null;
       registry.delete(entry);
       if (field.owner === entry) field.owner = null;

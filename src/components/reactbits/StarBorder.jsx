@@ -208,13 +208,15 @@ const StarBorder = ({
     const colors = { key: '', head: WHITE, tail: WHITE };
     let raf = 0;
     let last = performance.now();
+    let lastPaint = 0;
     let alive = true;
 
     let resizePending = false;
     const applyMeasure = () => {
       state.width = root.offsetWidth;
       state.height = root.offsetHeight;
-      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Luz difusa: 1.5x se ve nítida y ahorra píxeles en retina y móviles.
+      state.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round((state.width + BLEED * 2) * state.dpr));
       canvas.height = Math.max(1, Math.round((state.height + BLEED * 2) * state.dpr));
     };
@@ -231,12 +233,20 @@ const StarBorder = ({
       return [(event.clientX - rect.left) * scaleX, (event.clientY - rect.top) * scaleY];
     };
 
-    const shapeFor = s =>
-      outline(
-        Math.max(1, state.width - s.thickness),
-        Math.max(1, state.height - s.thickness),
-        s.radius - s.thickness / 2
-      );
+    let shapeCache = null;
+    let shapeKey = '';
+    const shapeFor = s => {
+      const key = `${state.width}|${state.height}|${s.thickness}|${s.radius}`;
+      if (key !== shapeKey) {
+        shapeKey = key;
+        shapeCache = outline(
+          Math.max(1, state.width - s.thickness),
+          Math.max(1, state.height - s.thickness),
+          s.radius - s.thickness / 2
+        );
+      }
+      return shapeCache;
+    };
 
     const stroke = (x1, y1, x2, y2, width, style) => {
       ctx.lineWidth = width;
@@ -249,7 +259,7 @@ const StarBorder = ({
 
     const drawTrail = (s, shape, head, length, sign, intensity, tip = true) => {
       if (length < 0.5 || intensity <= 0) return;
-      const steps = clamp(Math.ceil(length / 2), 2, 90);
+      const steps = clamp(Math.ceil(length / 3), 2, 64);
       pointAt(shape, head, point);
       let px = point.x;
       let py = point.y;
@@ -405,6 +415,20 @@ const StarBorder = ({
       }
       if (!alive) return;
       const s = settingsRef.current;
+      const engaged = state.hovered || state.focused;
+      // La luz de reposo recorre el borde despacio: 30 fps alcanza y reduce
+      // a la mitad el trabajo continuo de todos los botones visibles.
+      const calm =
+        !engaged &&
+        state.lap < 0 &&
+        state.flash < 0.02 &&
+        pulses.length === 0 &&
+        dust.length === 0;
+      if (calm && now - lastPaint < 30) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastPaint = now;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
       state.time += dt;
@@ -419,7 +443,6 @@ const StarBorder = ({
       const shape = shapeFor(s);
       const total = shape.total;
       const spacing = total / s.stars;
-      const engaged = state.hovered || state.focused;
       const cruise = reduce ? 0 : (s.direction * total) / s.duration;
 
       const revealTarget = s.hover === 'reveal' && !engaged ? 0 : 1;

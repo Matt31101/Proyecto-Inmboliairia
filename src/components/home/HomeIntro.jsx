@@ -67,6 +67,7 @@ function HomeIntro({ images = [] }) {
                         loading="lazy"
                         width="900"
                         height="1100"
+                        sizes="(max-width: 864px) 190px, (max-width: 1100px) 22vw, 310px"
                       />
                     </div>
                   ))}

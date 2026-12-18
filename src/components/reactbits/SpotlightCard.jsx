@@ -110,6 +110,8 @@ const SpotlightCard = ({
     let raf = 0;
     let last = 0;
     let alive = true;
+    let rect = root.getBoundingClientRect();
+    let rectDirty = false;
 
     const gradient = (s, size, x, y, stops) => {
       if (s.shape === 'beam') {
@@ -149,7 +151,10 @@ const SpotlightCard = ({
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      const rect = root.getBoundingClientRect();
+      if (rectDirty) {
+        rect = root.getBoundingClientRect();
+        rectDirty = false;
+      }
       let tx = state.x;
       let ty = state.y;
       let target = 0;
@@ -202,12 +207,28 @@ const SpotlightCard = ({
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
-      if (state.presence > 0 || settingsRef.current.proximity > 0 || root.contains(event.target)) wake();
+      // Despierta solo si está encendida, si el puntero entró en la tarjeta
+      // o si quedó dentro del margen de proximidad; el resto no hace trabajo.
+      if (state.presence > 0.002 || root.contains(event.target)) {
+        wake();
+        return;
+      }
+      const proximity = settingsRef.current.proximity;
+      if (proximity <= 0) return;
+      if (rectDirty) {
+        rect = root.getBoundingClientRect();
+        rectDirty = false;
+      }
+      const gap = Math.hypot(
+        Math.max(0, rect.left - pointer.x, pointer.x - (rect.left + rect.width)),
+        Math.max(0, rect.top - pointer.y, pointer.y - (rect.top + rect.height))
+      );
+      if (gap < proximity) wake();
     };
     const onOut = event => {
       if (event.relatedTarget) return;
       pointer.active = false;
-      wake();
+      if (state.presence > 0.002) wake();
     };
     const onDown = event => {
       pointer.x = event.clientX;
@@ -233,7 +254,12 @@ const SpotlightCard = ({
       wake();
     };
     const onScroll = () => {
-      if (pointer.active || state.presence > 0) wake();
+      rectDirty = true;
+      if (state.presence > 0.002 || focus) wake();
+    };
+    const onResize = () => {
+      rectDirty = true;
+      if (state.presence > 0.002 || focus) wake();
     };
 
     const observer = new IntersectionObserver(entries => {
@@ -241,10 +267,15 @@ const SpotlightCard = ({
       if (state.visible) wake();
     });
     observer.observe(root);
+    const resizeObserver = new ResizeObserver(() => {
+      rectDirty = true;
+    });
+    resizeObserver.observe(root);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
     window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('pointerout', onOut);
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('focusin', onFocusIn);
@@ -255,10 +286,12 @@ const SpotlightCard = ({
       alive = false;
       cancelAnimationFrame(raf);
       observer.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
       window.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('pointerout', onOut);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('focusin', onFocusIn);

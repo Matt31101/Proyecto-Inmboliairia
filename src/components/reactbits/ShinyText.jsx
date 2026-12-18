@@ -287,7 +287,7 @@ const ShinyText = ({
     const onEnter = event => {
       const s = settingsRef.current;
       state.inside = true;
-      state.target = locate(event);
+      if (s.followPointer) state.target = locate(event);
       if (s.disabled) return;
       if (s.followPointer) {
         if (state.pos === null) state.pos = nearest();
@@ -297,8 +297,9 @@ const ShinyText = ({
       wake();
     };
     const onMove = event => {
+      if (!settingsRef.current.followPointer) return;
       state.target = locate(event);
-      if (settingsRef.current.followPointer) wake();
+      wake();
     };
     const onLeave = () => {
       state.inside = false;

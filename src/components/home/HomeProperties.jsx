@@ -73,7 +73,14 @@ function HomeProperties({ properties = [] }) {
           <div className="hgrid">
             {visible.map((property, index) => (
               <Reveal key={property.id} className="hgrid__item" delay={(index % 2) * 80}>
-                <HomePropertyCard property={property} />
+                <HomePropertyCard
+                  property={property}
+                  sizes={
+                    visible.length === 1 || index === 2
+                      ? '(max-width: 760px) calc(100vw - 40px), 94vw'
+                      : undefined
+                  }
+                />
               </Reveal>
             ))}
           </div>

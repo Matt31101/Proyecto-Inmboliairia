@@ -82,48 +82,53 @@ const BorderGlow = ({
   fillOpacity = 0.5,
 }) => {
   const cardRef = useRef(null);
+  const frameRef = useRef(0);
+  const pointerRef = useRef(null);
 
-  const getCenterOfElement = useCallback((el) => {
-    const { width, height } = el.getBoundingClientRect();
-    return [width / 2, height / 2];
-  }, []);
+  // Un solo rect por frame (y ninguno por evento): el brillo sigue al puntero
+  // con una lectura de layout por frame como máximo.
+  const applyPointer = useCallback(() => {
+    frameRef.current = 0;
+    const card = cardRef.current;
+    const pointer = pointerRef.current;
+    if (!card || !pointer) return;
 
-  const getEdgeProximity = useCallback((el, x, y) => {
-    const [cx, cy] = getCenterOfElement(el);
-    const dx = x - cx;
-    const dy = y - cy;
+    const rect = card.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const dx = pointer.x - rect.left - cx;
+    const dy = pointer.y - rect.top - cy;
+
     let kx = Infinity;
     let ky = Infinity;
     if (dx !== 0) kx = cx / Math.abs(dx);
     if (dy !== 0) ky = cy / Math.abs(dy);
-    return Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
-  }, [getCenterOfElement]);
+    const edge = Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
 
-  const getCursorAngle = useCallback((el, x, y) => {
-    const [cx, cy] = getCenterOfElement(el);
-    const dx = x - cx;
-    const dy = y - cy;
-    if (dx === 0 && dy === 0) return 0;
-    const radians = Math.atan2(dy, dx);
-    let degrees = radians * (180 / Math.PI) + 90;
-    if (degrees < 0) degrees += 360;
-    return degrees;
-  }, [getCenterOfElement]);
-
-  const handlePointerMove = useCallback((e) => {
-    const card = cardRef.current;
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const edge = getEdgeProximity(card, x, y);
-    const angle = getCursorAngle(card, x, y);
+    let angle = 0;
+    if (dx !== 0 || dy !== 0) {
+      angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+      if (angle < 0) angle += 360;
+    }
 
     card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(3)}`);
     card.style.setProperty('--cursor-angle', `${angle.toFixed(3)}deg`);
-  }, [getEdgeProximity, getCursorAngle]);
+  }, []);
+
+  const handlePointerMove = useCallback(
+    (e) => {
+      pointerRef.current = { x: e.clientX, y: e.clientY };
+      if (!frameRef.current) frameRef.current = requestAnimationFrame(applyPointer);
+    },
+    [applyPointer]
+  );
+
+  useEffect(
+    () => () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    },
+    []
+  );
 
   useEffect(() => {
     if (!animated || !cardRef.current) return;
