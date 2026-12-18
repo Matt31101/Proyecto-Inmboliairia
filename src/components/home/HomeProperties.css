@@ -126,6 +126,12 @@
   height: 100%;
 }
 
+.hcard__glare {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hcard__media img {
   width: 100%;
   height: 100%;

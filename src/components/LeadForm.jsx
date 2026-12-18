@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { Check } from './Icons'
+import StarBorder from './reactbits/StarBorder'
 import { createInquiry } from '../lib/inquiriesApi'
 import { validateInquiry } from '../lib/inquiryValidation'
 import './LeadForm.css'
@@ -206,9 +207,26 @@ function LeadForm({
         </p>
       ) : null}
 
-      <button className="btn btn--solid btn--block" type="submit" disabled={isSubmitting}>
+      <StarBorder
+        as="button"
+        type="submit"
+        className="lead-form__submit"
+        disabled={isSubmitting}
+        theme="dark"
+        color="#e6b78f"
+        trailColor="#b5653a"
+        backgroundColor="#40251a"
+        textColor="#f1ece6"
+        borderColor="rgba(241, 236, 230, 0.22)"
+        radius={999}
+        thickness={1}
+        duration={6}
+        trailLength={0.26}
+        glow={0.35}
+        hover="lap"
+      >
         {isSubmitting ? 'Enviando…' : submitLabel}
-      </button>
+      </StarBorder>
 
       <p className="lead-form__legal">{legal}</p>
     </form>

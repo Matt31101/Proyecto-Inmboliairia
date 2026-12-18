@@ -5,18 +5,43 @@
   gap: 8px;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(64, 37, 26, 0.18);
   border-radius: 50%;
-  background: rgba(10, 12, 11, 0.78);
+  background: rgba(241, 236, 230, 0.9);
   color: var(--fg);
-  backdrop-filter: blur(10px);
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 22px -14px rgba(43, 24, 16, 0.45);
+  transition:
+    color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    background 0.22s var(--ease),
+    transform 0.22s var(--ease);
 }
 
-.favorite-button:hover,
+.favorite-button:hover {
+  border-color: var(--espresso);
+  background: var(--surface);
+  color: var(--espresso);
+  transform: translateY(-1px);
+}
+
 .favorite-button.is-saved {
-  border-color: var(--brass);
-  color: var(--brass);
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--bg);
+}
+
+.favorite-button.is-saved:hover {
+  color: var(--bg);
+  background: var(--espresso-deep);
+}
+
+.favorite-button svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.favorite-button:hover svg {
+  transform: scale(1.08);
 }
 
 .favorite-button.is-saved svg {
@@ -29,6 +54,18 @@
 }
 
 .favorite-button:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: 3px;
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-button,
+  .favorite-button svg {
+    transition: none;
+  }
+
+  .favorite-button:hover,
+  .favorite-button:hover svg {
+    transform: none;
+  }
 }

@@ -54,7 +54,7 @@
 }
 
 .admin-inquiry-contact a.admin-inquiry-wa {
-  color: var(--sage-strong);
+  color: #2f6f4e;
   font-weight: 500;
 }
 
@@ -102,26 +102,27 @@
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--bg);
+  font-family: var(--font-ui);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--fg);
 }
 
 .status-select--nueva {
-  background: rgba(169, 199, 180, 0.12);
-  border-color: rgba(169, 199, 180, 0.3);
-  color: var(--sage-strong);
+  background: rgba(47, 111, 78, 0.1);
+  border-color: rgba(47, 111, 78, 0.28);
+  color: #2f6f4e;
 }
 
 .status-select--contactada {
-  background: rgba(201, 168, 106, 0.14);
-  border-color: rgba(201, 168, 106, 0.3);
-  color: var(--brass);
+  background: rgba(181, 101, 58, 0.12);
+  border-color: rgba(181, 101, 58, 0.3);
+  color: #8f4f2e;
 }
 
 .status-select--cerrada {
-  background: rgba(241, 238, 231, 0.08);
+  background: rgba(64, 37, 26, 0.06);
   border-color: var(--line);
   color: var(--muted);
 }

@@ -44,16 +44,16 @@ function OwnerLeadPage() {
         <Reveal className="owner-page__form" delay={100}>
           <SpotlightCard
             className="contact-page__panel"
-            theme="dark"
-            spotlightColor="rgba(169, 199, 180, 0.85)"
-            intensity={0.09}
+            theme="light"
+            spotlightColor="rgba(181, 101, 58, 0.8)"
+            intensity={0.14}
             spotlightSize={360}
-            borderGlow={0.45}
-            grain={0.08}
+            borderGlow={0.5}
+            grain={0.05}
             style={{
-              background: 'linear-gradient(180deg, var(--surface-2), var(--surface))',
+              background: 'var(--surface)',
               '--spotlight-card-border': 'var(--line)',
-              '--spotlight-card-shadow': 'var(--shadow)',
+              '--spotlight-card-shadow': 'var(--shadow-md)',
             }}
           >
             <LeadForm

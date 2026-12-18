@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom'
+import CountUp from '../reactbits/CountUp/CountUp'
+import Magnet from '../reactbits/Magnet'
+import ShinyText from '../reactbits/ShinyText'
 import PropertyImage from '../PropertyImage'
 import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
@@ -20,19 +23,44 @@ function HomeIntro({ stats = [], images = [] }) {
             coordinadas y un proceso claro hasta la firma.
           </h2>
           <div className="intro__actions">
-            <Link className="home-cta" to="/propiedades">
-              <span className="home-cta__label">Ver propiedades</span>
-              <span className="home-cta__arrow" aria-hidden="true">
-                <ArrowUpRight size={19} />
-              </span>
-            </Link>
+            <Magnet
+              padding={70}
+              magnetStrength={5}
+              maxOffset={8}
+              wrapperClassName="home-cta-magnet"
+            >
+              <Link className="home-cta" to="/propiedades">
+                <span className="home-cta__label">
+                  <ShinyText
+                    text="Ver propiedades"
+                    color="#f1ece6"
+                    shineColor="#f6d7b8"
+                    speed={1.3}
+                    shineWidth={50}
+                    trigger="hover"
+                  />
+                </span>
+                <span className="home-cta__arrow" aria-hidden="true">
+                  <ArrowUpRight size={19} />
+                </span>
+              </Link>
+            </Magnet>
           </div>
         </Reveal>
 
         <Reveal className="intro__stats" delay={90}>
-          {stats.map((metric) => (
+          {stats.map((metric, index) => (
             <div className="intro__stat" key={metric.label}>
-              <strong>{metric.value}</strong>
+              <strong>
+                <CountUp
+                  to={metric.value}
+                  from={0}
+                  duration={1.7}
+                  delay={index * 0.12}
+                  suffix={metric.suffix ?? ''}
+                  trigger="view"
+                />
+              </strong>
               <span>{metric.label}</span>
             </div>
           ))}

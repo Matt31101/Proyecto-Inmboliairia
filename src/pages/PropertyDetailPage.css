@@ -1,7 +1,6 @@
 .property-detail {
-  padding: clamp(2rem, 4vw, 3rem) 0 clamp(4rem, 8vw, 6rem);
-  background:
-    radial-gradient(800px 320px at 10% 0%, rgba(169, 199, 180, 0.08), transparent 72%);
+  padding: clamp(1.8rem, 3.6vw, 2.8rem) 0 clamp(4rem, 8vw, 6rem);
+  background: transparent;
 }
 
 .breadcrumb {
@@ -11,8 +10,9 @@
   gap: 0.45rem;
   margin-bottom: 1.5rem;
   color: var(--muted);
+  font-family: var(--font-ui);
   font-size: 0.8rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 
 .breadcrumb a {
@@ -22,7 +22,7 @@
 }
 
 .breadcrumb a:hover {
-  color: var(--sage);
+  color: var(--fg);
 }
 
 .breadcrumb [aria-current='page'] {
@@ -44,21 +44,23 @@
 }
 
 .property-detail__header h1 {
-  max-width: 22ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5.5vw, 3.9rem);
-  font-weight: 340;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  max-width: 20ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.6vw, 4.3rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
 }
 
 .property-detail__location {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--sage);
+  color: var(--brass);
+  font-family: var(--font-ui);
   font-size: 0.95rem;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .property-detail__location svg {
@@ -84,13 +86,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 42px;
-  padding: 0 0.8rem;
-  border: 1px solid var(--line);
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  color: var(--sage);
-  font-size: 0.82rem;
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
   text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
 
 .property-detail__map-link svg {
@@ -104,20 +112,22 @@
 }
 
 .property-detail__map-link:hover {
-  border-color: var(--sage);
-  background: rgba(169, 199, 180, 0.06);
-  color: var(--sage-strong);
+  border-color: var(--fg);
+  background: rgba(64, 37, 26, 0.06);
+  color: var(--fg);
+  transform: translateY(-2px);
 }
 
 .property-detail__summary {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  padding-top: 0.9rem;
+  padding-top: 1rem;
   margin-top: 0.25rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
 }
 
 .property-detail__summary strong {
@@ -140,52 +150,67 @@
 .property-detail__aside {
   display: grid;
   gap: 0.75rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: linear-gradient(180deg, rgba(23, 31, 26, 0.9), rgba(15, 19, 17, 0.95));
-  border: 1px solid rgba(169, 199, 180, 0.16);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
   align-self: start;
 }
 
 .property-detail__price-label {
   color: var(--muted);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .property-detail__price {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.85rem);
-  font-weight: 360;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
   color: var(--fg);
 }
 
 .property-detail__price-note {
-  color: rgba(156, 160, 150, 0.78);
-  font-size: 0.8rem;
+  color: rgba(64, 37, 26, 0.68);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
   margin-top: -0.2rem;
 }
 
 .property-detail__actions {
   display: grid;
   gap: 0.75rem;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
 }
 
-.property-detail__actions .btn {
+.property-detail__actions .btn,
+.property-detail__actions .btn-star,
+.property-detail__actions .property-detail__cta {
   width: 100%;
+}
+
+.property-detail__cta.star-border {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .property-detail__code {
   margin-top: 0.25rem;
-  color: rgba(156, 160, 150, 0.72);
+  color: rgba(64, 37, 26, 0.62);
+  font-family: var(--font-ui);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .property-detail__content {
@@ -200,17 +225,20 @@
 }
 
 .property-detail__content h2 {
+  font-family: var(--font-ui);
   font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .property-detail__content p {
-  color: rgba(241, 238, 231, 0.82);
+  color: rgba(64, 37, 26, 0.84);
+  font-family: var(--font-ui);
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
   max-width: 66ch;
 }
 
@@ -223,9 +251,10 @@
 .property-detail__amenities li {
   position: relative;
   padding-left: 1.25rem;
-  color: rgba(241, 238, 231, 0.8);
+  color: rgba(64, 37, 26, 0.82);
+  font-family: var(--font-ui);
   line-height: 1.5;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
 }
 
 .property-detail__amenities li::before {
@@ -235,7 +264,7 @@
   top: 0.52em;
   width: 6px;
   height: 6px;
-  border: 1px solid var(--sage);
+  border: 1px solid var(--accent);
   border-radius: 50%;
   background: transparent;
 }
@@ -247,14 +276,15 @@
   width: fit-content;
   margin-top: 0.5rem;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
   transition: color 0.2s var(--ease), gap 0.2s var(--ease);
 }
 
 .property-detail__back:hover {
-  color: var(--sage);
+  color: var(--fg);
   gap: 0.65rem;
 }
 
@@ -276,5 +306,17 @@
   }
   .property-detail__amenities {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumb a,
+  .property-detail__map-link,
+  .property-detail__back {
+    transition: none;
+  }
+
+  .property-detail__map-link:hover {
+    transform: none;
   }
 }

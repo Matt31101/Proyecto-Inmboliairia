@@ -133,8 +133,8 @@ function PropertiesPage() {
           <p className="eyebrow">
             <ShinyText
               text="Catálogo"
-              color="#a9c7b4"
-              shineColor="#ffffff"
+              color="#40251a"
+              shineColor="#b5653a"
               speed={3}
               shineWidth={60}
             />

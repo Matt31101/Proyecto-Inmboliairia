@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import FavoriteButton from '../FavoriteButton'
 import PropertyImage from '../PropertyImage'
+import GlareHover from '../reactbits/GlareHover'
 import { formatPrice } from '../../lib/format'
 import { operationLabels, propertyTypeLabels } from '../../lib/propertyLabels'
 
@@ -25,13 +26,29 @@ function HomePropertyCard({ property }) {
     <article className="hcard">
       <div className="hcard__media">
         <Link className="hcard__media-link" to={detailUrl} aria-label={`Ver ${title}`}>
-          <PropertyImage
-            src={image}
-            alt={`Fotografía de ${title}`}
-            loading="lazy"
-            width="1200"
-            height="900"
-          />
+          <GlareHover
+            className="hcard__glare"
+            width="100%"
+            height="100%"
+            borderRadius="0"
+            borderColor="transparent"
+            glareColor="#f5d6bc"
+            glareOpacity={0.38}
+            glareSize={38}
+            softness={0.65}
+            blendMode="soft-light"
+            transitionDuration={950}
+            variant="streak"
+            rimGlint={false}
+          >
+            <PropertyImage
+              src={image}
+              alt={`Fotografía de ${title}`}
+              loading="lazy"
+              width="1200"
+              height="900"
+            />
+          </GlareHover>
         </Link>
         <FavoriteButton slug={slug} title={title} className="hcard__favorite" />
       </div>

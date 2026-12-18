@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
+import ClickSpark from './reactbits/ClickSpark/ClickSpark'
 import '../styles/home.css'
 import './Layout.css'
 
@@ -25,7 +26,21 @@ function Layout() {
       <Header />
 
       <main id="contenido" className="site__main" tabIndex="-1">
-        <Outlet />
+        <ClickSpark
+          sparkColor={['#b5653a', '#dfa878', '#8f4f2e']}
+          sparkSize={10}
+          sparkRadius={26}
+          sparkCount={8}
+          sparkWidth={1.6}
+          duration={480}
+          easing="ease-out"
+          randomness={0.25}
+          glow={0.25}
+          shape="line"
+          layer="front"
+        >
+          <Outlet />
+        </ClickSpark>
       </main>
 
       <Footer />

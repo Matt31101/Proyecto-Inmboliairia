@@ -42,12 +42,14 @@ function PropertyCard({ property, index = 0 }) {
       >
         <SpotlightCard
           className="pcard__card"
-          theme="dark"
-          spotlightColor="rgba(169, 199, 180, 0.9)"
-          intensity={0.1}
+          theme="light"
+          spotlightColor="rgba(181, 101, 58, 0.7)"
+          intensity={0.16}
           spotlightSize={300}
-          borderGlow={0.55}
-          grain={0.1}
+          borderGlow={0.45}
+          proximity={70}
+          smoothing={0.35}
+          grain={0.05}
           style={{
             background: 'var(--surface)',
             '--spotlight-card-border': 'var(--line)',
@@ -60,11 +62,14 @@ function PropertyCard({ property, index = 0 }) {
             height="auto"
             borderRadius="0"
             borderColor="transparent"
-            glareColor="#e7f0e8"
-            glareOpacity={0.2}
-            glareSize={36}
+            glareColor="#f5d6bc"
+            glareOpacity={0.38}
+            glareSize={38}
+            softness={0.65}
+            blendMode="soft-light"
             transitionDuration={900}
             variant="streak"
+            rimGlint={false}
           >
             <PropertyImage
               src={image}
@@ -86,7 +91,7 @@ function PropertyCard({ property, index = 0 }) {
               {location}
             </p>
 
-            <h3 className="pcard__title">{title}</h3>
+            <h2 className="pcard__title">{title}</h2>
 
             <ul className="pcard__meta">
               <li>

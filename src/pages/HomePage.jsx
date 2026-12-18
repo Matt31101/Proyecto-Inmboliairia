@@ -61,15 +61,9 @@ function HomePage() {
 
   const stats = useMemo(
     () => [
-      {
-        value: properties.length ? String(properties.length) : '—',
-        label: 'Propiedades activas',
-      },
-      {
-        value: cityCount ? String(cityCount) : '—',
-        label: 'Ciudades',
-      },
-      { value: '24 h', label: 'Respuesta máxima' },
+      { value: properties.length, label: 'Propiedades activas' },
+      { value: cityCount, label: 'Ciudades' },
+      { value: 24, suffix: ' h', label: 'Respuesta máxima' },
     ],
     [properties.length, cityCount],
   )

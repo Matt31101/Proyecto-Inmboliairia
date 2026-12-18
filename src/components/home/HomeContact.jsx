@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import LeadForm from '../LeadForm'
+import Magnet from '../reactbits/Magnet'
+import ShinyText from '../reactbits/ShinyText'
 import Reveal from '../Reveal'
 import { ArrowUpRight, Mail, Whatsapp } from '../Icons'
 import { buildWhatsAppUrl, siteConfig } from '../../lib/siteConfig'
@@ -25,22 +27,36 @@ function HomeContact() {
           </p>
 
           <div className="contact__actions">
-            <a
-              className="home-cta"
-              href={buildWhatsAppUrl(
-                `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Magnet
+              padding={70}
+              magnetStrength={5}
+              maxOffset={8}
+              wrapperClassName="home-cta-magnet"
             >
-              <span className="home-cta__label">
-                <Whatsapp size={18} />
-                Escribinos por WhatsApp
-              </span>
-              <span className="home-cta__arrow" aria-hidden="true">
-                <ArrowUpRight size={19} />
-              </span>
-            </a>
+              <a
+                className="home-cta"
+                href={buildWhatsAppUrl(
+                  `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="home-cta__label">
+                  <Whatsapp size={18} />
+                  <ShinyText
+                    text="Escribinos por WhatsApp"
+                    color="#f1ece6"
+                    shineColor="#f6d7b8"
+                    speed={1.3}
+                    shineWidth={50}
+                    trigger="hover"
+                  />
+                </span>
+                <span className="home-cta__arrow" aria-hidden="true">
+                  <ArrowUpRight size={19} />
+                </span>
+              </a>
+            </Magnet>
           </div>
 
           <a className="contact__email" href={`mailto:${siteConfig.email}`}>

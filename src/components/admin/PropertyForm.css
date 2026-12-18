@@ -10,9 +10,9 @@
 }
 
 .form-alert--error {
-  color: var(--color-danger);
-  background-color: rgba(201, 106, 106, 0.1);
-  border: 1px solid rgba(201, 106, 106, 0.28);
+  color: var(--danger);
+  background-color: rgba(161, 58, 42, 0.08);
+  border: 1px solid rgba(161, 58, 42, 0.28);
 }
 
 .form-section {
@@ -69,11 +69,15 @@
   width: 100%;
   min-width: 0;
   padding: 0.65rem 0.75rem;
-  color: var(--color-text);
-  background-color: var(--color-surface);
+  color: var(--fg);
+  background-color: var(--bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
   font-size: 0.92rem;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
 .admin-field textarea {
@@ -91,7 +95,9 @@
 .admin-field input:focus,
 .admin-field select:focus,
 .admin-field textarea:focus {
-  border-color: var(--color-primary);
+  outline: none;
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 3px rgba(64, 37, 26, 0.12);
 }
 
 .admin-field input[aria-invalid="true"],
@@ -179,10 +185,13 @@
   gap: 0.25rem;
   padding: var(--space-6) var(--space-4);
   text-align: center;
-  background-color: var(--bg-soft);
+  background-color: var(--bg);
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-md);
   cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
 }
 
 .image-uploader__drop:hover,
@@ -197,8 +206,8 @@
 }
 
 .image-uploader__title {
-  color: var(--color-primary-dark);
-  font-weight: 700;
+  color: var(--espresso);
+  font-weight: 600;
 }
 
 .image-uploader__hint {
@@ -240,6 +249,8 @@
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  color: var(--fg);
   font-size: 0.9rem;
 }
 
@@ -277,11 +288,11 @@
   top: var(--space-2);
   left: var(--space-2);
   padding: 0.2rem 0.55rem;
-  color: #0b110d;
-  background-color: var(--color-primary);
+  color: var(--bg);
+  background-color: var(--espresso);
   border-radius: 999px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .image-list__actions {
@@ -327,7 +338,7 @@
   justify-content: flex-end;
   gap: var(--space-3);
   padding: var(--space-4);
-  background-color: rgba(18, 24, 20, 0.92);
+  background-color: var(--bg-soft);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }

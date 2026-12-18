@@ -10,10 +10,20 @@ const navItems = [
   { to: '/contacto', label: 'Contacto' },
 ]
 
-const homeNavItems = [
-  ...navItems,
-  { to: '/propietarios', label: 'Ofrecer propiedad' },
-]
+const ctaProps = {
+  theme: 'light',
+  color: '#b5653a',
+  trailColor: '#40251a',
+  backgroundColor: '#f7f3ee',
+  textColor: '#40251a',
+  borderColor: 'rgba(64, 37, 26, 0.26)',
+  radius: 999,
+  thickness: 1,
+  duration: 6,
+  trailLength: 0.25,
+  glow: 0.3,
+  hover: 'lap',
+}
 
 function MenuIcon({ open }) {
   return (
@@ -113,13 +123,12 @@ function Header() {
       pathname,
     }))
 
-  const links = isHome ? homeNavItems : navItems
   const headerClass = [
     'site-header',
-    isHome ? 'site-header--home' : '',
-    isHome ? `site-header--tone-${tone}` : '',
+    isHome ? 'site-header--home' : 'site-header--page',
+    isHome ? `site-header--tone-${tone}` : 'site-header--tone-light',
     isOpen ? 'site-header--open' : '',
-    scrolled || isOpen ? 'site-header--solid' : '',
+    scrolled || isOpen || !isHome ? 'site-header--solid' : '',
   ]
     .filter(Boolean)
     .join(' ')
@@ -138,18 +147,12 @@ function Header() {
         </Link>
 
         <nav className="site-header__links" aria-label="Navegación principal">
-          {links.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className={({ isActive }) =>
-                `site-header__nav-link${
-                  isHome && item.to === '/propietarios'
-                    ? ' site-header__nav-link--cta'
-                    : ''
-                }${isActive ? ' is-active' : ''}`
-              }
+              className="site-header__nav-link"
             >
               {item.label}
             </NavLink>
@@ -157,31 +160,9 @@ function Header() {
         </nav>
 
         <div className="site-header__actions">
-          {!isHome && (
-            <>
-              <a className="site-header__mail" href={`mailto:${siteConfig.email}`}>
-                {siteConfig.email}
-              </a>
-              <StarBorder
-                as={Link}
-                className="site-header__cta"
-                to="/propietarios"
-                color="#c6ddcb"
-                trailColor="#a9c7b4"
-                backgroundColor="rgba(18, 24, 20, 0.75)"
-                textColor="#f1eee7"
-                borderColor="rgba(241, 238, 231, 0.22)"
-                radius={999}
-                thickness={1}
-                duration={7}
-                trailLength={0.22}
-                glow={0.45}
-                hover="lap"
-              >
-                Ofrecer propiedad
-              </StarBorder>
-            </>
-          )}
+          <StarBorder as={Link} to="/propietarios" className="site-header__cta" {...ctaProps}>
+            Ofrecer propiedad
+          </StarBorder>
           <button
             type="button"
             className="site-header__burger"
@@ -201,7 +182,7 @@ function Header() {
         hidden={!isOpen}
       >
         <nav aria-label="Navegación móvil">
-          {links.map((item, index) => (
+          {navItems.map((item, index) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -216,27 +197,15 @@ function Header() {
         </nav>
 
         <div className="site-header__mobile-foot">
-          {!isHome && (
-            <StarBorder
-              as={Link}
-              className="site-header__cta"
-              to="/propietarios"
-              onClick={closeMenu}
-              color="#c6ddcb"
-              trailColor="#a9c7b4"
-              backgroundColor="rgba(18, 24, 20, 0.75)"
-              textColor="#f1eee7"
-              borderColor="rgba(241, 238, 231, 0.22)"
-              radius={999}
-              thickness={1}
-              duration={7}
-              trailLength={0.22}
-              glow={0.45}
-              hover="lap"
-            >
-              Ofrecer propiedad
-            </StarBorder>
-          )}
+          <StarBorder
+            as={Link}
+            to="/propietarios"
+            className="site-header__cta"
+            onClick={closeMenu}
+            {...ctaProps}
+          >
+            Ofrecer propiedad
+          </StarBorder>
           <a className="site-header__mail" href={`mailto:${siteConfig.email}`}>
             {siteConfig.email}
           </a>

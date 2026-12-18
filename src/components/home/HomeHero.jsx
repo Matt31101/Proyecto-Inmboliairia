@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight } from '../Icons'
+import StarBorder from '../reactbits/StarBorder'
 import { publicUrl } from '../../lib/publicUrl'
 import { propertyTypeOptions } from '../../lib/propertyLabels'
 import './HomeHero.css'
@@ -208,10 +209,26 @@ function HomeHero({ zones = [] }) {
               </div>
             </div>
 
-            <button className="home-search__submit" type="submit">
+            <StarBorder
+              as="button"
+              type="submit"
+              className="home-search__submit"
+              theme="dark"
+              color="#edc199"
+              trailColor="#b5653a"
+              backgroundColor="#40251a"
+              textColor="#f1ece6"
+              borderColor="rgba(241, 236, 230, 0.22)"
+              radius={999}
+              thickness={1}
+              duration={5}
+              trailLength={0.28}
+              glow={0.4}
+              hover="lap"
+            >
               Buscar
               <ArrowRight size={18} />
-            </button>
+            </StarBorder>
           </form>
         </div>
       </div>

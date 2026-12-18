@@ -18,8 +18,9 @@
   z-index: 100;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--sage);
-  color: #0b110d;
+  background-color: var(--espresso);
+  color: var(--bg);
+  font-family: var(--font-ui);
   font-weight: 600;
   text-decoration: none;
   transition: top 0.15s ease;
@@ -27,5 +28,5 @@
 
 .skip-link:focus {
   top: 1rem;
-  color: #0b110d;
+  color: var(--bg);
 }

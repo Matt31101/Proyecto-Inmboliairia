@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from '../Icons'
+import Magnet from '../reactbits/Magnet'
+import ShinyText from '../reactbits/ShinyText'
 import Reveal from '../Reveal'
 import HomePropertyCard from './HomePropertyCard'
 import './HomeProperties.css'
@@ -92,12 +94,28 @@ function HomeProperties({ properties = [] }) {
         )}
 
         <Reveal className="properties__foot" delay={100}>
-          <Link className="home-cta" to={catalogUrl}>
-            <span className="home-cta__label">Ver las {properties.length} propiedades</span>
-            <span className="home-cta__arrow" aria-hidden="true">
-              <ArrowUpRight size={19} />
-            </span>
-          </Link>
+          <Magnet
+            padding={70}
+            magnetStrength={5}
+            maxOffset={8}
+            wrapperClassName="home-cta-magnet"
+          >
+            <Link className="home-cta" to={catalogUrl}>
+              <span className="home-cta__label">
+                <ShinyText
+                  text={`Ver las ${properties.length} propiedades`}
+                  color="#f1ece6"
+                  shineColor="#f6d7b8"
+                  speed={1.3}
+                  shineWidth={50}
+                  trigger="hover"
+                />
+              </span>
+              <span className="home-cta__arrow" aria-hidden="true">
+                <ArrowUpRight size={19} />
+              </span>
+            </Link>
+          </Magnet>
         </Reveal>
       </div>
     </section>

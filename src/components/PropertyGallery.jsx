@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import PropertyImage from './PropertyImage'
+import GlareHover from './reactbits/GlareHover'
 import './PropertyGallery.css'
 
 /**
@@ -14,14 +15,31 @@ function PropertyGallery({ images, title }) {
   return (
     <div className="gallery">
       <figure className="gallery__main">
-        <PropertyImage
-          src={activeImage}
-          alt={`Fotografía ${safeIndex + 1} de ${title}`}
-          width="1200"
-          height="800"
-          fetchPriority="high"
-          decoding="auto"
-        />
+        <GlareHover
+          className="gallery__glare"
+          width="100%"
+          height="100%"
+          borderRadius="0"
+          borderColor="transparent"
+          glareColor="#f5d6bc"
+          glareOpacity={0.38}
+          glareSize={38}
+          softness={0.65}
+          blendMode="soft-light"
+          variant="streak"
+          transitionDuration={950}
+          rimGlint={false}
+        >
+          <PropertyImage
+            key={`${activeImage}-${safeIndex}`}
+            src={activeImage}
+            alt={`Fotografía ${safeIndex + 1} de ${title}`}
+            width="1200"
+            height="800"
+            fetchPriority="high"
+            decoding="auto"
+          />
+        </GlareHover>
         <figcaption className="gallery__count" aria-live="polite">
           {safeIndex + 1} / {images.length}
         </figcaption>

@@ -1,6 +1,7 @@
 .pcard {
   position: relative;
   min-width: 0;
+  height: 100%;
 }
 
 .pcard__favorite {
@@ -20,25 +21,26 @@
   height: 100%;
   padding: 0;
   border-radius: var(--radius);
+  box-shadow: none;
   transition:
     transform 0.45s var(--ease),
     box-shadow 0.45s var(--ease);
 }
 
 .pcard__link:hover .pcard__card {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .pcard__link:focus-visible {
-  outline: 2px solid var(--sage);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
   border-radius: var(--radius);
 }
 
 .pcard__media {
   aspect-ratio: 4 / 3;
-  background: var(--bg-soft);
+  background: var(--surface-2);
 }
 
 .pcard__media img {
@@ -57,7 +59,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 12, 11, 0.28), transparent 38%);
+  background: linear-gradient(180deg, rgba(43, 24, 16, 0.24), transparent 36%);
   pointer-events: none;
 }
 
@@ -71,19 +73,23 @@
   gap: 7px;
   height: 28px;
   padding: 0 11px;
-  border: 1px solid rgba(241, 238, 231, 0.18);
+  border: 1px solid rgba(64, 37, 26, 0.16);
   border-radius: 999px;
-  background: rgba(10, 12, 11, 0.58);
+  background: rgba(241, 236, 230, 0.9);
+  color: var(--fg);
   backdrop-filter: blur(8px);
+  font-family: var(--font-ui);
   font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .pcard__op {
   left: 14px;
-  color: var(--fg);
+  border-color: transparent;
+  background: rgba(64, 37, 26, 0.88);
+  color: var(--bg);
 }
 
 .pcard__status {
@@ -92,7 +98,7 @@
 }
 
 .pcard__status.is-available {
-  color: var(--sage);
+  color: #2f6f4e;
 }
 
 .pcard__status.is-reserved {
@@ -100,7 +106,7 @@
 }
 
 .pcard__status.is-sold {
-  color: #c9a0a0;
+  color: #8a5148;
 }
 
 .pcard__dot {
@@ -113,27 +119,28 @@
 .pcard__body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 20px 22px;
+  gap: 11px;
+  padding: 18px 20px 20px;
 }
 
 .pcard__area {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--sage);
+  color: var(--brass);
+  font-family: var(--font-ui);
   font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .pcard__title {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: 21px;
-  font-weight: 380;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
 }
 
 .pcard__meta {
@@ -141,7 +148,8 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-family: var(--font-ui);
+  font-size: 13px;
 }
 
 .pcard__meta li {
@@ -151,7 +159,7 @@
 }
 
 .pcard__meta svg {
-  color: rgba(241, 238, 231, 0.45);
+  color: rgba(64, 37, 26, 0.45);
 }
 
 .pcard__foot {
@@ -159,16 +167,17 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 4px;
-  padding-top: 16px;
+  margin-top: 2px;
+  padding-top: 15px;
   border-top: 1px solid var(--line);
 }
 
 .pcard__price {
-  font-size: 18px;
+  font-family: var(--font-ui);
+  font-size: 19px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .pcard__arrow {
@@ -184,21 +193,37 @@
   transition:
     background 0.3s var(--ease),
     color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
 .pcard__link:hover .pcard__arrow {
-  border-color: var(--sage);
-  background: var(--sage);
-  color: #0b110d;
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--bg);
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 560px) {
   .pcard__body {
-    padding: 18px 16px 20px;
+    padding: 16px 16px 18px;
   }
 
   .pcard__title {
     font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard__card.spotlight-card,
+  .pcard__media img,
+  .pcard__arrow {
+    transition: none;
+  }
+
+  .pcard__link:hover .pcard__card,
+  .pcard__link:hover .pcard__media img,
+  .pcard__link:hover .pcard__arrow {
+    transform: none;
   }
 }

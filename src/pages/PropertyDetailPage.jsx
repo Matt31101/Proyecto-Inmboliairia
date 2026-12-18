@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import PagePlaceholder from '../components/PagePlaceholder'
 import FavoriteButton from '../components/FavoriteButton'
 import PropertyGallery from '../components/PropertyGallery'
+import StarBorder from '../components/reactbits/StarBorder'
 import SharePropertyButton from '../components/SharePropertyButton'
 import WhatsAppLink from '../components/WhatsAppLink'
 import { formatPrice } from '../lib/format'
@@ -209,12 +210,25 @@ function PropertyDetailPage() {
               <WhatsAppLink message={whatsappMessage}>
                 Consultar por WhatsApp
               </WhatsAppLink>
-              <Link
-                className="btn btn--primary"
+              <StarBorder
+                as={Link}
                 to={`/contacto?propiedad=${slug}`}
+                className="property-detail__cta"
+                theme="dark"
+                color="#e6b78f"
+                trailColor="#b5653a"
+                backgroundColor="#40251a"
+                textColor="#f1ece6"
+                borderColor="rgba(241, 236, 230, 0.22)"
+                radius={999}
+                thickness={1}
+                duration={6}
+                trailLength={0.26}
+                glow={0.35}
+                hover="lap"
               >
                 Solicitar información
-              </Link>
+              </StarBorder>
             </div>
 
             <p className="property-detail__code">

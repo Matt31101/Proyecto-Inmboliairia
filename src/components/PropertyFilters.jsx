@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BorderGlow from './reactbits/BorderGlow'
 import {
   operationOptions,
   propertyTypeOptions,
@@ -34,6 +35,18 @@ function PropertyFilters({
   ].filter(Boolean).length
 
   return (
+    <BorderGlow
+      className="filters-glow"
+      edgeSensitivity={35}
+      glowColor="22 60 55"
+      backgroundColor="#f7f3ee"
+      borderRadius={14}
+      glowRadius={22}
+      glowIntensity={0.85}
+      coneSpread={28}
+      fillOpacity={0.28}
+      colors={['#d9a37c', '#b5653a', '#e7c6a8']}
+    >
     <form
       className="filters"
       role="search"
@@ -215,6 +228,7 @@ function PropertyFilters({
         </button>
       </div>
     </form>
+    </BorderGlow>
   )
 }
 

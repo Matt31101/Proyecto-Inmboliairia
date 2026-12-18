@@ -1,3 +1,5 @@
+import Magnet from '../reactbits/Magnet'
+import ShinyText from '../reactbits/ShinyText'
 import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import { publicUrl } from '../../lib/publicUrl'
@@ -29,19 +31,35 @@ function HomeEditorial() {
             principio a fin.
           </p>
           <div className="home-cta-section__actions">
-            <a
-              className="home-cta home-cta--light"
-              href={buildWhatsAppUrl(
-                `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Magnet
+              padding={70}
+              magnetStrength={5}
+              maxOffset={8}
+              wrapperClassName="home-cta-magnet"
             >
-              <span className="home-cta__label">Escribinos por WhatsApp</span>
-              <span className="home-cta__arrow" aria-hidden="true">
-                <ArrowUpRight size={19} />
-              </span>
-            </a>
+              <a
+                className="home-cta home-cta--light"
+                href={buildWhatsAppUrl(
+                  `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="home-cta__label">
+                  <ShinyText
+                    text="Escribinos por WhatsApp"
+                    color="#40251a"
+                    shineColor="#b5653a"
+                    speed={1.3}
+                    shineWidth={50}
+                    trigger="hover"
+                  />
+                </span>
+                <span className="home-cta__arrow" aria-hidden="true">
+                  <ArrowUpRight size={19} />
+                </span>
+              </a>
+            </Magnet>
           </div>
         </Reveal>
       </div>
