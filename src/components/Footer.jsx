@@ -7,7 +7,7 @@ const currentYear = new Date().getFullYear()
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" data-header-tone="dark">
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">

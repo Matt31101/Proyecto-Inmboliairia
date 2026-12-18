@@ -41,7 +41,8 @@ La plataforma permite publicar, buscar y administrar propiedades en venta y alqu
 - Sin configuración de Supabase, el catálogo puede usar propiedades de ejemplo; las consultas no se pueden persistir y deben informar que falta conexión sin fingir éxito.
 
 ## Interfaz e identidad existentes
-El sitio público y el panel de administración usan estética editorial oscura, con salvia (`#a9c7b4`) y latón (`#c9a86a`); el panel conserva su jerarquía de navegación y superficies de trabajo. Se usan Fraunces e Inter Tight con alternativas del sistema. Las rutas usan carga diferida. Mantén estas decisiones salvo que una spec acuerde cambiarlas.
+- **Portada (ruta `/`)**: dirección editorial cálida inspirada en plantillas de arquitectura, con crema (`#f1ece6`) y espresso (`#40251a`), titulares y UI en Inter, marca en Fraunces, hero fotográfico a pantalla completa, encabezado fijo que adapta su tono según la sección y pie espresso con wordmark grande. El buscador conserva operación, zona y tipo.
+- **Resto del sitio público y panel de administración**: mantienen la estética editorial oscura con salvia (`#a9c7b4`) y latón (`#c9a86a`); el panel conserva su jerarquía de navegación y superficies de trabajo. Se usan Fraunces, Inter e Inter Tight con alternativas del sistema. Las rutas usan carga diferida. Mantén estas decisiones salvo que una spec o el usuario acuerden cambiarlas.
 
 ## Decisiones de producto pendientes
 - Dominio público y URLs canonical/sitemap: pendiente del dominio que elija el usuario.

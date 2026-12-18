@@ -1,97 +1,107 @@
-import { useEffect, useState } from 'react'
-import DotGrid from '../reactbits/DotGrid'
+import { useMemo, useState } from 'react'
+import PropertyImage from '../PropertyImage'
 import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import './HomeZones.css'
 
-function HomeZones({ zones = [], total = 0, onSelect }) {
+function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
   const [active, setActive] = useState(0)
-  const [showCanvas, setShowCanvas] = useState(false)
 
-  useEffect(() => {
-    const query = window.matchMedia(
-      '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
-    )
-    const sync = () => setShowCanvas(query.matches)
-    sync()
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [])
+  const zoneImages = useMemo(() => {
+    const map = new Map()
+    properties.forEach((property) => {
+      const zone = String(property.location ?? '').split(',')[0].trim()
+      if (zone && !map.has(zone)) {
+        map.set(zone, { src: property.image, alt: property.title })
+      }
+    })
+    return map
+  }, [properties])
 
   if (!zones.length) return null
 
+  const activeZone = zones[Math.min(active, zones.length - 1)]
+  const activeImage = zoneImages.get(activeZone.name)
+
   return (
-    <section id="zonas" className="section zones">
-      <div className="zones__bg" aria-hidden="true">
-        {showCanvas ? (
-          <DotGrid
-            dotSize={2.4}
-            gap={26}
-            baseColor="#24352c"
-            activeColor="#a9c7b4"
-            proximity={170}
-            strength={0.7}
-            swell={0.5}
-            stretch={0.4}
-            glow={0.45}
-            opacity={0.75}
-            fade={0.3}
-            intro={false}
-            clickShock={false}
-          />
-         ) : null}
-      </div>
-
-      <div className="container zones__inner">
-        <Reveal className="section__head">
-          <div>
-            <span className="eyebrow">02 — Zonas</span>
-            <h2 className="section__title">
-              Conocemos cada <em>esquina</em>.
+    <section
+      id="zonas"
+      className="home-section zones"
+      data-header-tone="light"
+      aria-labelledby="home-zones-title"
+    >
+      <div className="container">
+        <div className="zones__head">
+          <Reveal>
+            <span className="home-kicker">/Zonas</span>
+            <h2 className="home-heading" id="home-zones-title">
+              Conocemos cada esquina.
             </h2>
-          </div>
-          <p className="section__lead">
-            Recorremos la zona antes de recomendar una dirección. Elegí un barrio
-            para ver qué hay disponible en el catálogo.
-          </p>
-        </Reveal>
+          </Reveal>
+          <Reveal delay={90}>
+            <p className="home-lead">
+              Recorremos la zona antes de recomendar una dirección. Elegí un barrio para
+              ver qué hay disponible en el catálogo.
+            </p>
+          </Reveal>
+        </div>
 
-        <Reveal delay={80}>
-          <ul className="zones__list">
-            {zones.map((zone, index) => (
-              <li key={zone.name}>
-                <button
-                  type="button"
-                  className={`zone${active === index ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  onClick={() => onSelect?.(zone.name)}
-                  aria-label={`Ver propiedades en ${zone.name}`}
-                >
-                  <span className="zone__index">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="zone__name">{zone.name}</span>
-                  <span className="zone__note">{zone.note}</span>
-                  <span className="zone__count">
-                    {zone.count}
-                    <small>props.</small>
-                  </span>
-                  <span className="zone__arrow" aria-hidden="true">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <div className="zones__layout">
+          <Reveal className="zones__list-wrap">
+            <ul className="zones__list">
+              {zones.map((zone, index) => (
+                <li key={zone.name}>
+                  <button
+                    type="button"
+                    className={`zone${active === index ? ' is-active' : ''}`}
+                    onMouseEnter={() => setActive(index)}
+                    onFocus={() => setActive(index)}
+                    onClick={() => onSelect?.(zone.name)}
+                    aria-label={`Ver propiedades en ${zone.name}`}
+                  >
+                    <span className="zone__index">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="zone__name">{zone.name}</span>
+                    <span className="zone__note">{zone.note}</span>
+                    <span className="zone__count">
+                      {zone.count}
+                      <small>{zone.count === 1 ? 'prop.' : 'props.'}</small>
+                    </span>
+                    <span className="zone__arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
 
-        <Reveal className="zones__foot" delay={140}>
-          <span className="zones__hint">Tocá una zona para filtrar las propiedades.</span>
-          <span className="zones__total">
-            <strong>{total}</strong> propiedades activas en el catálogo
-          </span>
-        </Reveal>
+            <div className="zones__foot">
+              <span>Tocá una zona para filtrar las propiedades.</span>
+              <span className="zones__total">
+                <strong>{total}</strong> propiedades activas en el catálogo
+              </span>
+            </div>
+          </Reveal>
+
+          {activeImage ? (
+            <Reveal className="zones__preview" delay={120} aria-hidden="true">
+              <div className="zones__preview-media" key={activeImage.src}>
+                <PropertyImage
+                  src={activeImage.src}
+                  alt=""
+                  loading="lazy"
+                  width="900"
+                  height="1100"
+                />
+              </div>
+              <div className="zones__preview-cap">
+                <span>{activeZone.name}</span>
+                <span>{activeZone.note}</span>
+              </div>
+            </Reveal>
+          ) : null}
+        </div>
       </div>
     </section>
   )

@@ -38,6 +38,25 @@ export const ArrowLeft = (props) => (
   </Svg>
 )
 
+export const ArrowDown = (props) => (
+  <Svg {...props}>
+    <path d="M12 5v14" />
+    <path d="m18 13-6 6-6-6" />
+  </Svg>
+)
+
+export const Plus = (props) => (
+  <Svg {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+)
+
+export const Minus = (props) => (
+  <Svg {...props}>
+    <path d="M5 12h14" />
+  </Svg>
+)
+
 export const Bed = (props) => (
   <Svg {...props}>
     <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" />

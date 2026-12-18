@@ -1,8 +1,51 @@
-/* La portada se compone con estilos propios de cada sección:
-   HomeHero, HomeProperties, HomeZones, HomeProcess, HomeEditorial,
-   HomeTestimonials y HomeContact. Este archivo queda para ajustes
-   puntuales de la página completa. */
+/* Ajustes de la portada completa. Los estilos de cada sección viven en
+   src/components/home/ y el tema cálido en src/styles/home.css. */
 
 .home {
-  background: var(--bg);
+  background: var(--home-cream);
+}
+
+.home-status {
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+
+.site--home .data-error {
+  margin-top: 0;
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  background: var(--home-cream-2);
+  color: var(--home-brown);
+}
+
+.site--home .data-error h2 {
+  font-family: var(--home-font);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.site--home .data-error p {
+  color: rgba(64, 37, 26, 0.78);
+}
+
+.site--home .data-error .btn--ghost {
+  border-color: rgba(64, 37, 26, 0.3);
+  border-radius: 999px;
+  color: var(--home-brown);
+}
+
+.site--home .data-error .btn--ghost:hover {
+  border-color: var(--home-brown);
+  background: rgba(64, 37, 26, 0.06);
+  color: var(--home-brown);
+}
+
+.site--home .property-skeleton {
+  border-color: var(--home-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.site--home .property-skeleton__media,
+.site--home .property-skeleton__line {
+  background-color: var(--home-cream-3);
 }

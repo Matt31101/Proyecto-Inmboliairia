@@ -1,41 +1,50 @@
-import { Link } from 'react-router-dom'
-import ScrollExpand from '../reactbits/ScrollExpand'
+import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import { publicUrl } from '../../lib/publicUrl'
+import { buildWhatsAppUrl, siteConfig } from '../../lib/siteConfig'
 import './HomeEditorial.css'
 
 function HomeEditorial() {
   return (
-    <section className="editorial" aria-label="Nuestra mirada sobre los espacios">
-      <ScrollExpand
-        useWindowScroll
-        src={publicUrl('/images/piso-salon.jpg')}
-        alt="Interior luminoso de una vivienda con ambientes amplios"
-        startWidth={66}
-        startHeight={62}
-        startRadius={20}
-        endRadius={0}
-        mediaZoom={1.18}
-        scrollDistance={0.8}
-        holdDistance={0.05}
-        smoothing={0.12}
-        overlayScrim={0.68}
-      >
-        <div className="editorial__overlay">
-          <span className="eyebrow">04 — Mirada</span>
-          <h2>
-            La luz también es parte del <em>plano</em>.
-          </h2>
+    <section
+      className="home-cta-section"
+      data-header-tone="dark"
+      aria-labelledby="home-cta-title"
+    >
+      <img
+        className="home-cta-section__bg"
+        src={publicUrl('/images/casa-blanca.jpg')}
+        alt=""
+        width="1600"
+        height="1067"
+        loading="lazy"
+      />
+      <div className="home-cta-section__shade" aria-hidden="true" />
+
+      <div className="container home-cta-section__inner">
+        <Reveal>
+          <h2 id="home-cta-title">Tu próxima etapa empieza con una buena decisión.</h2>
           <p>
-            Antes de mostrar una casa, la recorremos a distintas horas. Lo que se
-            ve en una foto no siempre es lo que se siente al entrar.
+            Contanos qué buscás y te acompañamos a encontrarlo, con atención directa de
+            principio a fin.
           </p>
-          <Link className="editorial__link" to="/propiedades">
-            Ver propiedades
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </ScrollExpand>
+          <div className="home-cta-section__actions">
+            <a
+              className="home-cta home-cta--light"
+              href={buildWhatsAppUrl(
+                `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="home-cta__label">Escribinos por WhatsApp</span>
+              <span className="home-cta__arrow" aria-hidden="true">
+                <ArrowUpRight size={19} />
+              </span>
+            </a>
+          </div>
+        </Reveal>
+      </div>
     </section>
   )
 }

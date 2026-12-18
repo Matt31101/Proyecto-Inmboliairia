@@ -2,10 +2,12 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
+import '../styles/home.css'
 import './Layout.css'
 
 function Layout() {
   const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   // Al cambiar de página, volvemos arriba (sin animación).
   useEffect(() => {
@@ -13,7 +15,7 @@ function Layout() {
   }, [pathname])
 
   return (
-    <div className="site">
+    <div className={`site${isHome ? ' site--home' : ''}`}>
       <div className="grain" aria-hidden="true" />
 
       <a className="skip-link" href="#contenido">
