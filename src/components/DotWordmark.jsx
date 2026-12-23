@@ -36,7 +36,14 @@ function drawLine(ctx, line, x, baseline, fontSize) {
  * del puntero, y vuelve elásticamente a su forma al retirarlo.
  * Con prefers-reduced-motion los puntos solo se encogen bajo el puntero.
  */
-function DotWordmark({ text, className = '', color = '#f1ece6' }) {
+function DotWordmark({
+  text,
+  className = '',
+  color = '#f1ece6',
+  maxFontSize,
+  uniform = false,
+  align = 'center',
+}) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
 
@@ -85,13 +92,20 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
       builtWidth = rect.width
       colorValue = color || getComputedStyle(wrap).color || '#f1ece6'
 
-      const upper = String(text ?? '').trim().toUpperCase()
-      if (!upper) return
+      const rawLines = String(text ?? '')
+        .trim()
+        .toUpperCase()
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+      if (!rawLines.length) return
 
       const narrow = W < 620
-      const lines = narrow && upper.includes(' ')
-        ? upper.split(/\s+/).filter(Boolean)
-        : [upper]
+      const hasExplicitLines = rawLines.length > 1
+      const lines =
+        !hasExplicitLines && narrow && rawLines[0].includes(' ')
+          ? rawLines[0].split(/\s+/).filter(Boolean)
+          : rawLines
 
       const dotSize = W < 480 ? 2.05 : W < 760 ? 2.75 : W < 1100 ? 3.1 : 3.4
       const gap = W < 480 ? 0.66 : W < 760 ? 0.85 : W < 1100 ? 0.95 : 1.05
@@ -113,8 +127,14 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
         return width + TRACKING_EM * 100 * Math.max(0, line.length - 1)
       })
 
+      const fitLimit =
+        Number.isFinite(maxFontSize) && maxFontSize > 0 ? maxFontSize : Infinity
+      const sharedFontSize = uniform
+        ? Math.min((targetW / Math.max(...baseWidths)) * 100, fitLimit)
+        : null
       const layouts = lines.map((line, index) => {
-        const fontSize = (targetW / baseWidths[index]) * 100
+        const fontSize =
+          sharedFontSize ?? Math.min((targetW / baseWidths[index]) * 100, fitLimit)
         return { line, fontSize, capHeight: capRatio * fontSize }
       })
 
@@ -137,7 +157,10 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
 
       layouts.forEach((layout, index) => {
         const width = measureLine(maskCtx, layout.line, layout.fontSize)
-        const x = pad + (targetW - width) / 2
+        let x = pad + (targetW - width) / 2
+        if (align === 'left') x = pad
+        else if (align === 'right') x = targetW + pad - width
+        else if (align === 'split') x = index % 2 === 0 ? pad : targetW + pad - width
         const baseline = tops[index] + layout.capHeight
         drawLine(maskCtx, layout.line, x, baseline, layout.fontSize)
       })
@@ -601,7 +624,7 @@ function DotWordmark({ text, className = '', color = '#f1ece6' }) {
       reduceQuery.removeEventListener?.('change', onReduceChange)
       document.fonts?.removeEventListener?.('loadingdone', onFontsDone)
     }
-  }, [text, color])
+  }, [text, color, maxFontSize, uniform, align])
 
   return (
     <div

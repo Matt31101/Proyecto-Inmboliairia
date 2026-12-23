@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight } from '../Icons'
+import DotWordmark from '../DotWordmark'
 import StarBorder from '../reactbits/StarBorder'
 import { publicUrl } from '../../lib/publicUrl'
 import { propertyTypeOptions } from '../../lib/propertyLabels'
@@ -192,10 +193,15 @@ function HomeHero({ zones = [] }) {
 
           <div className="hero__stage">
             <h1 className="hero__display">
-              <span className="hero__line hero__line--first">Encontrá</span>
-              <span className="hero__line hero__line--second">
-                Tu hogar<sup className="hero__reg">®</sup>
-              </span>
+              <span className="sr-only">Encontrá tu hogar</span>
+              <DotWordmark
+                text={'Encontrá\nTu hogar'}
+                className="hero__wordmark"
+                color="#f1ece6"
+                maxFontSize={196}
+                uniform
+                align="split"
+              />
             </h1>
 
             <div className="hero__foot">
