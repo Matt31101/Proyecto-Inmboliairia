@@ -22,16 +22,15 @@ const AdminInquiriesPage = lazy(() => import('./pages/admin/AdminInquiriesPage')
 
 const publicFallback = (
   <PagePlaceholder
-    eyebrow="Cargando"
-    title="Preparando la vista"
-    description="Un momento, por favor."
+    title="Cargando"
+    description="Un momento."
   />
 )
 
 const adminFallback = (
   <AdminGate
-    title="Cargando panel"
-    description="Preparando el espacio de administración…"
+    title="Cargando"
+    description="Un momento."
     busy
   />
 )

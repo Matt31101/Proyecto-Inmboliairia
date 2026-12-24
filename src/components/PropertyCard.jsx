@@ -5,15 +5,8 @@ import { Area, ArrowUpRight, Bath, Bed, Pin } from './Icons'
 import GlareHover from './reactbits/GlareHover'
 import SpotlightCard from './reactbits/SpotlightCard'
 import { formatPrice } from '../lib/format'
-import { operationLabels, propertyStatusLabels } from '../lib/propertyLabels'
+import { operationLabels } from '../lib/propertyLabels'
 import './PropertyCard.css'
-
-const statusClass = {
-  disponible: 'is-available',
-  reservada: 'is-reserved',
-  vendida: 'is-sold',
-  alquilada: 'is-sold',
-}
 
 function PropertyCard({ property, index = 0 }) {
   const {
@@ -27,11 +20,9 @@ function PropertyCard({ property, index = 0 }) {
     bathrooms,
     area,
     image,
-    status = 'disponible',
   } = property
 
   const operationLabel = operationLabels[operation] ?? operationLabels.venta
-  const statusLabel = propertyStatusLabels[status] ?? propertyStatusLabels.disponible
 
   return (
     <article className="pcard" style={{ '--i': index }}>
@@ -80,10 +71,6 @@ function PropertyCard({ property, index = 0 }) {
               sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 900px) 46vw, 400px"
             />
             <span className="pcard__op">{operationLabel}</span>
-            <span className={`pcard__status ${statusClass[status] ?? ''}`}>
-              <span className="pcard__dot" aria-hidden="true" />
-              {statusLabel}
-            </span>
           </GlareHover>
 
           <div className="pcard__body">
@@ -101,7 +88,7 @@ function PropertyCard({ property, index = 0 }) {
               </li>
               <li>
                 <Bath size={16} />
-                {bathrooms} baños
+                {bathrooms} {bathrooms === 1 ? 'baño' : 'baños'}
               </li>
               <li>
                 <Area size={16} />

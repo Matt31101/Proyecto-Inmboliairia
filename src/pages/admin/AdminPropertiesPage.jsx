@@ -115,11 +115,9 @@ function AdminPropertiesPage() {
     <section className="admin-page">
       <header className="admin-page__header">
         <div>
-          <p className="eyebrow">Catálogo</p>
           <h1>Propiedades</h1>
           <p className="admin-page__lead">
-            Publica, actualiza el estado y retira propiedades. Los cambios se
-            reflejan en el sitio público al instante.
+            Publicá propiedades, cambiá su estado o retiralas del sitio.
           </p>
         </div>
 
@@ -223,8 +221,8 @@ function AdminPropertiesPage() {
                           </Link>
                           <p>
                             {propertyTypeLabels[property.propertyType] ??
-                              property.propertyType}{' '}
-                            · {property.location}
+                              property.propertyType}
+                            , {property.location}
                           </p>
                           <code>{property.slug}</code>
                         </div>

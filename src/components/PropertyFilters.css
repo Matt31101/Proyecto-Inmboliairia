@@ -122,27 +122,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-3);
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
-}
-
-.filters__count {
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: 0.92rem;
-}
-
-.filters__count strong {
-  color: var(--fg);
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.filters__total {
-  color: var(--muted);
 }
 
 .filters__reset {

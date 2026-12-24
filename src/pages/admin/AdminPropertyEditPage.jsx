@@ -77,7 +77,6 @@ function AdminPropertyEditPage() {
         <Link className="admin-editor__back" to="/admin/propiedades">
           <span aria-hidden="true">←</span> Volver a propiedades
         </Link>
-        <p className="eyebrow">Editar publicación</p>
         <h1>{current.property?.title ?? 'Editar propiedad'}</h1>
         <p className="admin-editor__lead">
           Los cambios se guardan en la base de datos. Si cambias la dirección

@@ -71,9 +71,8 @@ function PropertyDetailPage() {
   if (loadStatus === 'loading') {
     return (
       <PagePlaceholder
-        eyebrow="Propiedad"
         title="Cargando propiedad"
-        description="Estamos consultando la información más reciente."
+        description="Estamos buscando la información."
       />
     )
   }
@@ -81,9 +80,8 @@ function PropertyDetailPage() {
   if (loadStatus === 'error') {
     return (
       <PagePlaceholder
-        eyebrow="Error de conexión"
         title="No pudimos cargar esta propiedad"
-        description="Revisá tu conexión a internet e intentá de nuevo. La propiedad sigue guardada en la base de datos."
+        description="Revisá tu conexión e intentá de nuevo."
       >
         <button
           className="btn btn--primary"
@@ -100,9 +98,8 @@ function PropertyDetailPage() {
   if (!property) {
     return (
       <PagePlaceholder
-        eyebrow="Propiedad no disponible"
         title="No encontramos esta propiedad"
-        description="Puede que se haya vendido o alquilado, o que el enlace no sea correcto. En el catálogo vas a encontrar las propiedades que siguen disponibles."
+        description="Puede que ya no esté disponible o que el enlace no sea correcto."
       >
         <Link className="btn btn--primary" to="/propiedades">
           Ver propiedades disponibles
@@ -112,7 +109,6 @@ function PropertyDetailPage() {
   }
 
   const {
-    id,
     title,
     operation,
     propertyType,
@@ -230,10 +226,6 @@ function PropertyDetailPage() {
                 Solicitar información
               </StarBorder>
             </div>
-
-            <p className="property-detail__code">
-              Código: PI-{String(id).padStart(3, '0')}
-            </p>
           </aside>
 
           <div className="property-detail__content">

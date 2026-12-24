@@ -1,7 +1,8 @@
-import { useLayoutEffect } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
+import HomeLoader from './HomeLoader'
 import SiteBackground from './SiteBackground'
 import ClickSpark from './reactbits/ClickSpark/ClickSpark'
 import '../styles/home.css'
@@ -10,6 +11,19 @@ import './Layout.css'
 function Layout() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const [showIntro, setShowIntro] = useState(
+    () =>
+      isHome &&
+      typeof window !== 'undefined' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const closeIntro = useCallback(() => setShowIntro(false), [])
+
+  useEffect(() => {
+    if (!showIntro) {
+      document.documentElement.classList.remove('intro-pending')
+    }
+  }, [showIntro])
 
   // Al cambiar de página, volvemos arriba antes de pintar y sin animación
   // (el scroll suave global no debe arrastrar la vista anterior).
@@ -23,6 +37,7 @@ function Layout() {
 
   return (
     <div className={`site${isHome ? ' site--home' : ''}`}>
+      {showIntro ? <HomeLoader onDone={closeIntro} /> : null}
       <SiteBackground />
       <div className="grain" aria-hidden="true" />
 

@@ -6,7 +6,7 @@
 
 .intro__statement {
   max-width: 1320px;
-  margin-top: clamp(18px, 2.2vw, 28px);
+  margin-top: 0;
   color: var(--home-brown);
   font-family: var(--home-font);
   font-size: clamp(2rem, 5.1vw, 4.85rem);

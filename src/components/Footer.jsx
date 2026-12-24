@@ -58,8 +58,6 @@ function Footer() {
           </span>
           <span className="footer__bottom-links">
             <Link to="/admin/login">Acceso administrador</Link>
-            <span aria-hidden="true">·</span>
-            <span>Diseñado en {siteConfig.city}</span>
           </span>
         </div>
 

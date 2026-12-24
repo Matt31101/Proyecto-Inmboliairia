@@ -108,7 +108,6 @@ function HomePage() {
           <HomeZones
             zones={zones}
             properties={properties}
-            total={properties.length}
             onSelect={goToZone}
           />
           <HomeProcess />

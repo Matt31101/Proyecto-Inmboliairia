@@ -37,15 +37,15 @@ function HomeProperties({ properties = [] }) {
       <div className="container">
         <div className="properties__head">
           <Reveal className="properties__intro">
-            <span className="home-kicker">/Propiedades</span>
             <h2 className="home-heading" id="home-properties-title">
-              Propiedades con una historia que contar
+              Propiedades en venta y alquiler
             </h2>
           </Reveal>
           <Reveal className="properties__aside" delay={90}>
             <p className="home-lead">
-              Cada propiedad pasa por una visita previa antes de publicarse. Preferimos
-              mostrar pocas buenas opciones que decenas de avisos repetidos.
+              Cada propiedad que publicamos pasó antes por una visita. Preferimos
+              mostrar pocas opciones y conocerlas bien antes que llenar el catálogo de
+              avisos.
             </p>
           </Reveal>
         </div>
@@ -64,8 +64,10 @@ function HomeProperties({ properties = [] }) {
               </button>
             ))}
           </div>
-          <p className="properties__count" aria-live="polite">
-            {visible.length} de {filtered.length} propiedades
+          <p className="visually-hidden" aria-live="polite">
+            {visible.length === 1
+              ? '1 propiedad'
+              : `${visible.length} propiedades`}
           </p>
         </Reveal>
 
@@ -110,7 +112,7 @@ function HomeProperties({ properties = [] }) {
             <Link className="home-cta" to={catalogUrl}>
               <span className="home-cta__label">
                 <ShinyText
-                  text={`Ver las ${properties.length} propiedades`}
+                  text="Ver todas las propiedades"
                   color="#f1ece6"
                   shineColor="#f6d7b8"
                   speed={1.3}

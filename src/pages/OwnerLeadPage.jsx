@@ -9,33 +9,18 @@ import './OwnerLeadPage.css'
 function OwnerLeadPage() {
   useDocumentTitle('Ofrecer una propiedad', {
     description:
-      'Contanos si querés vender o alquilar tu propiedad y coordinamos una conversación.',
+      'Contanos si querés vender o alquilar tu propiedad y coordinamos una visita.',
   })
 
   return (
     <section className="contact-page owner-page">
       <div className="container contact-page__grid">
         <Reveal className="contact-page__intro">
-          <p className="eyebrow">Para propietarios</p>
-          <h1>Tu propiedad, en buenas manos.</h1>
+          <h1>Vendé o alquilá tu propiedad.</h1>
           <p className="contact-page__lead">
-            Contanos si querés vender o alquilar. Revisamos la información y te
-            contactamos para conversar sobre los próximos pasos.
+            Contanos dónde queda, qué tipo de propiedad es y cuándo te gustaría
+            venderla o alquilarla. Te contactamos para coordinar una visita.
           </p>
-          <ul className="contact-page__channels owner-page__notes">
-            <li className="contact-page__channel">
-              <h2>Venta o alquiler</h2>
-              <p>Indicá qué tipo de operación te interesa.</p>
-            </li>
-            <li className="contact-page__channel">
-              <h2>Zona y tipo</h2>
-              <p>Con el barrio y el tipo de propiedad podemos orientarnos mejor.</p>
-            </li>
-            <li className="contact-page__channel">
-              <h2>Contacto directo</h2>
-              <p>Te respondemos al correo o teléfono que nos dejes.</p>
-            </li>
-          </ul>
           <Link className="owner-page__back" to="/propiedades">
             Ver propiedades publicadas
           </Link>
@@ -58,7 +43,7 @@ function OwnerLeadPage() {
           >
             <LeadForm
               title="Contanos sobre tu propiedad"
-              defaultMessage="Quiero ofrecer mi propiedad para vender o alquilar. Zona y tipo de propiedad:"
+              defaultMessage="Hola, quiero ofrecer mi propiedad para vender o alquilar. Zona, tipo de propiedad y operación:"
               submitLabel="Enviar propuesta"
             />
           </SpotlightCard>

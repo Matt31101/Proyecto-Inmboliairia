@@ -82,8 +82,7 @@ function LeadForm({
         </span>
         <h3>Gracias, {sentTo}.</h3>
         <p>
-          Recibimos tu consulta. Te escribimos dentro de las próximas 24 horas
-          hábiles al contacto que dejaste.
+          Recibimos tu consulta. Te vamos a responder al contacto que dejaste.
         </p>
         <button
           type="button"

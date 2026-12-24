@@ -161,10 +161,9 @@
 .property-detail__price-label {
   color: var(--muted);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .property-detail__price {
@@ -205,14 +204,6 @@
   letter-spacing: -0.01em;
 }
 
-.property-detail__code {
-  margin-top: 0.25rem;
-  color: rgba(64, 37, 26, 0.62);
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-}
-
 .property-detail__content {
   display: grid;
   gap: 1.9rem;
@@ -225,12 +216,11 @@
 }
 
 .property-detail__content h2 {
-  font-family: var(--font-ui);
-  font-size: 0.74rem;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: -0.04em;
+  color: var(--fg);
 }
 
 .property-detail__content p {
@@ -249,24 +239,10 @@
 }
 
 .property-detail__amenities li {
-  position: relative;
-  padding-left: 1.25rem;
   color: rgba(64, 37, 26, 0.82);
   font-family: var(--font-ui);
-  line-height: 1.5;
   font-size: 0.95rem;
-}
-
-.property-detail__amenities li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.52em;
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: transparent;
+  line-height: 1.5;
 }
 
 .property-detail__back {

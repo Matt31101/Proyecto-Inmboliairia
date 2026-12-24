@@ -16,7 +16,6 @@ function AdminGate({ title, description, busy = false, variant, children }) {
           <span>{siteConfig.name}</span>
         </Link>
 
-        <p className="eyebrow">Panel privado</p>
         <h1>{title}</h1>
         <p className="admin-gate__text" role={busy ? 'status' : undefined}>
           {description}

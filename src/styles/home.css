@@ -82,19 +82,8 @@
   color: var(--home-brown);
 }
 
-.home-kicker {
-  display: inline-block;
-  color: var(--home-brown);
-  font-family: var(--home-font);
-  font-size: clamp(0.9rem, 1.15vw, 1rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  opacity: 0.86;
-}
-
 .home-heading {
-  margin-top: clamp(16px, 2vw, 24px);
+  margin-top: 0;
   color: inherit;
   font-family: var(--home-font);
   font-size: clamp(2.35rem, 5.5vw, 4.5rem);

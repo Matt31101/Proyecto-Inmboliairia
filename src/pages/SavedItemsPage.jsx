@@ -53,18 +53,13 @@ function SavedItemsPage() {
     <section className="saved-page">
       <div className="container">
         <Reveal className="saved-page__header">
-          <p className="eyebrow">Tu selección</p>
-          <h1>Lo que guardaste</h1>
-          <p>Estas propiedades y búsquedas quedan guardadas en este navegador.</p>
+          <h1>Guardados</h1>
+          <p>Las propiedades y búsquedas que guardes quedan solo en este navegador.</p>
         </Reveal>
 
         <section className="saved-page__section" aria-labelledby="favoritos-title">
           <Reveal className="saved-page__section-head">
-            <div>
-              <p className="eyebrow">Propiedades</p>
-              <h2 id="favoritos-title">Favoritos</h2>
-            </div>
-            <span>{savedProperties.length}</span>
+            <h2 id="favoritos-title">Propiedades guardadas</h2>
           </Reveal>
 
           {!favorites.available ? (
@@ -74,7 +69,9 @@ function SavedItemsPage() {
           ) : null}
 
           {loadStatus === 'loading' ? (
-            <p className="saved-page__notice" role="status">Cargando propiedades guardadas…</p>
+            <p className="saved-page__notice" role="status">
+              Cargando propiedades guardadas…
+            </p>
           ) : null}
           {loadStatus === 'error' ? (
             <DataError
@@ -101,11 +98,7 @@ function SavedItemsPage() {
 
         <section className="saved-page__section" aria-labelledby="busquedas-title">
           <Reveal className="saved-page__section-head">
-            <div>
-              <p className="eyebrow">Filtros</p>
-              <h2 id="busquedas-title">Búsquedas guardadas</h2>
-            </div>
-            <span>{searches.items.length}</span>
+            <h2 id="busquedas-title">Búsquedas guardadas</h2>
           </Reveal>
 
           {!searches.available ? (

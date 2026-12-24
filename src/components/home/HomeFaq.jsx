@@ -17,9 +17,8 @@ function HomeFaq() {
     >
       <div className="container faq__inner">
         <Reveal className="faq__head">
-          <span className="home-kicker">/Preguntas frecuentes</span>
           <h2 className="home-heading" id="faq-title">
-            Algunas cosas que vale la pena saber
+            Preguntas frecuentes
           </h2>
         </Reveal>
 

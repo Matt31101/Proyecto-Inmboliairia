@@ -111,11 +111,10 @@ function AdminInquiriesPage() {
     <section className="admin-page">
       <header className="admin-page__header">
         <div>
-          <p className="eyebrow">Interesados</p>
           <h1>Consultas</h1>
           <p className="admin-page__lead">
-            Consultas recibidas desde el formulario de contacto. Puedes marcar
-            su estado para organizar el seguimiento.
+            Consultas recibidas desde los formularios del sitio. Podés cambiar el
+            estado para ordenar el seguimiento.
           </p>
         </div>
       </header>
@@ -245,7 +244,7 @@ function AdminInquiriesPage() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
-                                  {inquiry.phone} · WhatsApp
+                                  {inquiry.phone} (WhatsApp)
                                 </a>
                               ) : (
                                 <span>{inquiry.phone}</span>

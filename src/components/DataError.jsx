@@ -7,7 +7,6 @@ function DataError({
 }) {
   return (
     <div className="data-error" role="alert">
-      <p className="eyebrow">Conexión</p>
       <h2>{title}</h2>
       <p>{description}</p>
 

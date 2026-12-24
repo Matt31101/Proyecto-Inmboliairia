@@ -212,26 +212,6 @@ section[id] {
   margin-inline: auto;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  color: var(--fg);
-  font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.eyebrow::before {
-  content: '/';
-}
-
-.eyebrow--light {
-  color: rgba(241, 236, 230, 0.84);
-}
-
 .section {
   position: relative;
   padding: clamp(72px, 8.5vw, 128px) 0;
@@ -486,10 +466,9 @@ button.chip:hover {
   background: var(--surface);
   color: var(--fg);
   font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .badge--outline {
@@ -546,18 +525,6 @@ button.chip:hover {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Tipografía compartida del panel y accesos */
-.admin-shell .eyebrow,
-.admin-gate .eyebrow {
-  color: var(--muted);
-  letter-spacing: -0.02em;
-}
-
-.admin-shell .eyebrow::before,
-.admin-gate .eyebrow::before {
-  content: '/';
 }
 
 @media (max-width: 900px) {

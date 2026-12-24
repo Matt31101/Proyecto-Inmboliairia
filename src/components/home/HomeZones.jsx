@@ -4,7 +4,7 @@ import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import './HomeZones.css'
 
-function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
+function HomeZones({ zones = [], properties = [], onSelect }) {
   const [active, setActive] = useState(0)
 
   const zoneImages = useMemo(() => {
@@ -33,15 +33,14 @@ function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
       <div className="container">
         <div className="zones__head">
           <Reveal>
-            <span className="home-kicker">/Zonas</span>
             <h2 className="home-heading" id="home-zones-title">
-              Conocemos cada esquina.
+              Dónde trabajamos
             </h2>
           </Reveal>
           <Reveal delay={90}>
             <p className="home-lead">
-              Recorremos la zona antes de recomendar una dirección. Elegí un barrio para
-              ver qué hay disponible en el catálogo.
+              Recorremos cada zona antes de recomendar una dirección. Elegí un barrio
+              para ver qué propiedades hay disponibles.
             </p>
           </Reveal>
         </div>
@@ -61,10 +60,6 @@ function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
                   >
                     <span className="zone__name">{zone.name}</span>
                     <span className="zone__note">{zone.note}</span>
-                    <span className="zone__count">
-                      {zone.count}
-                      <small>{zone.count === 1 ? 'prop.' : 'props.'}</small>
-                    </span>
                     <span className="zone__arrow" aria-hidden="true">
                       <ArrowUpRight size={18} />
                     </span>
@@ -72,13 +67,6 @@ function HomeZones({ zones = [], properties = [], total = 0, onSelect }) {
                 </li>
               ))}
             </ul>
-
-            <div className="zones__foot">
-              <span>Tocá una zona para filtrar las propiedades.</span>
-              <span className="zones__total">
-                <strong>{total}</strong> propiedades activas en el catálogo
-              </span>
-            </div>
           </Reveal>
 
           {activeImage ? (

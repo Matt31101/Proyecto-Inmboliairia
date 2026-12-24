@@ -6,25 +6,25 @@
 export const steps = [
   {
     title: 'Conversamos',
-    text: 'Escuchamos qué necesitas, cuánto puedes invertir y para cuándo te mudas.',
+    text: 'Nos contás qué buscás, en qué zona y cuánto pensás invertir.',
     image: '/images/piso-salon.jpg',
     imageAlt: 'Living luminoso con sillón rojo y ventanal',
   },
   {
     title: 'Seleccionamos',
-    text: 'Armamos una lista corta con propiedades que cumplen de verdad, no un catálogo infinito.',
+    text: 'Te acercamos pocas opciones, las que encajan de verdad con lo que nos contaste.',
     image: '/images/villa-piscina.jpg',
     imageAlt: 'Villa contemporánea con piscina y jardín',
   },
   {
     title: 'Visitamos',
-    text: 'Coordinamos las visitas y respondemos cada duda en el momento, sin vueltas.',
+    text: 'Coordinamos las visitas y resolvemos las dudas en el momento.',
     image: '/images/apartamento.jpg',
     imageAlt: 'Interior de un apartamento luminoso',
   },
   {
     title: 'Cerramos',
-    text: 'Revisamos la documentación, negociamos y te acompañamos hasta la firma.',
+    text: 'Revisamos la documentación, negociamos con el propietario y te acompañamos hasta la firma.',
     image: '/images/casa-jardin.jpg',
     imageAlt: 'Casa moderna con jardín iluminada al atardecer',
   },
@@ -34,65 +34,59 @@ export const faqs = [
   {
     question: '¿Cómo puedo buscar propiedades?',
     answer:
-      'Desde el buscador de la portada o del catálogo podés filtrar por operación, zona y tipo de propiedad. En el catálogo también podés ajustar dormitorios, precio y orden de los resultados.',
+      'Podés usar el buscador de la portada o entrar al catálogo y filtrar por zona, operación, tipo de propiedad, dormitorios y precio.',
   },
   {
     question: '¿Puedo guardar propiedades y búsquedas?',
     answer:
-      'Sí. Podés marcar propiedades favoritas y guardar tus búsquedas en el navegador sin crear una cuenta. Esa información queda solo en tu dispositivo.',
+      'Sí. Marcá las propiedades que te interesen y guardá tus búsquedas desde el catálogo. Todo queda solo en este navegador, sin crear una cuenta.',
   },
   {
     question: '¿Cómo coordino una visita?',
     answer:
-      'Dejanos tu consulta desde la ficha de una propiedad o desde el formulario de contacto. Te respondemos en menos de 24 horas para coordinar día y horario.',
+      'Escribinos desde la ficha de la propiedad o desde Contacto. Coordinamos día y horario según tu disponibilidad.',
   },
   {
     question: '¿Cómo ofrezco mi propiedad?',
     answer:
-      'Entrá en «Ofrecer propiedad» y completá el formulario con los datos del inmueble. Recibimos tu propuesta como una consulta y te contactamos para coordinar los próximos pasos.',
+      'Entrá en «Ofrecer propiedad» y completá el formulario con los datos del inmueble. Te escribimos para coordinar una visita.',
   },
   {
     question: '¿En qué zonas trabajan?',
     answer:
-      'Trabajamos en Montevideo, Maldonado y Canelones, con propiedades en barrios y localidades seleccionadas. Podés explorar las zonas en la portada o filtrar el catálogo.',
+      'Trabajamos en Montevideo, Maldonado y Canelones. Podés ver las zonas en la portada o filtrar el catálogo.',
   },
   {
     question: '¿En qué moneda se muestran los precios?',
     answer:
-      'Todos los precios se publican en pesos uruguayos (UYU). En los alquileres indicamos además el valor mensual.',
+      'En pesos uruguayos (UYU). En los alquileres indicamos el valor mensual.',
   },
-]
-
-export const guarantees = [
-  'Respuesta en menos de 24 horas',
-  'Visitas coordinadas en un solo día',
-  'Documentación revisada antes de la firma',
 ]
 
 export const testimonials = [
   {
     quote:
-      'Nos acompañaron durante toda la búsqueda y nunca nos apuraron para firmar. Encontramos una casa que encaja con lo que necesitábamos.',
+      'Nos acompañaron durante toda la búsqueda y nunca nos apuraron para firmar. La casa tenía un detalle en la instalación eléctrica y se ocuparon de resolverlo antes de la compra.',
     name: 'Federico B.',
-    detail: 'Compra · Montevideo',
+    detail: 'Compra en Montevideo',
   },
   {
     quote:
-      'Buscábamos alquilar con dos perros y casi todos nos decían que no. Nos guiaron hasta el edificio correcto y resolvieron todo rápido.',
+      'Buscábamos alquilar con dos perros y nos ahorraron un montón de visitas. Consultaron las condiciones antes de coordinar y encontramos el apartamento en la segunda semana.',
     name: 'Sofía y Andrés',
-    detail: 'Alquiler · Malvín',
+    detail: 'Alquiler en Malvín',
   },
   {
     quote:
-      'Nos mostraron un detalle de la casa antes de ofertar y negociaron el arreglo con el propietario. Se nota que conocen lo que venden.',
+      'Vimos la casa dos veces y nos ayudaron a compararla con otra que teníamos en mente. También negociaron el arreglo del techo con el propietario.',
     name: 'Mariana P.',
-    detail: 'Compra · Pocitos',
+    detail: 'Compra en Pocitos',
   },
   {
     quote:
-      'Siempre contestan, siempre saben qué hay disponible. Es la tercera operación que hacemos con ellos y repetiríamos sin dudarlo.',
+      'Ya es la tercera operación que hacemos con ellos. Contestan los mensajes el mismo día y siempre saben qué hay disponible.',
     name: 'Gustavo R.',
-    detail: 'Inversión · Cordón',
+    detail: 'Inversión en Cordón',
   },
 ]
 

@@ -32,15 +32,6 @@
   gap: 8px;
 }
 
-.properties__count {
-  color: rgba(64, 37, 26, 0.68);
-  font-family: var(--home-font);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
 /* Grilla editorial asimétrica */
 .hgrid {
   display: grid;
@@ -229,6 +220,9 @@
 }
 
 .hcard__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
   margin-top: 4px;
   color: rgba(64, 37, 26, 0.64);
   font-family: var(--home-font);

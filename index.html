@@ -4,7 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0c0b" />
+    <meta name="theme-color" content="#21130c" />
+    <script>
+      (function () {
+        var base = '%BASE_URL%'
+        if (base.charAt(base.length - 1) !== '/') base += '/'
+        var path = window.location.pathname
+        var isHome = path === base || path === base + 'index.html'
+        if (
+          isHome &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('intro-pending')
+        }
+      })()
+    </script>
+    <style>
+      html.intro-pending,
+      html.intro-pending body {
+        background-color: #21130c;
+      }
+    </style>
     <meta
       name="description"
       content="Propiedades seleccionadas en venta y alquiler. Catálogo con filtros, fichas detalladas y contacto directo para encontrar tu próximo hogar."

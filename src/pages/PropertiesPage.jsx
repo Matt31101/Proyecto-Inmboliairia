@@ -5,10 +5,7 @@ import PropertyCard from '../components/PropertyCard'
 import PropertyFilters from '../components/PropertyFilters'
 import PropertyGridSkeleton from '../components/PropertyGridSkeleton'
 import Reveal from '../components/Reveal'
-import ShinyText from '../components/reactbits/ShinyText'
 import {
-  FAVORITE_SLUGS_KEY,
-  isFavoriteSlug,
   isSavedSearch,
   SAVED_SEARCHES_KEY,
   useBrowserList,
@@ -37,7 +34,6 @@ function PropertiesPage() {
   const [properties, setProperties] = useState([])
   const [loadStatus, setLoadStatus] = useState('loading')
   const [reloadToken, setReloadToken] = useState(0)
-  const favorites = useBrowserList(FAVORITE_SLUGS_KEY, isFavoriteSlug)
   const savedSearches = useBrowserList(SAVED_SEARCHES_KEY, isSavedSearch)
   const [saveMessage, setSaveMessage] = useState('')
 
@@ -108,7 +104,7 @@ function PropertiesPage() {
       filters.sort !== 'recientes' ? filters.sort.replaceAll('-', ' ') : '',
     ]
       .filter(Boolean)
-      .join(' · ')
+      .join(', ')
 
     const saved = savedSearches.update((current) => [
       ...current,
@@ -130,20 +126,10 @@ function PropertiesPage() {
     <section className="catalog">
       <div className="container">
         <Reveal as="header" className="catalog__header">
-          <p className="eyebrow">
-            <ShinyText
-              text="Catálogo"
-              color="#40251a"
-              shineColor="#b5653a"
-              speed={3}
-              shineWidth={60}
-            />
-          </p>
-          <h1>Encontrá tu próxima propiedad</h1>
+          <h1>Propiedades disponibles</h1>
           <p className="catalog__lead">
-            Explorá las propiedades disponibles y filtrá por operación, tipo,
-            dormitorios o precio para acotar la búsqueda. Los precios se
-            muestran en la moneda de cada publicación.
+            Estas son las propiedades que tenemos publicadas ahora. Podés buscar por
+            zona o filtrar por operación, tipo, dormitorios y precio.
           </p>
         </Reveal>
 
@@ -154,7 +140,6 @@ function PropertiesPage() {
             onReset={resetFilters}
             hasFilters={hasFilters}
             resultCount={results.length}
-            totalCount={properties.length}
             isLoading={loadStatus === 'loading'}
           />
           <div className="catalog__saved-actions">
@@ -167,7 +152,7 @@ function PropertiesPage() {
               Guardar búsqueda
             </button>
             <Link className="catalog__saved-link" to="/guardados">
-              Mis guardados ({favorites.items.length} favoritos · {savedSearches.items.length} búsquedas)
+              Ver mis guardados
             </Link>
           </div>
           <p className="catalog__saved-status" role="status" aria-live="polite">
@@ -184,7 +169,7 @@ function PropertiesPage() {
         {loadStatus === 'error' && (
           <DataError
             title="No pudimos cargar el catálogo"
-            description="Revisa tu conexión a internet e inténtalo de nuevo. Las propiedades siguen guardadas en la base de datos."
+            description="Revisá tu conexión e intentá de nuevo."
             onRetry={retryLoad}
           />
         )}
@@ -201,10 +186,10 @@ function PropertiesPage() {
 
         {loadStatus === 'ready' && results.length === 0 && (
           <div className="catalog__empty">
-            <h2>No encontramos propiedades con esos filtros</h2>
+            <h2>No hay propiedades con estos filtros</h2>
             <p>
-              Probá ampliar el rango de precio, cambiar la operación o
-              eliminar algún filtro.
+              Probá ampliar el rango de precio, cambiar la operación o quitar algún
+              filtro.
             </p>
             <button
               className="btn btn--primary"

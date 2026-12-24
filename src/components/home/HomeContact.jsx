@@ -17,13 +17,12 @@ function HomeContact() {
     >
       <div className="container contact__inner">
         <Reveal className="contact__copy">
-          <span className="home-kicker">/Contacto</span>
           <h2 className="home-heading" id="contact-title">
-            Hablemos de tu próximo hogar.
+            Contanos qué estás buscando.
           </h2>
           <p className="contact__lead">
-            Contanos qué buscás y en qué zona. Te respondemos con opciones concretas, sin
-            hacerte perder tiempo con avisos que no existen.
+            Decinos qué zona te interesa, si querés comprar o alquilar y cuál es tu
+            presupuesto. Te respondemos con opciones concretas.
           </p>
 
           <div className="contact__actions">
@@ -64,20 +63,14 @@ function HomeContact() {
             {siteConfig.email}
           </a>
 
-          <ul className="contact__trust">
-            <li>Respuesta en menos de 24 horas</li>
-            <li>Atención directa, sin intermediarios</li>
-            <li>Visitas coordinadas en un solo día</li>
-          </ul>
-
           <Link className="contact__owner-link" to="/propietarios">
-            ¿Tenés una propiedad para ofrecer?
+            Ofrecé tu propiedad
             <ArrowUpRight size={15} />
           </Link>
         </Reveal>
 
         <Reveal className="contact__card" delay={100}>
-          <LeadForm title="Dejanos tus datos" />
+          <LeadForm title="Dejanos tu consulta" />
         </Reveal>
       </div>
     </section>

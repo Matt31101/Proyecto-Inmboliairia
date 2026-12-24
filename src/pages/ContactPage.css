@@ -48,11 +48,10 @@
 
 .contact-page__channel h2 {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: -0.02em;
+  color: var(--fg);
 }
 
 .contact-page__channel p {

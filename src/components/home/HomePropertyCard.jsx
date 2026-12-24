@@ -3,7 +3,7 @@ import FavoriteButton from '../FavoriteButton'
 import PropertyImage from '../PropertyImage'
 import GlareHover from '../reactbits/GlareHover'
 import { formatPrice } from '../../lib/format'
-import { operationLabels, propertyTypeLabels } from '../../lib/propertyLabels'
+import { propertyTypeLabels } from '../../lib/propertyLabels'
 
 function HomePropertyCard({
   property,
@@ -24,6 +24,10 @@ function HomePropertyCard({
   } = property
 
   const detailUrl = `/propiedades/${slug}`
+  const typeLabel = propertyTypeLabels[propertyType] ?? propertyType
+  const operationLabel = operation === 'alquiler' ? 'en alquiler' : 'en venta'
+  const bedroomLabel = bedrooms === 1 ? '1 dormitorio' : `${bedrooms} dormitorios`
+  const bathroomLabel = bathrooms === 1 ? '1 baño' : `${bathrooms} baños`
 
   return (
     <article className="hcard">
@@ -65,11 +69,12 @@ function HomePropertyCard({
           <p className="hcard__price">{formatPrice(price, operation, currency)}</p>
         </div>
         <p className="hcard__meta">
-          {propertyTypeLabels[propertyType] ?? propertyType} ·{' '}
-          {operationLabels[operation] ?? operation} · {location}
+          {typeLabel} {operationLabel}, {location}
         </p>
         <p className="hcard__specs">
-          {bedrooms} dorm. · {bathrooms} baños · {area} m²
+          <span>{bedroomLabel}</span>
+          <span>{bathroomLabel}</span>
+          <span>{area} m²</span>
         </p>
       </div>
     </article>

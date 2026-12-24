@@ -18,7 +18,6 @@ function PropertyFilters({
   onReset,
   hasFilters,
   resultCount,
-  totalCount,
   isLoading = false,
 }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -204,18 +203,10 @@ function PropertyFilters({
       </div>
 
       <div className="filters__footer">
-        <p className="filters__count" role="status" aria-live="polite">
-          {isLoading ? (
-            'Cargando propiedades...'
-          ) : (
-            <>
-              <strong>{resultCount}</strong> {resultsLabel}
-              <span className="filters__total">
-                {' '}
-                de {totalCount} disponibles
-              </span>
-            </>
-          )}
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {isLoading
+            ? 'Cargando propiedades…'
+            : `${resultCount} ${resultsLabel}`}
         </p>
 
         <button

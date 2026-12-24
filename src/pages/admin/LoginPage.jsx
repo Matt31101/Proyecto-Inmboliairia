@@ -129,12 +129,12 @@ function LoginPage() {
           </Link>
 
           <div className="admin-login__pitch">
-            <p className="eyebrow eyebrow--light">Panel privado</p>
             <p className="admin-login__pitch-title">
-              Tus propiedades, tus consultas y tu trabajo en un solo lugar.
+              Administrá las propiedades y consultas del sitio.
             </p>
             <p className="admin-login__pitch-text">
-              Publica, actualiza y retira propiedades sin depender de nadie.
+              Publicá propiedades, actualizá su estado y revisá las consultas
+              recibidas.
             </p>
           </div>
         </div>
@@ -151,10 +151,9 @@ function LoginPage() {
             <span>{siteConfig.name}</span>
           </Link>
 
-          <p className="eyebrow">Acceso</p>
           <h1>Iniciar sesión</h1>
           <p className="admin-login__lead">
-            Introduce la cuenta de administrador para gestionar las propiedades.
+            Ingresá con tu cuenta de administrador.
           </p>
 
           <form className="admin-login__form" onSubmit={handleSubmit} noValidate>

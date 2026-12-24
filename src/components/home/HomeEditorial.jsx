@@ -1,9 +1,9 @@
+import { Link } from 'react-router-dom'
 import Magnet from '../reactbits/Magnet'
 import ShinyText from '../reactbits/ShinyText'
 import Reveal from '../Reveal'
 import { ArrowUpRight } from '../Icons'
 import { publicUrl } from '../../lib/publicUrl'
-import { buildWhatsAppUrl, siteConfig } from '../../lib/siteConfig'
 import './HomeEditorial.css'
 
 function HomeEditorial() {
@@ -33,10 +33,10 @@ function HomeEditorial() {
 
       <div className="container home-cta-section__inner">
         <Reveal>
-          <h2 id="home-cta-title">Tu próxima etapa empieza con una buena decisión.</h2>
+          <h2 id="home-cta-title">¿Tenés una propiedad para vender o alquilar?</h2>
           <p>
-            Contanos qué buscás y te acompañamos a encontrarlo, con atención directa de
-            principio a fin.
+            Contanos dónde queda y qué tenés en mente. Coordinamos una visita y te
+            contamos cómo la publicaríamos.
           </p>
           <div className="home-cta-section__actions">
             <Magnet
@@ -45,17 +45,10 @@ function HomeEditorial() {
               maxOffset={8}
               wrapperClassName="home-cta-magnet"
             >
-              <a
-                className="home-cta home-cta--light"
-                href={buildWhatsAppUrl(
-                  `Hola, quiero consultar por una propiedad en ${siteConfig.city}.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link className="home-cta home-cta--light" to="/propietarios">
                 <span className="home-cta__label">
                   <ShinyText
-                    text="Escribinos por WhatsApp"
+                    text="Ofrecer mi propiedad"
                     color="#40251a"
                     shineColor="#b5653a"
                     speed={1.3}
@@ -66,7 +59,7 @@ function HomeEditorial() {
                 <span className="home-cta__arrow" aria-hidden="true">
                   <ArrowUpRight size={19} />
                 </span>
-              </a>
+              </Link>
             </Magnet>
           </div>
         </Reveal>

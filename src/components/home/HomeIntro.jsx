@@ -15,11 +15,9 @@ function HomeIntro({ images = [] }) {
     >
       <div className="container">
         <Reveal>
-          <span className="home-kicker">/Nosotros</span>
           <h2 className="intro__statement">
-            Somos una inmobiliaria uruguaya que elige pocas propiedades y las conoce a
-            fondo. Acompañamos cada compra o alquiler con asesoramiento directo, visitas
-            coordinadas y un proceso claro hasta la firma.
+            Trabajamos con pocas propiedades a la vez. Así podemos visitarlas, conocer
+            cada detalle y acompañarte de cerca en la compra o el alquiler.
           </h2>
           <div className="intro__actions">
             <Magnet

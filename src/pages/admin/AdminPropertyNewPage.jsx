@@ -34,7 +34,6 @@ function AdminPropertyNewPage() {
         <Link className="admin-editor__back" to="/admin/propiedades">
           <span aria-hidden="true">←</span> Volver a propiedades
         </Link>
-        <p className="eyebrow">Nueva publicación</p>
         <h1>Publicar propiedad</h1>
         <p className="admin-editor__lead">
           Completa la información que verá el público. La propiedad aparecerá

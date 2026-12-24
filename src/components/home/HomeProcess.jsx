@@ -1,7 +1,6 @@
 import Reveal from '../Reveal'
-import { Check } from '../Icons'
 import { publicUrl } from '../../lib/publicUrl'
-import { guarantees, steps } from '../../data/siteContent'
+import { steps } from '../../data/siteContent'
 import './HomeProcess.css'
 
 function HomeProcess() {
@@ -15,15 +14,14 @@ function HomeProcess() {
       <div className="container">
         <div className="process__head">
           <Reveal>
-            <span className="home-kicker">/Cómo trabajamos</span>
             <h2 className="home-heading" id="home-process-title">
-              Un proceso simple, sin sorpresas.
+              Cómo trabajamos
             </h2>
           </Reveal>
           <Reveal delay={90}>
             <p className="home-lead">
-              La misma persona que te recibe es la que te muestra la propiedad y la que
-              responde el teléfono después de la firma. Sin call centers en el medio.
+              La misma persona que te recibe es la que te muestra la propiedad y te
+              responde después de la firma.
             </p>
           </Reveal>
         </div>
@@ -52,24 +50,6 @@ function HomeProcess() {
             </Reveal>
           ))}
         </ol>
-
-        <Reveal className="process__band" delay={80}>
-          <span className="process__band-label">/Nuestra forma</span>
-          <p className="process__band-text">
-            Menos propiedades, más tiempo para cada una. Así trabajamos desde el primer
-            día.
-          </p>
-          <ul className="process__guarantees">
-            {guarantees.map((item) => (
-              <li key={item}>
-                <span className="process__check" aria-hidden="true">
-                  <Check size={13} />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   )

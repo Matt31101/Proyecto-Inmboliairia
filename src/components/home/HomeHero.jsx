@@ -185,12 +185,6 @@ function HomeHero({ zones = [] }) {
         <div className="hero__glow" aria-hidden="true" />
 
         <div className="container hero__inner">
-          <ul className="hero__labels" aria-label="La inmobiliaria en breve">
-            <li>/Venta y alquiler</li>
-            <li>/Propiedades seleccionadas</li>
-            <li>/Uruguay</li>
-          </ul>
-
           <div className="hero__stage">
             <h1 className="hero__display">
               <span className="sr-only">Encontrá tu hogar</span>
@@ -206,8 +200,8 @@ function HomeHero({ zones = [] }) {
 
             <div className="hero__foot">
               <p className="hero__sub">
-                Venta y alquiler de propiedades seleccionadas. Asesoramiento directo,
-                visitas coordinadas y acompañamiento hasta la firma.
+                Casas y apartamentos en venta y alquiler en Montevideo, Maldonado y
+                Canelones. Coordinamos las visitas y te acompañamos hasta la firma.
               </p>
               <a className="hero__scroll" href="#buscador">
                 Buscar propiedades

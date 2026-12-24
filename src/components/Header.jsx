@@ -95,10 +95,10 @@ function Header() {
   }, [isHome, pathname])
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
-    if (!isOpen) return () => {
-      document.body.style.overflow = ''
-    }
+    if (!isOpen) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -108,7 +108,7 @@ function Header() {
     window.addEventListener('keydown', onKeyDown)
 
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [isOpen, pathname])

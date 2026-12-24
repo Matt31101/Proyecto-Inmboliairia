@@ -15,7 +15,7 @@ import './ContactPage.css'
 function ContactPage() {
   useDocumentTitle('Contacto', {
     description:
-      'Contactá a la inmobiliaria para consultar por una propiedad, coordinar una visita o contarnos qué estás buscando.',
+      'Escribinos para consultar por una propiedad, coordinar una visita o contarnos qué estás buscando.',
   })
   const [searchParams] = useSearchParams()
   const propertySlug = searchParams.get('propiedad')?.trim() || ''
@@ -51,17 +51,17 @@ function ContactPage() {
     <section className="contact-page">
       <div className="container contact-page__grid">
         <Reveal className="contact-page__intro">
-          <p className="eyebrow">Contacto</p>
-          <h1>Encontrá un lugar para tu próxima etapa.</h1>
+          <h1>Hablemos de lo que buscás.</h1>
           <p className="contact-page__lead">
-            Contanos qué buscás y te respondemos con la información que
-            necesitás. Sin compromiso.
+            Contanos qué zona te interesa, si querés comprar o alquilar y qué
+            presupuesto tenés. Si es por una propiedad puntual, desde su ficha también
+            podés escribirnos.
           </p>
 
           <ul className="contact-page__channels">
             <li className="contact-page__channel">
               <h2>WhatsApp</h2>
-              <p>Respuesta rápida para consultas puntuales.</p>
+              <p>Para consultas rápidas.</p>
               <WhatsAppLink message={whatsappMessage}>
                 Escribir por WhatsApp
               </WhatsAppLink>
@@ -78,7 +78,7 @@ function ContactPage() {
             </li>
           </ul>
           <Link className="contact-page__owner-link" to="/propietarios">
-            ¿Sos propietario? Ofrecé tu propiedad
+            ¿Tenés una propiedad para ofrecer? Contanos
           </Link>
         </Reveal>
 
@@ -111,9 +111,9 @@ function ContactPage() {
                 <span>Consulta por propiedad</span>
                 <strong>{property.title}</strong>
                 <p className="contact-page__property-meta">
-                  {property.location} ·{' '}
                   {formatPrice(property.price, property.operation, property.currency)}
                 </p>
+                <p className="contact-page__property-meta">{property.location}</p>
               </div>
               <Link
                 className="contact-page__property-link"
@@ -135,7 +135,7 @@ function ContactPage() {
             key={property?.slug ?? 'consulta-general'}
             propertyId={property?.id ?? null}
             defaultMessage={defaultMessage}
-            title="Enviar una consulta"
+            title="Dejanos tu consulta"
             submitLabel="Enviar consulta"
           />
           </SpotlightCard>
