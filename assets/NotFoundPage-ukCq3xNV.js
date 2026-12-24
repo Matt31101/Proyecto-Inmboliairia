@@ -1,0 +1,1 @@
+import{D as e,c as t,i as n}from"./index-B_r-nWWM.js";var r=e();function i(){return n(`Página no encontrada`,{noIndex:!0}),(0,r.jsx)(t,{title:`No encontramos esta página`,description:`Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.`})}export{i as default};

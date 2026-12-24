@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/Proyecto-Inmboliairia/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#21130c" />
+    <script>
+      (function () {
+        var base = '/Proyecto-Inmboliairia/'
+        if (base.charAt(base.length - 1) !== '/') base += '/'
+        var path = window.location.pathname
+        var isHome = path === base || path === base + 'index.html'
+        if (
+          isHome &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('intro-pending')
+        }
+      })()
+    </script>
+    <style>html.intro-pending,html.intro-pending body{background-color:#21130c}</style>
+    <meta
+      name="description"
+      content="Propiedades seleccionadas en venta y alquiler. Catálogo con filtros, fichas detalladas y contacto directo para encontrar tu próximo hogar."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_UY" />
+    <meta property="og:site_name" content="Proyecto Inmobiliaria" />
+    <meta property="og:title" content="Proyecto Inmobiliaria | Compra y alquiler de propiedades" />
+    <meta
+      property="og:description"
+      content="Propiedades seleccionadas en venta y alquiler en Uruguay."
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/Proyecto-Inmboliairia/images/casa-jardin.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Proyecto Inmobiliaria | Compra y alquiler de propiedades</title>
+    <script type="module" crossorigin src="/Proyecto-Inmboliairia/assets/index-B_r-nWWM.js"></script>
+    <link rel="stylesheet" crossorigin href="/Proyecto-Inmboliairia/assets/index-8YXtHSKi.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

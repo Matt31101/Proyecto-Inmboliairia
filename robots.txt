@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /guardados
+
+Sitemap: https://matt31101.github.io/Proyecto-Inmboliairia/sitemap.xml
